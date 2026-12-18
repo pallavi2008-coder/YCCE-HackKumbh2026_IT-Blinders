@@ -1,4 +1,4 @@
-import { checkBackendHealth } from './apiClient';
+import { apiClient, checkBackendHealth } from './apiClient';
 import { checkSupabaseHealth, supabase } from '../lib/supabaseClient';
 import { DATA_PROVENANCE, NAGPUR_STATIONS, DEMONSTRATION_ALERTS } from '../data/nagpurStations';
 
@@ -29,6 +29,8 @@ function mapSupabaseStation(row) {
     lastMeasurement: row.last_measurement,
     fluctuationIndex: Number(row.fluctuation_index ?? 0),
     activeAlertId: row.active_alert_id,
+    dataSourceType: row.data_source_type || 'LIVE_EXTERNAL',
+    measurementConvention: row.measurement_convention || 'depth_bgl_m',
     series: fallback?.series || [],
     explainability: fallback?.explainability || null,
     crisisTimeline: fallback?.crisisTimeline || [],
@@ -38,20 +40,43 @@ function mapSupabaseStation(row) {
 /**
  * Monitoring Service Adapter
  * ---------------------------------------------------------------------------
- * Fetches live DWLR station telemetry from Supabase (`public.stations`) and
- * falls back to `nagpurStations.js` if the table is empty or unreachable.
+ * Routes station telemetry through the RBAC-protected Express API (`GET /api/stations`)
+ * when authenticated, falling back to Supabase direct query or demo data if offline.
  */
-export async function fetchMonitoringSnapshot() {
-  const [health, supabaseHealth, stationsRes] = await Promise.all([
+export async function fetchMonitoringSnapshot(accessToken = null) {
+  const [health, supabaseHealth] = await Promise.all([
     checkBackendHealth(),
     checkSupabaseHealth(),
-    supabase.from('stations').select('*').order('id'),
   ]);
 
-  const hasLiveStations =
-    !stationsRes.error && Array.isArray(stationsRes.data) && stationsRes.data.length > 0;
+  let stationRows = null;
+  let apiProvenance = null;
+
+  if (accessToken) {
+    try {
+      const apiRes = await apiClient.get('/stations', {
+        params: { limit: 200 },
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (Array.isArray(apiRes.data?.stations) && apiRes.data.stations.length > 0) {
+        stationRows = apiRes.data.stations;
+        apiProvenance = apiRes.data.provenance || null;
+      }
+    } catch {
+      // Fall back to direct Supabase read if Express API is temporarily unreachable
+    }
+  }
+
+  if (!stationRows) {
+    const stationsRes = await supabase.from('stations').select('*').order('id');
+    if (!stationsRes.error && Array.isArray(stationsRes.data) && stationsRes.data.length > 0) {
+      stationRows = stationsRes.data;
+    }
+  }
+
+  const hasLiveStations = Array.isArray(stationRows) && stationRows.length > 0;
   const stations = hasLiveStations
-    ? stationsRes.data.map(mapSupabaseStation)
+    ? stationRows.map(mapSupabaseStation)
     : NAGPUR_STATIONS;
 
   const totalStations = stations.length;
@@ -75,10 +100,17 @@ export async function fetchMonitoringSnapshot() {
       ? {
           ...DATA_PROVENANCE,
           mode: 'SUPABASE_LIVE',
-          label: 'Supabase Live Telemetry (DWLR)',
+          dataSourceType: apiProvenance?.dataSourceType || 'LIVE_EXTERNAL',
+          measurementConvention: apiProvenance?.defaultConvention || 'depth_bgl_m',
+          label: apiProvenance
+            ? 'Express API · Supabase Live DWLR'
+            : 'Supabase Live Telemetry (DWLR)',
           lastSyncIso: new Date().toISOString(),
         }
-      : DATA_PROVENANCE,
+      : {
+          ...DATA_PROVENANCE,
+          dataSourceType: 'SIMULATED_DEMO',
+        },
     backendHealth: health,
     supabaseHealth,
     stations,

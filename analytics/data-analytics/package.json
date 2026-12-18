@@ -5,7 +5,7 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "test": "node test/analytics.test.js",
+    "test": "node test/analytics.test.js && node test/sensorQuality.test.js && node test/forecastingCrisis.test.js",
     "stage1": "node src/index.js --stage1",
     "demo": "node src/index.js --demo"
   },

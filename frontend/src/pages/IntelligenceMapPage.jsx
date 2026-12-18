@@ -1,7 +1,8 @@
-import { useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { MapPin, Eye, Filter } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
+import { MapPin, Eye, Filter, ShieldCheck, TrendingUp } from 'lucide-react';
 import { useJalrakshakData } from '../hooks/useJalrakshakData';
+import { fetchStationRiskAssessment } from '../services/intelligenceService';
 import { NagpurIntelligenceMap } from '../components/map/NagpurIntelligenceMap';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { ExplainableRiskCard } from '../components/ui/ExplainableRiskCard';
@@ -9,12 +10,14 @@ import { LoadingState, ErrorState } from '../components/ui/States';
 import { formatDateTime, getRiskLabel, getTrendLabel } from '../utils/groundwaterUtils';
 
 export function IntelligenceMapPage() {
-  const { loading, error, refreshData, stations, alerts, openStationDrawer, preferences } = useJalrakshakData();
+  const { loading, error, refreshData, stations, alerts, openStationDrawer, preferences, session } =
+    useJalrakshakData();
   const [searchParams, setSearchParams] = useSearchParams();
   const paramStation = searchParams.get('station');
 
   const [manualStationId, setManualStationId] = useState(null);
   const [tehsilFilter, setTehsilFilter] = useState('all');
+  const [riskProfile, setRiskProfile] = useState(null);
 
   const selectedStationId = manualStationId || paramStation || 'DWLR-NGP-01';
 
@@ -34,6 +37,21 @@ export function IntelligenceMapPage() {
     () => stations.find((s) => s.id === selectedStationId) || stations[0] || null,
     [stations, selectedStationId]
   );
+
+  useEffect(() => {
+    if (!session?.access_token || !selectedStation?.id) return undefined;
+    let active = true;
+    fetchStationRiskAssessment(selectedStation.id, 30, session.access_token)
+      .then((res) => {
+        if (active) setRiskProfile(res.decisionProfile || null);
+      })
+      .catch(() => {
+        if (active) setRiskProfile(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [session, selectedStation?.id]);
 
   if (loading && stations.length === 0) return <LoadingState />;
   if (error) return <ErrorState message={error} onRetry={refreshData} />;
@@ -119,6 +137,43 @@ export function IntelligenceMapPage() {
                     <span style={{ color: 'var(--text-muted)', fontSize: 10.5, display: 'block' }}>Last Sync</span>
                     <span className="tabular-nums" style={{ fontSize: 11 }}>{formatDateTime(selectedStation.lastMeasurement)}</span>
                   </div>
+                </div>
+
+                {riskProfile && (
+                  <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                      <span style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                        <ShieldCheck size={13} color="var(--accent-primary)" /> Crisis Decision Status
+                      </span>
+                      <StatusBadge
+                        status={
+                          riskProfile.riskLevel === 'CRITICAL' || riskProfile.riskLevel === 'HIGH'
+                            ? 'critical'
+                            : riskProfile.riskLevel === 'SENSOR_QUALITY_ISSUE'
+                              ? 'moderate'
+                              : riskProfile.riskLevel === 'CONVENTION_UNCONFIRMED'
+                                ? 'demo'
+                                : 'safe'
+                        }
+                        label={riskProfile.riskLevel}
+                      />
+                    </div>
+                    <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                      Convention: <code className="mono">{riskProfile.measurementConvention}</code> · Source: {riskProfile.dataSourceType}
+                    </div>
+                    <div style={{ fontSize: 11.5, color: 'var(--text-primary)' }}>
+                      {riskProfile.recommendedNextAction}
+                    </div>
+                  </div>
+                )}
+
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button className="jr-btn sm primary" onClick={() => openStationDrawer(selectedStation.id)}>
+                    <Eye size={12} /> Full Telemetry Drawer
+                  </button>
+                  <Link to="/forecasting" className="jr-btn sm">
+                    <TrendingUp size={12} /> Open Forecast
+                  </Link>
                 </div>
 
                 <button

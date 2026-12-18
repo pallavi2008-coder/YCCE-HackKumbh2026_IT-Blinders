@@ -21,7 +21,7 @@ function classifyTrend(change7dM) {
 
 /**
  * Fetches recent telemetric groundwater readings from the India-WRIS POST API
- * for Nagpur District (CGWB) and upserts the latest per-station state into Supabase.
+ * for Nagpur District (CGWB & Maharashtra GW) and upserts latest station state + readings into Supabase.
  */
 export async function syncLiveIndiaWrisToSupabase({ days = 45, maxPages = 3 } = {}) {
   if (!supabase) {
@@ -39,30 +39,33 @@ export async function syncLiveIndiaWrisToSupabase({ days = 45, maxPages = 3 } = 
   const endStr = formatDateYmd(endDate);
 
   const allRecords = [];
-  for (let page = 0; page < maxPages; page += 1) {
-    const params = new URLSearchParams({
-      stateName: "Maharashtra",
-      districtName: "Nagpur",
-      agencyName: "CGWB",
-      startdate: startStr,
-      enddate: endStr,
-      download: "false",
-      page: String(page),
-      size: "1000",
-    });
+  const agencies = ["CGWB", "Maharashtra GW"];
+  for (const agencyName of agencies) {
+    for (let page = 0; page < maxPages; page += 1) {
+      const params = new URLSearchParams({
+        stateName: "Maharashtra",
+        districtName: "Nagpur",
+        agencyName,
+        startdate: startStr,
+        enddate: endStr,
+        download: "false",
+        page: String(page),
+        size: "1000",
+      });
 
-    const response = await fetch(`${INDIA_WRIS_URL}?${params.toString()}`, {
-      method: "POST",
-    });
+      const response = await fetch(`${INDIA_WRIS_URL}?${params.toString()}`, {
+        method: "POST",
+      });
 
-    if (!response.ok) {
-      throw new Error(`India-WRIS API returned HTTP ${response.status}`);
+      if (!response.ok) {
+        throw new Error(`India-WRIS API returned HTTP ${response.status}`);
+      }
+
+      const json = await response.json();
+      const batch = Array.isArray(json?.data) ? json.data : [];
+      allRecords.push(...batch);
+      if (batch.length < 1000) break;
     }
-
-    const json = await response.json();
-    const batch = Array.isArray(json?.data) ? json.data : [];
-    allRecords.push(...batch);
-    if (batch.length < 1000) break;
   }
 
   if (allRecords.length === 0) {
@@ -79,11 +82,39 @@ export async function syncLiveIndiaWrisToSupabase({ days = 45, maxPages = 3 } = 
     byStation.get(code).push(row);
   }
 
+  // Match existing stations by name so Maharashtra GW stations update existing DWLR-NGP-* rows cleanly
+  const { data: existingStations } = await supabase.from("stations").select("id, name");
+  const existingIdByName = new Map(
+    (existingStations || []).map((s) => [String(s.name || "").trim().toLowerCase(), s.id])
+  );
+
   const stationRows = [];
+  const readingRows = [];
   for (const [code, rows] of byStation.entries()) {
     rows.sort((a, b) => new Date(a.dataTime) - new Date(b.dataTime));
     const latest = rows.at(-1);
+    const stationName = latest.stationName || code;
+    const resolvedId =
+      existingIdByName.get(String(stationName).trim().toLowerCase()) || code;
     const latestDepth = Number(Math.abs(Number(latest.dataValue)).toFixed(2));
+
+    // Preserve original signed telemetry readings in station_readings (daily average per date)
+    const dailyBuckets = new Map();
+    for (const r of rows) {
+      const dateStr = String(r.dataTime).slice(0, 10);
+      const val = Number(r.dataValue);
+      if (!Number.isFinite(val)) continue;
+      if (!dailyBuckets.has(dateStr)) dailyBuckets.set(dateStr, []);
+      dailyBuckets.get(dateStr).push(val);
+    }
+    for (const [dateStr, vals] of dailyBuckets.entries()) {
+      const avg = Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
+      readingRows.push({
+        station_id: resolvedId,
+        measured_at: `${dateStr}T00:00:00.000Z`,
+        level_m: avg,
+      });
+    }
 
     const latestTs = new Date(latest.dataTime).getTime();
     const weekAgoTarget = latestTs - 7 * 24 * 60 * 60 * 1000;
@@ -102,14 +133,14 @@ export async function syncLiveIndiaWrisToSupabase({ days = 45, maxPages = 3 } = 
     const criticalThreshold = 18.0;
 
     stationRows.push({
-      id: code,
-      name: latest.stationName || code,
+      id: resolvedId,
+      name: stationName,
       location: `${latest.tehsil && latest.tehsil !== "-" ? latest.tehsil : "Nagpur"}, Maharashtra`,
       tehsil: latest.tehsil && latest.tehsil !== "-" ? latest.tehsil : "Nagpur",
-      zone: latest.majorBasin || "CGWB Live Telemetry",
+      zone: latest.majorBasin || `${latest.agencyName || "India-WRIS"} Live Telemetry`,
       lat: Number(latest.latitude ?? 21.1458),
       lng: Number(latest.longitude ?? 79.0882),
-      aquifer_type: latest.wellAquiferType || "CGWB Telemetric Piezometer",
+      aquifer_type: latest.wellAquiferType || `${latest.agencyName || "DWLR"} Telemetric Piezometer`,
       well_depth_m: Number(latest.wellDepth ?? 45.0),
       moderate_threshold_m: moderateThreshold,
       critical_threshold_m: criticalThreshold,
@@ -138,9 +169,21 @@ export async function syncLiveIndiaWrisToSupabase({ days = 45, maxPages = 3 } = 
     throw new Error(`Failed to upsert live India-WRIS stations: ${error.message}`);
   }
 
+  // Persist raw-sign daily readings into public.station_readings (ignore if unique index not yet migrated)
+  let syncedReadings = 0;
+  if (readingRows.length > 0) {
+    const { error: readErr } = await supabase
+      .from("station_readings")
+      .upsert(readingRows, { onConflict: "station_id,measured_at", ignoreDuplicates: false });
+    if (!readErr) {
+      syncedReadings = readingRows.length;
+    }
+  }
+
   return {
     fetchedRecords: allRecords.length,
     syncedStations: stationRows.length,
+    syncedReadings,
     startDate: startStr,
     endDate: endStr,
   };

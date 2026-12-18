@@ -4,13 +4,29 @@ import {
   ChevronLeft,
   ChevronRight,
   Settings,
+  LogOut,
 } from 'lucide-react';
-import { NAV_ITEMS } from './navItems';
+import { getNavItemsForRole } from './navItems';
+import { getRoleInitials, getRoleLabel } from '../../config/rbac';
 import { useJalrakshakData } from '../../hooks/useJalrakshakData';
 import { formatDateTime } from '../../utils/groundwaterUtils';
 
 export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile }) {
-  const { summary, backendHealth, supabaseHealth, provenance, setSettingsOpen } = useJalrakshakData();
+  const {
+    summary,
+    backendHealth,
+    supabaseHealth,
+    provenance,
+    setSettingsOpen,
+    userRole,
+    officerProfile,
+    signOut,
+  } = useJalrakshakData();
+
+  const navItems = getNavItemsForRole(userRole);
+  const roleLabel = getRoleLabel(userRole);
+  const roleInitials = getRoleInitials(userRole);
+  const displayName = officerProfile?.full_name || 'District Cell · Nagpur';
 
   return (
     <aside className={`jr-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
@@ -40,7 +56,7 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
       {/* Navigation */}
       <nav className="jr-nav-section" aria-label="Primary navigation">
         {!collapsed && <div className="jr-nav-label">District Portal</div>}
-        {NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const Icon = item.icon;
           return (
             <NavLink
@@ -95,23 +111,35 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
         <div className="jr-profile-row" style={{ justifyContent: collapsed ? 'center' : 'space-between' }}>
           {!collapsed && (
             <div className="jr-profile-info">
-              <div className="jr-avatar">DC</div>
+              <div className="jr-avatar">{roleInitials}</div>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  District Cell · Nagpur
+                  {displayName}
                 </div>
-                <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>GSDA Authority View</div>
+                <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>{roleLabel}</div>
               </div>
             </div>
           )}
-          <button
-            className="jr-icon-btn"
-            onClick={() => setSettingsOpen(true)}
-            title="Platform Settings"
-            aria-label="Open platform settings"
-          >
-            <Settings size={15} />
-          </button>
+          <div style={{ display: 'flex', gap: 4 }}>
+            <button
+              className="jr-icon-btn"
+              onClick={() => setSettingsOpen(true)}
+              title="Platform Settings & Password"
+              aria-label="Open platform settings"
+            >
+              <Settings size={15} />
+            </button>
+            {!collapsed && (
+              <button
+                className="jr-icon-btn"
+                onClick={signOut}
+                title="Sign Out"
+                aria-label="Sign out"
+              >
+                <LogOut size={15} />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </aside>

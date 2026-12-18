@@ -1,6 +1,8 @@
-import { useState, useMemo } from 'react';
-import { BellRing, CheckCircle2, Send, Eye, AlertTriangle } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import { BellRing, CheckCircle2, Send, Eye, AlertTriangle, ShieldAlert, Languages } from 'lucide-react';
 import { useJalrakshakData } from '../hooks/useJalrakshakData';
+import { fetchEarlyWarnings } from '../services/intelligenceService';
+import { SUPPORTED_LANGUAGES, getAlertStrings } from '../utils/i18nAlerts';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { KpiCard } from '../components/ui/KpiCard';
 import { AlertDetailModal } from '../components/alerts/AlertDetailModal';
@@ -8,10 +10,27 @@ import { LoadingState, ErrorState, EmptyState } from '../components/ui/States';
 import { formatDateTime } from '../utils/groundwaterUtils';
 
 export function CrisisAlerts() {
-  const { loading, error, refreshData, alerts, updateAlertStatus, openStationDrawer } = useJalrakshakData();
+  const { loading, error, refreshData, alerts, updateAlertStatus, openStationDrawer, session } =
+    useJalrakshakData();
   const [severityFilter, setSeverityFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedAlert, setSelectedAlert] = useState(null);
+  const [earlyWarningsData, setEarlyWarningsData] = useState(null);
+  const [lang, setLang] = useState('en');
+  const t = getAlertStrings(lang);
+
+  useEffect(() => {
+    if (!session?.access_token) return undefined;
+    let active = true;
+    fetchEarlyWarnings(30, session.access_token)
+      .then((res) => {
+        if (active) setEarlyWarningsData(res);
+      })
+      .catch(() => null);
+    return () => {
+      active = false;
+    };
+  }, [session]);
 
   const counts = useMemo(() => {
     const critical = alerts.filter((a) => a.severity === 'critical' && a.status !== 'Resolved').length;
@@ -60,13 +79,25 @@ export function CrisisAlerts() {
       <div className="jr-panel">
         <div className="jr-panel-header">
           <div className="jr-panel-title-group">
-            <h1 style={{ fontSize: 16, fontWeight: 700 }}>Crisis & Early Warning Center</h1>
-            <p className="jr-panel-subtitle">
-              Track active threshold violations, acknowledge incidents, and coordinate Nagpur GSDA field responses
-            </p>
+            <h1 style={{ fontSize: 16, fontWeight: 700 }}>{t.pageTitle}</h1>
+            <p className="jr-panel-subtitle">{t.pageSubtitle}</p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <div className="jr-filter-group" title="Alert Language (English / Hindi / Marathi)">
+              <span style={{ padding: '4px 6px', display: 'inline-flex', alignItems: 'center', color: 'var(--text-muted)' }}>
+                <Languages size={13} />
+              </span>
+              {SUPPORTED_LANGUAGES.map((l) => (
+                <button
+                  key={l.code}
+                  className={`jr-filter-pill ${lang === l.code ? 'active' : ''}`}
+                  onClick={() => setLang(l.code)}
+                >
+                  {l.label}
+                </button>
+              ))}
+            </div>
             <div className="jr-filter-group">
               {['all', 'critical', 'moderate'].map((sev) => (
                 <button
@@ -171,6 +202,83 @@ export function CrisisAlerts() {
           )}
         </div>
       </div>
+
+      {/* Master Prompt 03: Predictive Early-Warning Intelligence (Sensor QC vs Aquifer Depletion) */}
+      {earlyWarningsData && (
+        <div className="jr-panel">
+          <div className="jr-panel-header">
+            <div className="jr-panel-title-group">
+              <h2 style={{ fontSize: 15, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <ShieldAlert size={15} color="var(--accent-primary)" />
+                {t.earlyWarningTitle}
+              </h2>
+              <p className="jr-panel-subtitle">
+                Separates Sensor Quality faults from Aquifer Depletion warnings across {earlyWarningsData.evaluatedStations} evaluated Nagpur stations
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: 11.5 }}>
+              <span className="jr-badge critical">
+                Aquifer Depletion: {earlyWarningsData.counts?.aquiferDepletionWarnings ?? 0}
+              </span>
+              <span className="jr-badge moderate">
+                Sensor Quality: {earlyWarningsData.counts?.sensorQualityWarnings ?? 0}
+              </span>
+              <span className="jr-badge info">
+                Convention Unconfirmed: {earlyWarningsData.counts?.conventionUnconfirmedWarnings ?? 0}
+              </span>
+            </div>
+          </div>
+          <div className="jr-panel-body" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {[
+              ...(earlyWarningsData.aquiferDepletionWarnings || []),
+              ...(earlyWarningsData.sensorQualityWarnings || []),
+              ...(earlyWarningsData.conventionUnconfirmedWarnings || []).slice(0, 4),
+            ].length === 0 ? (
+              <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
+                No predictive early warnings triggered across evaluated stations.
+              </div>
+            ) : (
+              [
+                ...(earlyWarningsData.aquiferDepletionWarnings || []),
+                ...(earlyWarningsData.sensorQualityWarnings || []),
+                ...(earlyWarningsData.conventionUnconfirmedWarnings || []).slice(0, 4),
+              ].map((w) => (
+                <div key={`${w.stationId}-${w.alertCategory}`} className="jr-panel-elevated" style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <span className="mono" style={{ fontWeight: 700, fontSize: 12 }}>{w.stationId}</span>
+                      <strong style={{ fontSize: 13 }}>{w.stationName}</strong>
+                      <span className="jr-badge info">{w.alertCategory}</span>
+                    </div>
+                    <StatusBadge
+                      status={w.riskLevel === 'CRITICAL' || w.riskLevel === 'HIGH' ? 'critical' : w.riskLevel === 'SENSOR_QUALITY_ISSUE' ? 'moderate' : 'demo'}
+                      label={w.riskLevel}
+                    />
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+                    <strong>Factors:</strong> {(w.contributingFactors || []).join(' · ')}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-primary)' }}>
+                    <strong>{t.recommendedAction}:</strong>{' '}
+                    {lang === 'en' ? w.recommendedAction : t.guidanceByRisk[w.riskLevel] || w.recommendedAction}
+                  </div>
+                  {lang !== 'en' && (
+                    <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                      <strong>{t.originalEnglishLabel}:</strong> {w.recommendedAction}
+                    </div>
+                  )}
+                  <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                    {t.officerInstruction}
+                  </div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+                    Confidence: {w.confidence} · Deduplication: {w.warningAction?.action} · Convention: {w.measurementConvention}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      )}
 
       <AlertDetailModal
         alert={selectedAlert}

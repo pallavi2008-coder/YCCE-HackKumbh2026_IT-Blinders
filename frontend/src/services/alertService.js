@@ -1,3 +1,4 @@
+import { apiClient } from './apiClient';
 import { supabase } from '../lib/supabaseClient';
 import { DEMONSTRATION_ALERTS } from '../data/nagpurStations';
 
@@ -20,9 +21,24 @@ function mapSupabaseAlert(row) {
 
 /**
  * Alert Service Adapter
- * Fetches live alerts from Supabase (`public.alerts`) with demonstration fallback.
+ * Routes alert reads through Express API (`GET /api/alerts`) when authenticated,
+ * falling back to Supabase direct query or demonstration data if backend is offline.
  */
-export async function fetchAlerts() {
+export async function fetchAlerts(accessToken = null) {
+  if (accessToken) {
+    try {
+      const response = await apiClient.get('/alerts', {
+        params: { limit: 200 },
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (Array.isArray(response.data?.alerts)) {
+        return response.data.alerts.map(mapSupabaseAlert);
+      }
+    } catch {
+      // Fall back to direct Supabase read if Express backend is unreachable
+    }
+  }
+
   const { data, error } = await supabase
     .from('alerts')
     .select('*')

@@ -8,7 +8,7 @@ export function DecisionEnginePanel({ decisions, onInspectStation, limit = 3, sh
 
   return (
     <section className="jr-decision-engine-panel">
-      <div className="jr-panel-header" style={{ borderBottomColor: 'rgba(53, 214, 232, 0.22)' }}>
+      <div className="jr-panel-header">
         <div className="jr-panel-title-group">
           <h3 className="jr-panel-title" style={{ color: 'var(--accent-primary)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
             <ShieldCheck size={16} />
@@ -20,8 +20,8 @@ export function DecisionEnginePanel({ decisions, onInspectStation, limit = 3, sh
         </div>
 
         {showViewAll && (
-          <button className="jr-btn sm primary" onClick={() => navigate('/decisions')}>
-            Full Decision Matrix <ArrowUpRight size={13} />
+          <button className="jr-btn sm primary" onClick={() => navigate('/actions')}>
+            Open Action Management <ArrowUpRight size={13} />
           </button>
         )}
       </div>
@@ -63,8 +63,8 @@ export function DecisionEnginePanel({ decisions, onInspectStation, limit = 3, sh
 
             <div
               style={{
-                background: 'rgba(53, 214, 232, 0.07)',
-                border: '1px solid rgba(53, 214, 232, 0.2)',
+                background: 'var(--accent-primary-dim)',
+                border: '1px solid var(--accent-primary-border)',
                 borderRadius: 'var(--radius-sm)',
                 padding: '9px 12px',
                 display: 'flex',

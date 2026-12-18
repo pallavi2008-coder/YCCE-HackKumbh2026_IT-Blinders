@@ -1,6 +1,21 @@
-import { useState, useMemo } from 'react';
-import { Search, ArrowUpDown, TrendingDown, TrendingUp, Minus, Eye } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import {
+  Search,
+  ArrowUpDown,
+  TrendingDown,
+  TrendingUp,
+  Minus,
+  Eye,
+  ShieldCheck,
+  CloudRain,
+  Database,
+} from 'lucide-react';
 import { useJalrakshakData } from '../hooks/useJalrakshakData';
+import { PERMISSIONS } from '../config/rbac';
+import {
+  fetchDataSourcesHealth,
+  fetchStationIntelligence,
+} from '../services/intelligenceService';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { ExplainableRiskCard } from '../components/ui/ExplainableRiskCard';
 import { CrisisTimeline } from '../components/ui/CrisisTimeline';
@@ -9,12 +24,18 @@ import { GroundwaterTrendChart } from '../components/charts/GroundwaterTrendChar
 import { formatDateTime, getRiskLabel, getTrendLabel } from '../utils/groundwaterUtils';
 
 export function GroundwaterMonitor() {
-  const { loading, error, refreshData, stations, openStationDrawer } = useJalrakshakData();
+  const { loading, error, refreshData, stations, openStationDrawer, session, can, provenance } =
+    useJalrakshakData();
   const [search, setSearch] = useState('');
   const [riskFilter, setRiskFilter] = useState('all');
   const [sortBy, setSortBy] = useState('currentLevelM');
   const [sortDir, setSortDir] = useState('desc');
   const [selectedId, setSelectedId] = useState('DWLR-NGP-01');
+  const [sourcesHealth, setSourcesHealth] = useState(null);
+  const [stationIntel, setStationIntel] = useState(null);
+  const [intelLoading, setIntelLoading] = useState(false);
+
+  const canReadAnalytics = can(PERMISSIONS.ANALYTICS_READ);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -46,6 +67,37 @@ export function GroundwaterMonitor() {
     [stations, selectedId, filtered]
   );
 
+  useEffect(() => {
+    if (!session?.access_token || !canReadAnalytics) return undefined;
+    let active = true;
+    fetchDataSourcesHealth(session.access_token)
+      .then((res) => {
+        if (active) setSourcesHealth(res.sources || null);
+      })
+      .catch(() => null);
+    return () => {
+      active = false;
+    };
+  }, [session, canReadAnalytics]);
+
+  useEffect(() => {
+    if (!session?.access_token || !canReadAnalytics || !selectedStation?.id) return undefined;
+    let active = true;
+    fetchStationIntelligence(selectedStation.id, session.access_token)
+      .then((res) => {
+        if (active) setStationIntel(res);
+      })
+      .catch(() => {
+        if (active) setStationIntel(null);
+      })
+      .finally(() => {
+        if (active) setIntelLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [session, canReadAnalytics, selectedStation?.id]);
+
   function handleSort(field) {
     if (sortBy === field) {
       setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
@@ -60,6 +112,65 @@ export function GroundwaterMonitor() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      {/* Live Data Source, Freshness & Meteorological Health Strip */}
+      <div
+        className="jr-panel"
+        style={{
+          padding: '12px 16px',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+          gap: 12,
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <Database size={12} color="var(--accent-primary)" /> Telemetry Provenance
+          </span>
+          <span style={{ fontSize: 12.5, fontWeight: 700 }}>
+            {provenance?.dataSourceType || (provenance?.mode === 'SUPABASE_LIVE' ? 'LIVE_EXTERNAL' : 'SIMULATED_DEMO')}
+          </span>
+          <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+            {sourcesHealth?.supabaseCore?.latestReadingUtc
+              ? `Latest UTC: ${formatDateTime(sourcesHealth.supabaseCore.latestReadingUtc)} (${sourcesHealth.supabaseCore.freshnessStatus})`
+              : provenance?.label || 'Checking freshness...'}
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <CloudRain size={12} color="var(--accent-primary)" /> Nagpur Rainfall (Open-Meteo)
+          </span>
+          <span style={{ fontSize: 12.5, fontWeight: 700 }}>
+            {sourcesHealth?.openMeteoWeather?.online
+              ? `${sourcesHealth.openMeteoWeather.rainfall7dMm ?? 0} mm (7d) · LIVE_EXTERNAL`
+              : sourcesHealth
+                ? 'UNAVAILABLE'
+                : 'Checking...'}
+          </span>
+          <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+            {sourcesHealth?.openMeteoWeather?.online
+              ? `Retrieved: ${formatDateTime(sourcesHealth.openMeteoWeather.retrievedAt)}`
+              : sourcesHealth?.openMeteoWeather?.error || 'Live Open-Meteo source'}
+          </span>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+          <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+            <ShieldCheck size={12} color="var(--accent-primary)" /> Persistence Status
+          </span>
+          <span style={{ fontSize: 12.5, fontWeight: 700 }}>
+            {sourcesHealth?.governanceTablesMigration?.ready
+              ? 'Full Durable Persistence'
+              : 'Core Persisted · QC Live Computed'}
+          </span>
+          <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+            {sourcesHealth?.supabaseCore?.totalReadings
+              ? `${sourcesHealth.supabaseCore.totalReadings} readings in Supabase`
+              : 'Supabase Core Connected'}
+          </span>
+        </div>
+      </div>
+
       {/* Filter Bar */}
       <div className="jr-panel">
         <div className="jr-panel-header">
@@ -138,7 +249,10 @@ export function GroundwaterMonitor() {
                     <tr
                       key={st.id}
                       className={isSelected ? 'selected' : ''}
-                      onClick={() => setSelectedId(st.id)}
+                      onClick={() => {
+                        setIntelLoading(true);
+                        setSelectedId(st.id);
+                      }}
                     >
                       <td className="mono" style={{ fontWeight: 600, color: 'var(--accent-primary)' }}>{st.id}</td>
                       <td style={{ fontWeight: 600 }}>{st.name}</td>
@@ -220,7 +334,95 @@ export function GroundwaterMonitor() {
               <CrisisTimeline station={selectedStation} />
             </div>
 
-            <ExplainableRiskCard station={selectedStation} />
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+              <ExplainableRiskCard station={selectedStation} />
+
+              {/* Master Prompt 02: Real Backend Sensor QC, Depletion Discrimination & Rainfall Context */}
+              {canReadAnalytics && (
+                <div className="jr-panel-elevated" style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                    <span style={{ fontSize: 13, fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                      <ShieldCheck size={14} color="var(--accent-primary)" />
+                      Sensor QC & Depletion Discrimination
+                    </span>
+                    {stationIntel?.conditionAssessment && (
+                      <StatusBadge
+                        status={
+                          stationIntel.conditionAssessment.classification === 'GENUINE_DEPLETION'
+                            ? 'critical'
+                            : stationIntel.conditionAssessment.classification === 'SENSOR_FAILURE'
+                              ? 'moderate'
+                              : stationIntel.conditionAssessment.classification === 'UNCONFIRMED'
+                                ? 'demo'
+                                : 'safe'
+                        }
+                        label={stationIntel.conditionAssessment.classification}
+                      />
+                    )}
+                  </div>
+
+                  {intelLoading && !stationIntel ? (
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Running Sensor QC & analytics...</div>
+                  ) : stationIntel ? (
+                    <>
+                      <p style={{ margin: 0, fontSize: 12, color: 'var(--text-secondary)' }}>
+                        {stationIntel.conditionAssessment?.explanation}
+                      </p>
+
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(115px, 1fr))', gap: 8, fontSize: 11.5 }}>
+                        <div>
+                          <div style={{ color: 'var(--text-muted)' }}>QC Quality</div>
+                          <strong className="mono">{stationIntel.sensorQuality?.qualityScorePct}%</strong>
+                        </div>
+                        <div>
+                          <div style={{ color: 'var(--text-muted)' }}>Valid / Unconf.</div>
+                          <strong className="mono">
+                            {(stationIntel.sensorQuality?.counts?.VALID || 0) +
+                              (stationIntel.sensorQuality?.counts?.UNCONFIRMED || 0)}
+                          </strong>
+                        </div>
+                        <div>
+                          <div style={{ color: 'var(--text-muted)' }}>Suspect / Invalid</div>
+                          <strong className="mono">
+                            {stationIntel.sensorQuality?.counts?.SUSPECT || 0} / {stationIntel.sensorQuality?.counts?.INVALID || 0}
+                          </strong>
+                        </div>
+                        <div>
+                          <div style={{ color: 'var(--text-muted)' }}>Confidence</div>
+                          <strong className="mono">
+                            {Math.round((stationIntel.conditionAssessment?.confidenceScore || 0) * 100)}%
+                          </strong>
+                        </div>
+                      </div>
+
+                      <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: 8, fontSize: 11.5, color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: 3 }}>
+                        <div>
+                          <strong>Convention:</strong>{' '}
+                          <code className="mono">{stationIntel.provenance?.seriesMeasurementConvention}</code> ·{' '}
+                          <strong>Source:</strong> {stationIntel.provenance?.dataSourceType}
+                        </div>
+                        <div>
+                          <strong>Rainfall (30d):</strong>{' '}
+                          {stationIntel.metrics?.rainfallCorrelation?.rainfall30dMm !== null
+                            ? `${stationIntel.metrics.rainfallCorrelation.rainfall30dMm} mm (${stationIntel.metrics.rainfallCorrelation.precipitationTrend})`
+                            : 'UNAVAILABLE'}{' '}
+                          · <strong>Correlation (r):</strong>{' '}
+                          {stationIntel.metrics?.rainfallCorrelation?.pearsonR ?? 'Insufficient overlap'}
+                        </div>
+                        <div>
+                          <strong>Observed Recharge:</strong>{' '}
+                          {stationIntel.metrics?.rechargeIndicator?.observedStatus}
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                      Select a station to inspect live Sensor QC and meteorological context.
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

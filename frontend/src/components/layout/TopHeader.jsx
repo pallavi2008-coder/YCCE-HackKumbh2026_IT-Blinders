@@ -9,8 +9,10 @@ import {
   RefreshCw,
   Menu,
   AlertTriangle,
+  LogOut,
 } from 'lucide-react';
-import { NAV_ITEMS } from './navItems';
+import { getNavItemsForRole } from './navItems';
+import { getRoleLabel } from '../../config/rbac';
 import { useJalrakshakData } from '../../hooks/useJalrakshakData';
 import { formatDateTime } from '../../utils/groundwaterUtils';
 import { StatusBadge } from '../ui/StatusBadge';
@@ -27,6 +29,8 @@ export function TopHeader({ onOpenMobileSidebar }) {
     refreshData,
     loading,
     openStationDrawer,
+    userRole,
+    signOut,
   } = useJalrakshakData();
 
   const [query, setQuery] = useState('');
@@ -35,10 +39,11 @@ export function TopHeader({ onOpenMobileSidebar }) {
   const searchRef = useRef(null);
   const notifRef = useRef(null);
 
+  const navList = getNavItemsForRole(userRole);
   const currentNav =
-    NAV_ITEMS.find((item) =>
+    navList.find((item) =>
       item.path === '/' ? location.pathname === '/' : location.pathname.startsWith(item.path)
-    ) || NAV_ITEMS[0];
+    ) || navList[0];
 
   const activeAlerts = useMemo(
     () => alerts.filter((a) => a.status !== 'Resolved'),
@@ -258,8 +263,17 @@ export function TopHeader({ onOpenMobileSidebar }) {
           title={supabaseHealth?.message || backendHealth?.message || 'Checking connection'}
         >
           <span className={`jr-status-dot ${supabaseHealth?.online || backendHealth?.online ? 'safe' : 'moderate'}`} />
-          <span>{supabaseHealth?.online ? 'Database Connected' : backendHealth?.online ? 'Backend Linked' : 'Demo Mode'}</span>
+          <span>{getRoleLabel(userRole)}</span>
         </div>
+
+        <button
+          className="jr-icon-btn"
+          onClick={signOut}
+          title="Sign Out"
+          aria-label="Sign Out"
+        >
+          <LogOut size={15} />
+        </button>
       </div>
     </header>
   );

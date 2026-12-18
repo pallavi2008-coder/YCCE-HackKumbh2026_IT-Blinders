@@ -1,10 +1,37 @@
+import { apiClient } from './apiClient';
+
 /**
  * Prediction & Scenario Simulation Adapter
  * ---------------------------------------------------------------------------
- * Provides deterministic linear + seasonal stress projections on top of
- * station DWLR series. All modeled projections are explicitly labeled as
- * scenario calculations rather than live ML endpoint outputs.
+ * Connects to the backend Groundwater Forecasting API (historical DWLR + live India-WRIS)
+ * while retaining existing deterministic scenario helpers.
  */
+
+export async function fetchLiveForecasts(horizonDays, accessToken) {
+  const response = await apiClient.get('/forecasting', {
+    params: { horizon: horizonDays },
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  return response.data;
+}
+
+export async function refreshLiveForecasts(horizonDays, accessToken) {
+  const response = await apiClient.post(
+    '/forecasting/refresh',
+    { horizon: horizonDays },
+    { headers: { Authorization: `Bearer ${accessToken}` } }
+  );
+  return response.data;
+}
+
+export async function proposePreventiveAction(stationId, horizonDays, accessToken) {
+  const response = await apiClient.post(
+    '/forecasting/propose-action',
+    { stationId, horizonDays },
+    { headers: { Authorization: `Bearer ${accessToken}` } }
+  );
+  return response.data;
+}
 
 export function computeForecastSummary(stations, horizonDays = 60) {
   return stations.map((station) => {

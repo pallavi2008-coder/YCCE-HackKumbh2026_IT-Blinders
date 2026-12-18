@@ -1,6 +1,8 @@
-import { X, Server, Sliders } from 'lucide-react';
+import { useState } from 'react';
+import { X, Server, Sliders, KeyRound } from 'lucide-react';
 import { useJalrakshakData } from '../../hooks/useJalrakshakData';
 import { API_BASE_URL } from '../../services/apiClient';
+import { changeMyPassword } from '../../services/officerService';
 import { StatusBadge } from '../ui/StatusBadge';
 
 export function SettingsModal() {
@@ -11,9 +13,42 @@ export function SettingsModal() {
     preferences,
     setPreferences,
     refreshData,
+    session,
   } = useJalrakshakData();
 
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [pwMsg, setPwMsg] = useState(null);
+  const [pwBusy, setPwBusy] = useState(false);
+
   if (!settingsOpen) return null;
+
+  async function handlePasswordChange(e) {
+    e.preventDefault();
+    setPwMsg(null);
+    if (newPassword.length < 8) {
+      setPwMsg({ type: 'error', text: 'Password must be at least 8 characters.' });
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPwMsg({ type: 'error', text: 'Passwords do not match.' });
+      return;
+    }
+    setPwBusy(true);
+    try {
+      await changeMyPassword(newPassword, session.access_token);
+      setPwMsg({ type: 'success', text: 'Password updated successfully.' });
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (err) {
+      setPwMsg({
+        type: 'error',
+        text: err?.response?.data?.message || err.message || 'Password update failed.',
+      });
+    } finally {
+      setPwBusy(false);
+    }
+  }
 
   return (
     <div className="jr-modal-backdrop" onClick={() => setSettingsOpen(false)}>
@@ -77,6 +112,49 @@ export function SettingsModal() {
               />
             </label>
           </div>
+
+          {/* Secure Password Management */}
+          {session && (
+            <form
+              onSubmit={handlePasswordChange}
+              className="jr-panel-elevated"
+              style={{ padding: 14, display: 'flex', flexDirection: 'column', gap: 10 }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600 }}>
+                <KeyRound size={14} color="var(--accent-primary)" />
+                Change Account Password
+              </div>
+              <input
+                type="password"
+                className="jr-input"
+                placeholder="New password (min 8 characters)"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+              />
+              <input
+                type="password"
+                className="jr-input"
+                placeholder="Confirm new password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+              />
+              {pwMsg && (
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: pwMsg.type === 'error' ? 'var(--status-critical)' : 'var(--status-safe)',
+                  }}
+                >
+                  {pwMsg.text}
+                </div>
+              )}
+              <div>
+                <button type="submit" className="jr-btn sm primary" disabled={pwBusy}>
+                  {pwBusy ? 'Updating...' : 'Update Password'}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </div>
