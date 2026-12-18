@@ -7,6 +7,8 @@ import { LoadingState, ErrorState } from '../components/ui/States';
 export function DecisionSupport() {
   const { loading, error, refreshData, decisions, updateDecisionStatus, openStationDrawer } = useJalrakshakData();
   const [statusFilter, setStatusFilter] = useState('all');
+  const [assignedOfficers, setAssignedOfficers] = useState({});
+  const [sessionNotice, setSessionNotice] = useState(false);
 
   const filtered = useMemo(() => {
     if (statusFilter === 'all') return decisions;
@@ -23,10 +25,10 @@ export function DecisionSupport() {
           <div className="jr-panel-title-group">
             <h1 style={{ fontSize: 16, fontWeight: 700, color: 'var(--accent-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <ShieldCheck size={17} />
-              Decision Support & Intervention Matrix
+              Action Management & Officer Assignment
             </h1>
             <p className="jr-panel-subtitle">
-              Explainable, rule-backed action queue prioritized by threshold severity, drawdown velocity, and population exposure
+              Review recommended interventions, assign responsible officers, and track completion status
             </p>
           </div>
 
@@ -44,6 +46,21 @@ export function DecisionSupport() {
         </div>
 
         <div className="jr-panel-body" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {sessionNotice && (
+            <div
+              style={{
+                padding: '9px 12px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--status-moderate-dim)',
+                border: '1px solid var(--status-moderate-border)',
+                fontSize: 12,
+                color: 'var(--text-primary)',
+              }}
+            >
+              <strong>Session-only update:</strong> Status and officer assignments are stored in local
+              browser memory for this session (authenticated database write requires sign-in).
+            </div>
+          )}
           {filtered.map((rec) => (
             <div key={rec.id} className="jr-decision-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
@@ -81,8 +98,8 @@ export function DecisionSupport() {
 
               <div
                 style={{
-                  background: 'rgba(53, 214, 232, 0.08)',
-                  border: '1px solid rgba(53, 214, 232, 0.22)',
+                  background: 'var(--accent-primary-dim)',
+                  border: '1px solid var(--accent-primary-border)',
                   borderRadius: 'var(--radius-sm)',
                   padding: '10px 12px',
                   fontSize: 12.5,
@@ -92,7 +109,27 @@ export function DecisionSupport() {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Rule Basis: {rec.ruleBasis}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                  <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Rule Basis: {rec.ruleBasis}</span>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, color: 'var(--text-secondary)' }}>
+                    Officer:
+                    <select
+                      className="jr-select"
+                      style={{ padding: '4px 8px', fontSize: 11.5 }}
+                      value={assignedOfficers[rec.id] || ''}
+                      onChange={(e) => {
+                        setAssignedOfficers((prev) => ({ ...prev, [rec.id]: e.target.value }));
+                        setSessionNotice(true);
+                      }}
+                    >
+                      <option value="">Unassigned</option>
+                      <option value="District Hydrogeologist">District Hydrogeologist</option>
+                      <option value="GSDA Field Officer">GSDA Field Officer</option>
+                      <option value="MPCB Inspector">MPCB Inspector</option>
+                      <option value="Tehsil Water Officer">Tehsil Water Officer</option>
+                    </select>
+                  </label>
+                </div>
 
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   {rec.stationId && (
@@ -101,17 +138,35 @@ export function DecisionSupport() {
                     </button>
                   )}
                   {rec.status === 'Pending Review' && (
-                    <button className="jr-btn sm" onClick={() => updateDecisionStatus(rec.id, 'Approved')}>
+                    <button
+                      className="jr-btn sm"
+                      onClick={() => {
+                        updateDecisionStatus(rec.id, 'Approved');
+                        setSessionNotice(true);
+                      }}
+                    >
                       Approve Action
                     </button>
                   )}
                   {(rec.status === 'Pending Review' || rec.status === 'Approved') && (
-                    <button className="jr-btn sm" onClick={() => updateDecisionStatus(rec.id, 'In Execution')}>
+                    <button
+                      className="jr-btn sm"
+                      onClick={() => {
+                        updateDecisionStatus(rec.id, 'In Execution');
+                        setSessionNotice(true);
+                      }}
+                    >
                       <PlayCircle size={12} /> Start Execution
                     </button>
                   )}
                   {rec.status !== 'Completed' && (
-                    <button className="jr-btn sm primary" onClick={() => updateDecisionStatus(rec.id, 'Completed')}>
+                    <button
+                      className="jr-btn sm primary"
+                      onClick={() => {
+                        updateDecisionStatus(rec.id, 'Completed');
+                        setSessionNotice(true);
+                      }}
+                    >
                       <CheckCircle2 size={12} /> Mark Completed
                     </button>
                   )}

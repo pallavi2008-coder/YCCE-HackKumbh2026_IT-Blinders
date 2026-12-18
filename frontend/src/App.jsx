@@ -3,12 +3,9 @@ import { JalrakshakProvider } from './hooks/JalrakshakProvider';
 import { AppShell } from './components/layout/AppShell';
 import { CommandOverview } from './pages/CommandOverview';
 import { GroundwaterMonitor } from './pages/GroundwaterMonitor';
-import { IntelligenceMapPage } from './pages/IntelligenceMapPage';
-import { PredictiveAnalytics } from './pages/PredictiveAnalytics';
+import { WaterQuality } from './pages/WaterQuality';
 import { CrisisAlerts } from './pages/CrisisAlerts';
 import { DecisionSupport } from './pages/DecisionSupport';
-import { StationDirectory } from './pages/StationDirectory';
-import { ReportsData } from './pages/ReportsData';
 
 function App() {
   return (
@@ -18,12 +15,15 @@ function App() {
           <Route element={<AppShell />}>
             <Route path="/" element={<CommandOverview />} />
             <Route path="/monitor" element={<GroundwaterMonitor />} />
-            <Route path="/map" element={<IntelligenceMapPage />} />
-            <Route path="/analytics" element={<PredictiveAnalytics />} />
+            <Route path="/water-quality" element={<WaterQuality />} />
             <Route path="/alerts" element={<CrisisAlerts />} />
-            <Route path="/decisions" element={<DecisionSupport />} />
-            <Route path="/stations" element={<StationDirectory />} />
-            <Route path="/reports" element={<ReportsData />} />
+            <Route path="/actions" element={<DecisionSupport />} />
+            {/* Legacy route redirects so existing links continue to work */}
+            <Route path="/decisions" element={<Navigate to="/actions" replace />} />
+            <Route path="/map" element={<Navigate to="/monitor" replace />} />
+            <Route path="/analytics" element={<Navigate to="/monitor" replace />} />
+            <Route path="/stations" element={<Navigate to="/monitor" replace />} />
+            <Route path="/reports" element={<Navigate to="/" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

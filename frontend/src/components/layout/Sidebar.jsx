@@ -10,7 +10,7 @@ import { useJalrakshakData } from '../../hooks/useJalrakshakData';
 import { formatDateTime } from '../../utils/groundwaterUtils';
 
 export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile }) {
-  const { summary, backendHealth, provenance, setSettingsOpen } = useJalrakshakData();
+  const { summary, backendHealth, supabaseHealth, provenance, setSettingsOpen } = useJalrakshakData();
 
   return (
     <aside className={`jr-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
@@ -39,7 +39,7 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
 
       {/* Navigation */}
       <nav className="jr-nav-section" aria-label="Primary navigation">
-        {!collapsed && <div className="jr-nav-label">Operations Console</div>}
+        {!collapsed && <div className="jr-nav-label">District Portal</div>}
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           return (
@@ -71,10 +71,10 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
         {!collapsed && (
           <div className="jr-health-card">
             <div className="jr-health-row">
-              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>System Health</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: backendHealth?.online ? 'var(--status-safe)' : 'var(--status-moderate)' }}>
-                <span className={`jr-status-dot ${backendHealth?.online ? 'safe' : 'moderate'}`} />
-                {backendHealth?.online ? 'API Online' : 'Demo Mode'}
+              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>Data Source</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: supabaseHealth?.online ? 'var(--status-safe)' : 'var(--status-moderate)' }}>
+                <span className={`jr-status-dot ${supabaseHealth?.online ? 'safe' : 'moderate'}`} />
+                {supabaseHealth?.online ? 'Supabase Live' : backendHealth?.online ? 'API Online' : 'Demo Mode'}
               </span>
             </div>
             <div className="jr-health-row">

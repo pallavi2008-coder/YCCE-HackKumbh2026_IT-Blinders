@@ -1,21 +1,15 @@
 import {
   LayoutDashboard,
   Activity,
-  Map as MapIcon,
-  TrendingUp,
+  FlaskConical,
   BellRing,
-  ShieldCheck,
-  Database,
-  FileBarChart2,
+  ClipboardCheck,
 } from 'lucide-react';
 
 export const NAV_ITEMS = [
-  { index: '01', label: 'Command Overview', path: '/', icon: LayoutDashboard },
-  { index: '02', label: 'Groundwater Monitor', path: '/monitor', icon: Activity },
-  { index: '03', label: 'Intelligence Map', path: '/map', icon: MapIcon },
-  { index: '04', label: 'Predictive Analytics', path: '/analytics', icon: TrendingUp },
-  { index: '05', label: 'Crisis & Alerts', path: '/alerts', icon: BellRing, hasAlertBadge: true },
-  { index: '06', label: 'Decision Support', path: '/decisions', icon: ShieldCheck },
-  { index: '07', label: 'Station Directory', path: '/stations', icon: Database },
-  { index: '08', label: 'Reports & Data', path: '/reports', icon: FileBarChart2 },
+  { index: '01', label: 'District Overview', path: '/', icon: LayoutDashboard },
+  { index: '02', label: 'Groundwater Monitoring', path: '/monitor', icon: Activity },
+  { index: '03', label: 'Water Quality & Pollution', path: '/water-quality', icon: FlaskConical },
+  { index: '04', label: 'Alerts & Risk Assessment', path: '/alerts', icon: BellRing, hasAlertBadge: true },
+  { index: '05', label: 'Action Management', path: '/actions', icon: ClipboardCheck },
 ];

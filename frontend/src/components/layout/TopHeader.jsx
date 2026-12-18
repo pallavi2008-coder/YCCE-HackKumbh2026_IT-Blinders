@@ -22,6 +22,7 @@ export function TopHeader({ onOpenMobileSidebar }) {
     stations,
     alerts,
     backendHealth,
+    supabaseHealth,
     provenance,
     refreshData,
     loading,
@@ -94,7 +95,7 @@ export function TopHeader({ onOpenMobileSidebar }) {
           </span>
           <span className="jr-meta-chip">
             <Radio size={12} color="var(--accent-secondary)" />
-            DWLR Network · Demo Adapter
+            {provenance?.mode === 'SUPABASE_LIVE' ? 'Supabase Live DWLR' : 'DWLR Demo Telemetry'}
           </span>
           <span className="jr-meta-chip tabular-nums">
             <Clock size={12} color="var(--text-muted)" />
@@ -251,13 +252,13 @@ export function TopHeader({ onOpenMobileSidebar }) {
         <div
           className="jr-meta-chip"
           style={{
-            borderColor: backendHealth?.online ? 'var(--status-safe-border)' : 'var(--status-moderate-border)',
-            color: backendHealth?.online ? 'var(--status-safe)' : 'var(--status-moderate)',
+            borderColor: supabaseHealth?.online || backendHealth?.online ? 'var(--status-safe-border)' : 'var(--status-moderate-border)',
+            color: supabaseHealth?.online || backendHealth?.online ? 'var(--status-safe)' : 'var(--status-moderate)',
           }}
-          title={backendHealth?.message || 'Checking backend'}
+          title={supabaseHealth?.message || backendHealth?.message || 'Checking connection'}
         >
-          <span className={`jr-status-dot ${backendHealth?.online ? 'safe' : 'moderate'}`} />
-          <span>{backendHealth?.online ? 'Backend Linked' : 'Demo Telemetry'}</span>
+          <span className={`jr-status-dot ${supabaseHealth?.online || backendHealth?.online ? 'safe' : 'moderate'}`} />
+          <span>{supabaseHealth?.online ? 'Database Connected' : backendHealth?.online ? 'Backend Linked' : 'Demo Mode'}</span>
         </div>
       </div>
     </header>

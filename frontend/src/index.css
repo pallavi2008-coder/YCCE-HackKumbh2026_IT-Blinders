@@ -1,44 +1,44 @@
 @import "leaflet/dist/leaflet.css";
 
 :root {
-  /* Core Surfaces */
-  --bg-main: #07111F;
-  --bg-sidebar: #091522;
-  --bg-card: #0D1B2A;
-  --bg-elevated: #122438;
-  --bg-hover: #162C44;
-  --bg-input: #0A1624;
+  /* Core Surfaces — Clean Light Government Portal */
+  --bg-main: #F4F6F9;
+  --bg-sidebar: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F8FAFC;
+  --bg-hover: #EFF6FF;
+  --bg-input: #FFFFFF;
 
-  /* Accents & Semantic Status */
-  --accent-primary: #35D6E8;
-  --accent-primary-dim: rgba(53, 214, 232, 0.12);
-  --accent-primary-border: rgba(53, 214, 232, 0.34);
-  --accent-secondary: #16C79A;
-  --accent-secondary-dim: rgba(22, 199, 154, 0.12);
+  /* Navy/Blue Primary & Restrained Teal Accents */
+  --accent-primary: #1E3A8A;
+  --accent-primary-dim: rgba(30, 58, 138, 0.08);
+  --accent-primary-border: rgba(30, 58, 138, 0.25);
+  --accent-secondary: #0F766E;
+  --accent-secondary-dim: rgba(15, 118, 110, 0.09);
 
-  --status-safe: #22C55E;
-  --status-safe-dim: rgba(34, 197, 94, 0.13);
-  --status-safe-border: rgba(34, 197, 94, 0.32);
+  --status-safe: #15803D;
+  --status-safe-dim: #DCFCE7;
+  --status-safe-border: #86EFAC;
 
-  --status-moderate: #F59E0B;
-  --status-moderate-dim: rgba(245, 158, 11, 0.14);
-  --status-moderate-border: rgba(245, 158, 11, 0.34);
+  --status-moderate: #B45309;
+  --status-moderate-dim: #FEF3C7;
+  --status-moderate-border: #FCD34D;
 
-  --status-critical: #F05252;
-  --status-critical-dim: rgba(240, 82, 82, 0.14);
-  --status-critical-border: rgba(240, 82, 82, 0.36);
+  --status-critical: #B91C1C;
+  --status-critical-dim: #FEE2E2;
+  --status-critical-border: #FCA5A5;
 
   /* Typography */
-  --text-primary: #F1F5F9;
-  --text-secondary: #94A3B8;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
   --text-muted: #64748B;
 
-  /* Borders & Depth */
-  --border-subtle: rgba(148, 163, 184, 0.13);
-  --border-default: rgba(148, 163, 184, 0.2);
-  --border-strong: rgba(148, 163, 184, 0.32);
-  --shadow-panel: 0 8px 24px rgba(2, 8, 18, 0.45);
-  --shadow-elevated: 0 14px 36px rgba(2, 8, 18, 0.65);
+  /* Borders & Subtle Elevation */
+  --border-subtle: #E2E8F0;
+  --border-default: #CBD5E1;
+  --border-strong: #94A3B8;
+  --shadow-panel: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 10px 24px rgba(15, 23, 42, 0.1);
 
   /* Radii & Spacing */
   --radius-sm: 4px;
