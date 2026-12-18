@@ -1,0 +1,185 @@
+import { checkBackendHealth } from './apiClient';
+import { checkSupabaseHealth } from '../lib/supabaseClient';
+import { DATA_PROVENANCE, NAGPUR_STATIONS, DEMONSTRATION_ALERTS } from '../data/nagpurStations';
+
+/**
+ * Monitoring Service Adapter
+ * ---------------------------------------------------------------------------
+ * Currently checks the real `/api/health` endpoint and serves structured
+ * demonstration DWLR telemetry from `nagpurStations.js`.
+ * Replace body of fetchStations() when `/api/stations` is added to backend.
+ */
+export async function fetchMonitoringSnapshot() {
+  const [health, supabaseHealth] = await Promise.all([
+    checkBackendHealth(),
+    checkSupabaseHealth(),
+  ]);
+  const stations = NAGPUR_STATIONS;
+
+  const totalStations = stations.length;
+  const safeCount = stations.filter((s) => s.risk === 'safe').length;
+  const moderateCount = stations.filter((s) => s.risk === 'moderate').length;
+  const criticalCount = stations.filter((s) => s.risk === 'critical').length;
+  const onlineCount = stations.filter((s) => s.sensorStatus === 'online').length;
+  const avgLevelM = Number(
+    (stations.reduce((acc, s) => acc + s.currentLevelM, 0) / totalStations).toFixed(2)
+  );
+  const avgChange30dM = Number(
+    (stations.reduce((acc, s) => acc + s.change30dM, 0) / totalStations).toFixed(2)
+  );
+  const activeAlertsCount = DEMONSTRATION_ALERTS.filter((a) => a.status !== 'Resolved').length;
+  const avgReliability = Math.round(
+    stations.reduce((acc, s) => acc + s.reliabilityPct, 0) / totalStations
+  );
+
+  return {
+    provenance: DATA_PROVENANCE,
+    backendHealth: health,
+    supabaseHealth,
+    stations,
+    summary: {
+      totalStations,
+      onlineCount,
+      safeCount,
+      moderateCount,
+      criticalCount,
+      avgLevelM,
+      avgChange30dM,
+      activeAlertsCount,
+      dataCoveragePct: avgReliability,
+      operationalStatus: criticalCount >= 3 ? 'ELEVATED CRISIS WATCH' : 'NOMINAL',
+    },
+  };
+}
+
+/**
+ * Generates regional aggregate time series for 7D / 30D / 90D / 1Y views
+ * by averaging station series (or focusing on a selected station).
+ */
+export function getTrendSeriesForScope(stations, stationId = 'REGIONAL_AVG', horizonKey = '30D') {
+  if (!stations || stations.length === 0) return [];
+
+  const minDaysMap = {
+    '7D': -7,
+    '30D': -30,
+    '90D': -90,
+    '1Y': -360,
+  };
+  const minDay = minDaysMap[horizonKey] ?? -30;
+
+  if (stationId !== 'REGIONAL_AVG') {
+    const target = stations.find((s) => s.id === stationId) || stations[0];
+    return target.series.filter((pt) => pt.daysFromNow >= minDay);
+  }
+
+  // Build regional aggregate across all stations aligned by daysFromNow
+  const template = stations[0].series.filter((pt) => pt.daysFromNow >= minDay);
+  const avgThreshold = Number(
+    (stations.reduce((sum, s) => sum + s.criticalThresholdM, 0) / stations.length).toFixed(2)
+  );
+
+  return template.map((pt) => {
+    const matching = stations.map(
+      (s) => s.series.find((x) => x.daysFromNow === pt.daysFromNow) || pt
+    );
+    const actualVals = matching.map((m) => m.actual).filter((v) => v !== null);
+    const forecastVals = matching.map((m) => m.forecast).filter((v) => v !== null);
+    const lowVals = matching.map((m) => m.forecastLow).filter((v) => v !== null);
+    const highVals = matching.map((m) => m.forecastHigh).filter((v) => v !== null);
+
+    const avg = (arr) =>
+      arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2)) : null;
+
+    return {
+      date: pt.date,
+      daysFromNow: pt.daysFromNow,
+      actual: avg(actualVals),
+      forecast: avg(forecastVals),
+      forecastLow: avg(lowVals),
+      forecastHigh: avg(highVals),
+      criticalThreshold: avgThreshold,
+      isForecast: pt.isForecast,
+    };
+  });
+}
+
+/**
+ * Generates actionable intelligence insights directly backed by station telemetry.
+ */
+export function deriveIntelligenceInsights(stations) {
+  if (!stations || stations.length === 0) return [];
+
+  const insights = [];
+  const rapidDecline = [...stations]
+    .filter((s) => s.change30dM >= 1.2)
+    .sort((a, b) => b.change30dM - a.change30dM);
+
+  if (rapidDecline.length > 0) {
+    const top = rapidDecline[0];
+    insights.push({
+      id: 'INS-01',
+      title: 'Accelerated Industrial Corridor Drawdown',
+      severity: 'critical',
+      evidence: `${rapidDecline.length} stations declined >1.2 m in 30 days; steepest drop at ${top.name} (+${top.change30dM.toFixed(2)} m).`,
+      affectedStation: `${top.id} · ${top.tehsil}`,
+      timeInfo: 'Last 30 days',
+    });
+  }
+
+  const highVariance = [...stations]
+    .filter((s) => s.fluctuationIndex >= 0.7)
+    .sort((a, b) => b.fluctuationIndex - a.fluctuationIndex);
+
+  if (highVariance.length > 0) {
+    const top = highVariance[0];
+    insights.push({
+      id: 'INS-02',
+      title: 'Unusual Sub-Daily Pumping Fluctuations',
+      severity: 'moderate',
+      evidence: `Variance index ${top.fluctuationIndex.toFixed(2)} indicates intermittent high-capacity extraction cycles.`,
+      affectedStation: `${top.id} · ${top.name}`,
+      timeInfo: 'Past 14 days',
+    });
+  }
+
+  const emerging = stations.filter(
+    (s) => s.risk === 'moderate' && s.criticalThresholdM - s.currentLevelM <= 2.0
+  );
+  if (emerging.length > 0) {
+    const names = emerging.map((s) => s.tehsil).join(', ');
+    insights.push({
+      id: 'INS-03',
+      title: 'Emerging Pre-Critical Pockets Identified',
+      severity: 'moderate',
+      evidence: `${emerging.length} moderate-risk stations sit within 2.0 m of critical breach (${names}).`,
+      affectedStation: emerging[0].id,
+      timeInfo: 'Projected 30–60d window',
+    });
+  }
+
+  const delayedSensors = stations.filter((s) => s.sensorStatus === 'delayed' || s.reliabilityPct < 90);
+  if (delayedSensors.length > 0) {
+    insights.push({
+      id: 'INS-04',
+      title: 'DWLR Telemetry Quality & Uplink Lag',
+      severity: 'moderate',
+      evidence: `${delayedSensors.length} stations (${delayedSensors.map((s) => s.id).join(', ')}) show packet integrity <90% or delayed uplink.`,
+      affectedStation: `${delayedSensors[0].id} · ${delayedSensors[0].tehsil}`,
+      timeInfo: 'Real-time audit',
+    });
+  }
+
+  const recovering = stations.filter((s) => s.trend === 'rising');
+  if (recovering.length > 0) {
+    insights.push({
+      id: 'INS-05',
+      title: 'Canal Command Recharge Stability',
+      severity: 'safe',
+      evidence: `${recovering.length} northern/eastern stations (Ramtek, Parseoni) show net positive water table recovery.`,
+      affectedStation: `${recovering[0].id} · ${recovering[0].tehsil}`,
+      timeInfo: 'Last 30 days',
+    });
+  }
+
+  return insights;
+}
