@@ -1,0 +1,119 @@
+import { NavLink } from 'react-router-dom';
+import {
+  Droplets,
+  ChevronLeft,
+  ChevronRight,
+  Settings,
+} from 'lucide-react';
+import { NAV_ITEMS } from './navItems';
+import { useJalrakshakData } from '../../hooks/useJalrakshakData';
+import { formatDateTime } from '../../utils/groundwaterUtils';
+
+export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile }) {
+  const { summary, backendHealth, provenance, setSettingsOpen } = useJalrakshakData();
+
+  return (
+    <aside className={`jr-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
+      {/* Brand */}
+      <div className="jr-sidebar-brand">
+        <div className="jr-brand-mark">
+          <div className="jr-brand-icon">
+            <Droplets size={18} />
+          </div>
+          {!collapsed && (
+            <div className="jr-brand-text">
+              <span className="jr-brand-title">JALRAKSHAK</span>
+              <span className="jr-brand-subtitle">Groundwater Intelligence</span>
+            </div>
+          )}
+        </div>
+        <button
+          className="jr-collapse-btn"
+          onClick={onToggleCollapse}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label="Toggle sidebar width"
+        >
+          {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+        </button>
+      </div>
+
+      {/* Navigation */}
+      <nav className="jr-nav-section" aria-label="Primary navigation">
+        {!collapsed && <div className="jr-nav-label">Operations Console</div>}
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              end={item.path === '/'}
+              onClick={onCloseMobile}
+              className={({ isActive }) => `jr-nav-item ${isActive ? 'active' : ''}`}
+              title={collapsed ? `${item.index} — ${item.label}` : undefined}
+            >
+              {!collapsed && <span className="jr-nav-index">{item.index}</span>}
+              <Icon size={16} className="jr-nav-icon" style={{ flexShrink: 0 }} />
+              {!collapsed && (
+                <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  {item.label}
+                </span>
+              )}
+              {!collapsed && item.hasAlertBadge && summary?.activeAlertsCount > 0 && (
+                <span className="jr-nav-badge">{summary.activeAlertsCount}</span>
+              )}
+            </NavLink>
+          );
+        })}
+      </nav>
+
+      {/* Footer: System Health, Sync Status, Profile, Settings */}
+      <div className="jr-sidebar-footer">
+        {!collapsed && (
+          <div className="jr-health-card">
+            <div className="jr-health-row">
+              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>System Health</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, color: backendHealth?.online ? 'var(--status-safe)' : 'var(--status-moderate)' }}>
+                <span className={`jr-status-dot ${backendHealth?.online ? 'safe' : 'moderate'}`} />
+                {backendHealth?.online ? 'API Online' : 'Demo Mode'}
+              </span>
+            </div>
+            <div className="jr-health-row">
+              <span>Telemetry Coverage</span>
+              <span className="mono tabular-nums" style={{ color: 'var(--accent-primary)' }}>
+                {summary ? `${summary.dataCoveragePct}%` : '—'}
+              </span>
+            </div>
+            <div className="jr-health-row">
+              <span>Last Sync</span>
+              <span className="tabular-nums" style={{ fontSize: 10.5 }}>
+                {provenance ? formatDateTime(provenance.lastSyncIso).split(',')[1] || '11:45' : '—'}
+              </span>
+            </div>
+          </div>
+        )}
+
+        <div className="jr-profile-row" style={{ justifyContent: collapsed ? 'center' : 'space-between' }}>
+          {!collapsed && (
+            <div className="jr-profile-info">
+              <div className="jr-avatar">DC</div>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  District Cell · Nagpur
+                </div>
+                <div style={{ fontSize: 10.5, color: 'var(--text-muted)' }}>GSDA Authority View</div>
+              </div>
+            </div>
+          )}
+          <button
+            className="jr-icon-btn"
+            onClick={() => setSettingsOpen(true)}
+            title="Platform Settings"
+            aria-label="Open platform settings"
+          >
+            <Settings size={15} />
+          </button>
+        </div>
+      </div>
+    </aside>
+  );
+}
