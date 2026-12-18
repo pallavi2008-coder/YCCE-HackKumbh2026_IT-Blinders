@@ -1,4 +1,5 @@
 import { checkBackendHealth } from './apiClient';
+import { checkSupabaseHealth } from '../lib/supabaseClient';
 import { DATA_PROVENANCE, NAGPUR_STATIONS, DEMONSTRATION_ALERTS } from '../data/nagpurStations';
 
 /**
@@ -9,7 +10,10 @@ import { DATA_PROVENANCE, NAGPUR_STATIONS, DEMONSTRATION_ALERTS } from '../data/
  * Replace body of fetchStations() when `/api/stations` is added to backend.
  */
 export async function fetchMonitoringSnapshot() {
-  const health = await checkBackendHealth();
+  const [health, supabaseHealth] = await Promise.all([
+    checkBackendHealth(),
+    checkSupabaseHealth(),
+  ]);
   const stations = NAGPUR_STATIONS;
 
   const totalStations = stations.length;
@@ -31,6 +35,7 @@ export async function fetchMonitoringSnapshot() {
   return {
     provenance: DATA_PROVENANCE,
     backendHealth: health,
+    supabaseHealth,
     stations,
     summary: {
       totalStations,

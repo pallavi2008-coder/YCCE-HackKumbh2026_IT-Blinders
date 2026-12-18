@@ -98,6 +98,7 @@ export function JalrakshakProvider({ children }) {
       ? { ...snapshot.summary, activeAlertsCount }
       : null,
     backendHealth: snapshot?.backendHealth || null,
+    supabaseHealth: snapshot?.supabaseHealth || null,
     provenance: snapshot?.provenance || null,
     alerts,
     updateAlertStatus,
