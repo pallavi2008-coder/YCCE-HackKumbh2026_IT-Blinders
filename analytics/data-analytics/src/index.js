@@ -40,8 +40,17 @@ import {
   DEFAULT_ANALYTICS_CONFIG,
   analyzeAllStations,
   analyzeStationGroundwater,
+  calculateAverage,
+  calculateHistoricalStatistics,
+  calculateLatestReading,
+  calculateMaximum,
+  calculateMinimum,
+  clearAnalyticsCache,
   computeLinearRegression,
+  getAllStations,
+  getStationReadings,
   roundTo,
+  saveHistoricalAnalyticsReport,
 } from "./groundwaterAnalytics.js";
 import {
   DEFAULT_FORECAST_CONFIG,
@@ -350,8 +359,17 @@ export {
   runDataPreprocessing,
   computeLinearRegression,
   roundTo,
+  clearAnalyticsCache,
+  getAllStations,
+  getStationReadings,
+  calculateAverage,
+  calculateMinimum,
+  calculateMaximum,
+  calculateLatestReading,
+  calculateHistoricalStatistics,
   analyzeStationGroundwater,
   analyzeAllStations,
+  saveHistoricalAnalyticsReport,
   forecastStation,
   assessStationRisk,
   assessDistrictRisk,
@@ -402,6 +420,19 @@ if (isMain && process.argv.includes("--stage1")) {
       console.error("Preprocessing failed:", err.message);
       process.exitCode = 1;
     });
+} else if (isMain && process.argv.includes("--analytics")) {
+  const saved = saveHistoricalAnalyticsReport();
+  const report = saved.report;
+  console.log("=== JALRAKSHAK HISTORICAL GROUNDWATER ANALYSIS ===");
+  console.log(`Source: ${report.sourceFile}`);
+  console.log(
+    `Total Stations: ${report.totalStations} | Sufficient (>=365 days): ${report.sufficientDataStationsCount} | Insufficient (<365 days): ${report.insufficientDataStationsCount}`
+  );
+  console.log(
+    "Insufficient Historical Data Stations:",
+    report.insufficientDataStations
+  );
+  console.log("Saved Historical Reports:", saved.files);
 } else if (isMain && process.argv.includes("--stage2")) {
   runNagpurAnalyticsPipeline()
     .then((result) => {

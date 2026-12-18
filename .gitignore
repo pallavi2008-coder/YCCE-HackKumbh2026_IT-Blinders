@@ -15,3 +15,5 @@ build/
 # System files
 .DS_Store
 Thumbs.dbanalytics/data-analytics/data/processed/cleaned-groundwater-dataset.ndjson
+
+analytics/data-analytics/data/processed/cleaned-groundwater-dataset.ndjson
