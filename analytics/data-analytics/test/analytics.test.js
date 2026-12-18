@@ -18,6 +18,7 @@ import {
   forecastStation,
   loadGroundwaterFromString,
   parseAcquisitionTimestamp,
+  resolveCsvPath,
   runNagpurAnalyticsPipeline,
   runStage1Validation,
   saveStage1ProcessedOutputs,
@@ -25,8 +26,7 @@ import {
   validateStationData,
 } from "../src/index.js";
 
-const REAL_CSV_PATH =
-  "C:\\Users\\tejas\\Downloads\\5b0a8a48-83cf-4ffd-8cf2-5e299e51dc60.csv";
+const REAL_CSV_PATH = resolveCsvPath();
 
 let passed = 0;
 

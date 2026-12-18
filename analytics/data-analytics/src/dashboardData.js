@@ -5,7 +5,10 @@
  * and Leaflet-ready JSON payloads for Member 1 (React) and Member 2 (Express).
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import { roundTo } from "./groundwaterAnalytics.js";
+import { DEFAULT_PROCESSED_DIR } from "./dataValidation.js";
 
 const TIER_COLOR_MAP = {
   Critical: "#dc2626",
@@ -208,6 +211,76 @@ export function buildStationDashboardPayload(stationBundle, options = {}) {
     charts: {
       monthlyTrend: analytics.monthlySeries,
       dailyAndForecast: [...historySeries, ...futureSeries],
+    },
+  };
+}
+
+/**
+ * Saves Stage 2 analytics, forecasting, risk distribution, alerts, and Recharts
+ * dashboard JSON outputs into data/processed/ for Member 1 & Member 2 inspection.
+ *
+ * @param {object} pipelineResult - Output of runNagpurAnalyticsPipeline()
+ * @param {string} [outputDir=DEFAULT_PROCESSED_DIR]
+ * @returns {object} Paths of saved JSON files
+ */
+export function saveStage2DashboardOutputs(
+  pipelineResult,
+  outputDir = DEFAULT_PROCESSED_DIR
+) {
+  fs.mkdirSync(outputDir, { recursive: true });
+
+  const overview = buildOverviewDashboardPayload(pipelineResult, {
+    topN: 91,
+    maxAlerts: 100,
+  });
+
+  const stationsAnalytics = pipelineResult.stationBundles.map((b) =>
+    buildStationDashboardPayload(b, { historyDays: 90, horizon: 30 })
+  );
+
+  const overviewPath = path.join(outputDir, "dashboard-overview.json");
+  const riskAlertsPath = path.join(outputDir, "district-risk-and-alerts.json");
+  const stationsAnalyticsPath = path.join(
+    outputDir,
+    "stations-analytics-and-forecasts.json"
+  );
+
+  fs.writeFileSync(overviewPath, JSON.stringify(overview, null, 2), "utf8");
+  fs.writeFileSync(
+    riskAlertsPath,
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString(),
+        sourceFile: pipelineResult.sourceFile,
+        districtRisk: pipelineResult.districtRisk,
+        districtAlerts: pipelineResult.districtAlerts,
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+  fs.writeFileSync(
+    stationsAnalyticsPath,
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString(),
+        sourceFile: pipelineResult.sourceFile,
+        stationCount: stationsAnalytics.length,
+        stations: stationsAnalytics,
+      },
+      null,
+      2
+    ),
+    "utf8"
+  );
+
+  return {
+    outputDir,
+    files: {
+      dashboardOverview: overviewPath,
+      districtRiskAndAlerts: riskAlertsPath,
+      stationsAnalyticsAndForecasts: stationsAnalyticsPath,
     },
   };
 }

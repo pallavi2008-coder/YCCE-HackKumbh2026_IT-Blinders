@@ -5,8 +5,12 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "test": "node test/analytics.test.js",
+    "test": "node test/dataValidation.test.js && node test/dataPreprocessing.test.js && node test/analytics.test.js",
+    "test:stage1": "node test/dataValidation.test.js",
+    "test:preprocessing": "node test/dataPreprocessing.test.js",
     "stage1": "node src/index.js --stage1",
+    "preprocess": "node src/index.js --preprocess",
+    "stage2": "node src/index.js --stage2",
     "demo": "node src/index.js --demo"
   },
   "keywords": [

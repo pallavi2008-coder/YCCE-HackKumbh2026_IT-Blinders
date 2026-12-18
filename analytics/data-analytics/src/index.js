@@ -28,6 +28,15 @@ import {
   validateStationData,
 } from "./dataValidation.js";
 import {
+  DEFAULT_PREPROCESSING_CONFIG,
+  computeIqrStats,
+  preprocessLoadedDataset,
+  preprocessStation,
+  runDataPreprocessing,
+  savePreprocessedOutputs,
+  standardizeStationId,
+} from "./dataPreprocessing.js";
+import {
   DEFAULT_ANALYTICS_CONFIG,
   analyzeAllStations,
   analyzeStationGroundwater,
@@ -51,6 +60,7 @@ import {
 import {
   buildOverviewDashboardPayload,
   buildStationDashboardPayload,
+  saveStage2DashboardOutputs,
 } from "./dashboardData.js";
 
 export async function runStage1Validation(options = {}) {
@@ -316,6 +326,7 @@ export {
   MEASUREMENT_COLUMN_NAME,
   DEFAULT_PROCESSED_DIR,
   DEFAULT_VALIDATION_CONFIG,
+  DEFAULT_PREPROCESSING_CONFIG,
   DEFAULT_ANALYTICS_CONFIG,
   DEFAULT_FORECAST_CONFIG,
   DEFAULT_RISK_CONFIG,
@@ -331,6 +342,12 @@ export {
   prepareStationHistoricalTimeSeries,
   buildDataQualityReport,
   saveStage1ProcessedOutputs,
+  computeIqrStats,
+  standardizeStationId,
+  preprocessStation,
+  preprocessLoadedDataset,
+  savePreprocessedOutputs,
+  runDataPreprocessing,
   computeLinearRegression,
   roundTo,
   analyzeStationGroundwater,
@@ -342,6 +359,7 @@ export {
   generateDistrictAlerts,
   buildOverviewDashboardPayload,
   buildStationDashboardPayload,
+  saveStage2DashboardOutputs,
 };
 
 // CLI Demo Runner: `node src/index.js --demo`
@@ -369,6 +387,36 @@ if (isMain && process.argv.includes("--stage1")) {
     })
     .catch((err) => {
       console.error("Stage 1 failed:", err.message);
+      process.exitCode = 1;
+    });
+} else if (isMain && process.argv.includes("--preprocess")) {
+  runDataPreprocessing()
+    .then((prep) => {
+      console.log("=== JALRAKSHAK DATA PREPROCESSING ===");
+      console.log(`Source CSV: ${prep.sourceFile}`);
+      console.log(`Stations: ${prep.stationCount}`);
+      console.log("Totals:", prep.totals);
+      console.log("Saved Preprocessed Outputs:", prep.savedFiles);
+    })
+    .catch((err) => {
+      console.error("Preprocessing failed:", err.message);
+      process.exitCode = 1;
+    });
+} else if (isMain && process.argv.includes("--stage2")) {
+  runNagpurAnalyticsPipeline()
+    .then((result) => {
+      const saved = saveStage2DashboardOutputs(result);
+      const overview = buildOverviewDashboardPayload(result, { topN: 5 });
+      console.log("=== JALRAKSHAK STAGE 2: ANALYTICS, FORECASTING, RISK & ALERTS ===");
+      console.log(`Source CSV: ${result.sourceFile}`);
+      console.log(
+        `Stations: ${overview.kpis.activeStations}/${overview.kpis.totalStations} | Avg Risk: ${overview.kpis.averageRiskScore}/100 | Alerts: ${overview.kpis.totalAlerts}`
+      );
+      console.log("Risk Distribution:", overview.charts.riskDistribution);
+      console.log("Saved Stage 2 Outputs:", saved.files);
+    })
+    .catch((err) => {
+      console.error("Stage 2 failed:", err.message);
       process.exitCode = 1;
     });
 } else if (isMain && process.argv.includes("--demo")) {

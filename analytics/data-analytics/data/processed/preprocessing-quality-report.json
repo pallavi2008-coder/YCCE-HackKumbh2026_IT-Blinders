@@ -1,0 +1,2578 @@
+{
+  "reportGeneratedAt": "2026-12-18T06:57:51.923Z",
+  "stage": "Data Preprocessing",
+  "sourceFile": "C:\\Users\\tejas\\OneDrive\\Desktop\\project\\YCCE-HackKumbh2026_IT-Blinders\\analytics\\data-analytics\\data\\groundwater_data.csv.csv",
+  "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+  "measurementUnit": "meter",
+  "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+  "measurementConventionWarning": "Measurement sign convention is not explicitly confirmed in CSV metadata. Values are NOT assumed to be mbgl and are preserved unchanged.",
+  "stationCount": 91,
+  "totals": {
+    "totalRecords": 299164,
+    "validRecords": 275792,
+    "missingRecords": 5,
+    "duplicateRecords": 0,
+    "invalidTimestampRecords": 0,
+    "iqrOutlierRecords": 20384,
+    "unusualMeasurementRecords": 23367,
+    "cleanedDailyObservations": 71599
+  },
+  "preprocessingStepsApplied": [
+    "Parsed all CSV rows without modifying source file or deleting records.",
+    "Standardized Data Acquisition Time from DD-MM-YYYY HH:mm to ISO 8601 UTC strings.",
+    "Generated deterministic stationId identifiers while preserving originalStationName.",
+    "Detected missing/NaN values and duplicate _id or (Station, Timestamp) records.",
+    "Applied Tukey IQR fence (Q1 - 1.5*IQR to Q3 + 1.5*IQR) and telemetry range/sentinel checks to tag unusual measurements without deleting outliers.",
+    "Exported cleaned daily summaries and full tagged dataset separately."
+  ],
+  "stations": [
+    {
+      "stationId": "NGP-AJANGAON-BK",
+      "originalStationName": "Ajangaon Bk",
+      "tehsil": "Unspecified",
+      "latitude": 21.264952,
+      "longitude": 78.685945,
+      "rlMsl": 445,
+      "iqrStats": {
+        "sampleSize": 2945,
+        "available": true,
+        "q1": -10.51,
+        "median": -7.741,
+        "q3": -5.83,
+        "iqr": 4.68,
+        "lowerFence": -17.53,
+        "upperFence": 1.19
+      },
+      "counts": {
+        "totalRecords": 2947,
+        "validRecords": 2903,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 42,
+        "unusualMeasurementRecords": 44,
+        "cleanedDailyObservations": 745
+      }
+    },
+    {
+      "stationId": "NGP-AMBADA-SONAK",
+      "originalStationName": "Ambada (Sonak)",
+      "tehsil": "Unspecified",
+      "latitude": 21.269161,
+      "longitude": 78.551872,
+      "rlMsl": 428,
+      "iqrStats": {
+        "sampleSize": 1643,
+        "available": true,
+        "q1": -6.15,
+        "median": -3.28,
+        "q3": -2.4195,
+        "iqr": 3.7305,
+        "lowerFence": -11.7458,
+        "upperFence": 3.1763
+      },
+      "counts": {
+        "totalRecords": 1645,
+        "validRecords": 1499,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 144,
+        "unusualMeasurementRecords": 146,
+        "cleanedDailyObservations": 400
+      }
+    },
+    {
+      "stationId": "NGP-BAHADURA",
+      "originalStationName": "Bahadura",
+      "tehsil": "NAGPUR (RURAL)",
+      "latitude": 21.08611111,
+      "longitude": 79.16750278,
+      "rlMsl": 348.6,
+      "iqrStats": {
+        "sampleSize": 4021,
+        "available": true,
+        "q1": -3.442,
+        "median": -2.73,
+        "q3": -2.035,
+        "iqr": 1.407,
+        "lowerFence": -5.5525,
+        "upperFence": 0.0755
+      },
+      "counts": {
+        "totalRecords": 4024,
+        "validRecords": 3638,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 383,
+        "unusualMeasurementRecords": 386,
+        "cleanedDailyObservations": 915
+      }
+    },
+    {
+      "stationId": "NGP-BESUR",
+      "originalStationName": "Besur",
+      "tehsil": "BHIWAPUR",
+      "latitude": 20.69166667,
+      "longitude": 79.26778056,
+      "rlMsl": 277,
+      "iqrStats": {
+        "sampleSize": 4152,
+        "available": true,
+        "q1": -5.8425,
+        "median": -4.053,
+        "q3": -2.8298,
+        "iqr": 3.0128,
+        "lowerFence": -10.3616,
+        "upperFence": 1.6894
+      },
+      "counts": {
+        "totalRecords": 4152,
+        "validRecords": 3626,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 523,
+        "unusualMeasurementRecords": 526,
+        "cleanedDailyObservations": 912
+      }
+    },
+    {
+      "stationId": "NGP-BHANEGAON-1",
+      "originalStationName": "Bhanegaon_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.263096,
+      "longitude": 79.126087,
+      "rlMsl": 244,
+      "iqrStats": {
+        "sampleSize": 3276,
+        "available": true,
+        "q1": -9.081,
+        "median": -8.445,
+        "q3": -8.4007,
+        "iqr": 0.6803,
+        "lowerFence": -10.1014,
+        "upperFence": -7.3804
+      },
+      "counts": {
+        "totalRecords": 3638,
+        "validRecords": 2297,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 1341,
+        "unusualMeasurementRecords": 1341,
+        "cleanedDailyObservations": 696
+      }
+    },
+    {
+      "stationId": "NGP-BHISHNUR-1",
+      "originalStationName": "Bhishnur_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.358792,
+      "longitude": 78.510874,
+      "rlMsl": 381,
+      "iqrStats": {
+        "sampleSize": 3804,
+        "available": true,
+        "q1": -31.7,
+        "median": -26.27,
+        "q3": -21.375,
+        "iqr": 10.325,
+        "lowerFence": -47.1875,
+        "upperFence": -5.8875
+      },
+      "counts": {
+        "totalRecords": 3806,
+        "validRecords": 3803,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 3,
+        "unusualMeasurementRecords": 3,
+        "cleanedDailyObservations": 979
+      }
+    },
+    {
+      "stationId": "NGP-BIHALGONDI",
+      "originalStationName": "Bihalgondi",
+      "tehsil": "Unspecified",
+      "latitude": 21.159326,
+      "longitude": 78.666362,
+      "rlMsl": 478,
+      "iqrStats": {
+        "sampleSize": 3689,
+        "available": true,
+        "q1": -13.9,
+        "median": -8.03,
+        "q3": -6.39,
+        "iqr": 7.51,
+        "lowerFence": -25.165,
+        "upperFence": 4.875
+      },
+      "counts": {
+        "totalRecords": 3691,
+        "validRecords": 3627,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 62,
+        "unusualMeasurementRecords": 64,
+        "cleanedDailyObservations": 938
+      }
+    },
+    {
+      "stationId": "NGP-BINA-1",
+      "originalStationName": "Bina_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.263799,
+      "longitude": 79.163612,
+      "rlMsl": 221,
+      "iqrStats": {
+        "sampleSize": 3625,
+        "available": true,
+        "q1": -17.971,
+        "median": -17.363,
+        "q3": -16.66,
+        "iqr": 1.311,
+        "lowerFence": -19.9375,
+        "upperFence": -14.6935
+      },
+      "counts": {
+        "totalRecords": 3640,
+        "validRecords": 2742,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 898,
+        "unusualMeasurementRecords": 898,
+        "cleanedDailyObservations": 698
+      }
+    },
+    {
+      "stationId": "NGP-BORI-2",
+      "originalStationName": "Bori_2",
+      "tehsil": "Unspecified",
+      "latitude": 21.355813,
+      "longitude": 78.671227,
+      "rlMsl": 444,
+      "iqrStats": {
+        "sampleSize": 3863,
+        "available": true,
+        "q1": -5.113,
+        "median": -3.507,
+        "q3": -0.93,
+        "iqr": 4.183,
+        "lowerFence": -11.3875,
+        "upperFence": 5.3445
+      },
+      "counts": {
+        "totalRecords": 3870,
+        "validRecords": 3863,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 7,
+        "cleanedDailyObservations": 1002
+      }
+    },
+    {
+      "stationId": "NGP-CHACHER",
+      "originalStationName": "Chacher",
+      "tehsil": "MOUDA",
+      "latitude": 21.27916667,
+      "longitude": 79.33750278,
+      "rlMsl": 289,
+      "iqrStats": {
+        "sampleSize": 3164,
+        "available": true,
+        "q1": -8.4622,
+        "median": -5.5325,
+        "q3": -3.8598,
+        "iqr": 4.6025,
+        "lowerFence": -15.366,
+        "upperFence": 3.044
+      },
+      "counts": {
+        "totalRecords": 4160,
+        "validRecords": 3164,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 996,
+        "cleanedDailyObservations": 791
+      }
+    },
+    {
+      "stationId": "NGP-CHANDKAPUR",
+      "originalStationName": "Chandkapur",
+      "tehsil": "Saoner",
+      "latitude": 21.291978,
+      "longitude": 79.106565,
+      "rlMsl": 323,
+      "iqrStats": {
+        "sampleSize": 3647,
+        "available": true,
+        "q1": -13.267,
+        "median": -13.227,
+        "q3": -12.9445,
+        "iqr": 0.3225,
+        "lowerFence": -13.7507,
+        "upperFence": -12.4608
+      },
+      "counts": {
+        "totalRecords": 3656,
+        "validRecords": 2720,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 936,
+        "unusualMeasurementRecords": 936,
+        "cleanedDailyObservations": 692
+      }
+    },
+    {
+      "stationId": "NGP-CHICHOLI-1",
+      "originalStationName": "Chicholi_1",
+      "tehsil": "Saoner",
+      "latitude": 21.268257,
+      "longitude": 79.116561,
+      "rlMsl": 244,
+      "iqrStats": {
+        "sampleSize": 3652,
+        "available": true,
+        "q1": -9.67,
+        "median": -9.0415,
+        "q3": -7.87,
+        "iqr": 1.8,
+        "lowerFence": -12.37,
+        "upperFence": -5.17
+      },
+      "counts": {
+        "totalRecords": 3664,
+        "validRecords": 2894,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 770,
+        "unusualMeasurementRecords": 770,
+        "cleanedDailyObservations": 727
+      }
+    },
+    {
+      "stationId": "NGP-CHIKHALI-MALODE",
+      "originalStationName": "Chikhali (Malode)",
+      "tehsil": "Unspecified",
+      "latitude": 21.217747,
+      "longitude": 78.6898,
+      "rlMsl": 488,
+      "iqrStats": {
+        "sampleSize": 3169,
+        "available": true,
+        "q1": -4.826,
+        "median": -4.79,
+        "q3": -4.71,
+        "iqr": 0.116,
+        "lowerFence": -5,
+        "upperFence": -4.536
+      },
+      "counts": {
+        "totalRecords": 3176,
+        "validRecords": 2512,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 664,
+        "unusualMeasurementRecords": 664,
+        "cleanedDailyObservations": 645
+      }
+    },
+    {
+      "stationId": "NGP-CHIKHALI-MASOD",
+      "originalStationName": "Chikhali (Masod)",
+      "tehsil": "Unspecified",
+      "latitude": 21.096698,
+      "longitude": 78.608633,
+      "rlMsl": 506,
+      "iqrStats": {
+        "sampleSize": 3514,
+        "available": true,
+        "q1": -27.839,
+        "median": -22.73,
+        "q3": -17.2,
+        "iqr": 10.639,
+        "lowerFence": -43.7975,
+        "upperFence": -1.2415
+      },
+      "counts": {
+        "totalRecords": 3514,
+        "validRecords": 3514,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 906
+      }
+    },
+    {
+      "stationId": "NGP-DHAWALAPUR",
+      "originalStationName": "Dhawalapur",
+      "tehsil": "Unspecified",
+      "latitude": 21.26569,
+      "longitude": 78.655406,
+      "rlMsl": 437,
+      "iqrStats": {
+        "sampleSize": 3641,
+        "available": true,
+        "q1": -11.449,
+        "median": -7.37,
+        "q3": -4.47,
+        "iqr": 6.979,
+        "lowerFence": -21.9175,
+        "upperFence": 5.9985
+      },
+      "counts": {
+        "totalRecords": 3641,
+        "validRecords": 3641,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 944
+      }
+    },
+    {
+      "stationId": "NGP-DHURKHEDA",
+      "originalStationName": "Dhurkheda",
+      "tehsil": "Unspecified",
+      "latitude": 21.112783,
+      "longitude": 78.614008,
+      "rlMsl": 442,
+      "iqrStats": {
+        "sampleSize": 2086,
+        "available": true,
+        "q1": -9.96,
+        "median": -8.26,
+        "q3": -5.4025,
+        "iqr": 4.5575,
+        "lowerFence": -16.7963,
+        "upperFence": 1.4337
+      },
+      "counts": {
+        "totalRecords": 2086,
+        "validRecords": 2086,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 559
+      }
+    },
+    {
+      "stationId": "NGP-DIGRAS-BK",
+      "originalStationName": "Digras (Bk)",
+      "tehsil": "Unspecified",
+      "latitude": 21.330837,
+      "longitude": 78.544541,
+      "rlMsl": 411,
+      "iqrStats": {
+        "sampleSize": 3042,
+        "available": true,
+        "q1": -14.87,
+        "median": -13.03,
+        "q3": -11.1725,
+        "iqr": 3.6975,
+        "lowerFence": -20.4162,
+        "upperFence": -5.6262
+      },
+      "counts": {
+        "totalRecords": 3042,
+        "validRecords": 3042,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 819
+      }
+    },
+    {
+      "stationId": "NGP-DODKI",
+      "originalStationName": "Dodki",
+      "tehsil": "Unspecified",
+      "latitude": 21.100666,
+      "longitude": 78.663312,
+      "rlMsl": 500,
+      "iqrStats": {
+        "sampleSize": 2210,
+        "available": true,
+        "q1": -19.8075,
+        "median": -16.345,
+        "q3": -0.8025,
+        "iqr": 19.005,
+        "lowerFence": -48.315,
+        "upperFence": 27.705
+      },
+      "counts": {
+        "totalRecords": 2213,
+        "validRecords": 2209,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 4,
+        "cleanedDailyObservations": 603
+      }
+    },
+    {
+      "stationId": "NGP-DONGARGAON-3",
+      "originalStationName": "Dongargaon_3",
+      "tehsil": "Unspecified",
+      "latitude": 21.305135,
+      "longitude": 78.603904,
+      "rlMsl": 328,
+      "iqrStats": {
+        "sampleSize": 3788,
+        "available": true,
+        "q1": -26.03,
+        "median": -25.36,
+        "q3": -24.5,
+        "iqr": 1.53,
+        "lowerFence": -28.325,
+        "upperFence": -22.205
+      },
+      "counts": {
+        "totalRecords": 3789,
+        "validRecords": 2991,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 798,
+        "unusualMeasurementRecords": 798,
+        "cleanedDailyObservations": 761
+      }
+    },
+    {
+      "stationId": "NGP-DORLI-BHANDWALKAR",
+      "originalStationName": "Dorli (Bhandwalkar)",
+      "tehsil": "Unspecified",
+      "latitude": 21.37083,
+      "longitude": 78.574299,
+      "rlMsl": 400,
+      "iqrStats": {
+        "sampleSize": 3622,
+        "available": true,
+        "q1": -33.355,
+        "median": -25.6655,
+        "q3": -3.9,
+        "iqr": 29.455,
+        "lowerFence": -77.5375,
+        "upperFence": 40.2825
+      },
+      "counts": {
+        "totalRecords": 3624,
+        "validRecords": 3258,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 366,
+        "cleanedDailyObservations": 837
+      }
+    },
+    {
+      "stationId": "NGP-DUDHALA-2",
+      "originalStationName": "Dudhala_2",
+      "tehsil": "Unspecified",
+      "latitude": 21.143178,
+      "longitude": 78.65502,
+      "rlMsl": 461,
+      "iqrStats": {
+        "sampleSize": 2319,
+        "available": true,
+        "q1": -10.55,
+        "median": -9.09,
+        "q3": -5.521,
+        "iqr": 5.029,
+        "lowerFence": -18.0935,
+        "upperFence": 2.0225
+      },
+      "counts": {
+        "totalRecords": 2338,
+        "validRecords": 2316,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 3,
+        "unusualMeasurementRecords": 22,
+        "cleanedDailyObservations": 631
+      }
+    },
+    {
+      "stationId": "NGP-FETRI-1",
+      "originalStationName": "Fetri_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.278151,
+      "longitude": 78.524715,
+      "rlMsl": 426,
+      "iqrStats": {
+        "sampleSize": 3022,
+        "available": true,
+        "q1": -6.27,
+        "median": -4.27,
+        "q3": -2.3025,
+        "iqr": 3.9675,
+        "lowerFence": -12.2212,
+        "upperFence": 3.6488
+      },
+      "counts": {
+        "totalRecords": 3025,
+        "validRecords": 3022,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 3,
+        "cleanedDailyObservations": 816
+      }
+    },
+    {
+      "stationId": "NGP-GANESHPUR-3",
+      "originalStationName": "Ganeshpur_3",
+      "tehsil": "Unspecified",
+      "latitude": 21.172352,
+      "longitude": 78.671609,
+      "rlMsl": 457,
+      "iqrStats": {
+        "sampleSize": 2201,
+        "available": true,
+        "q1": -12.82,
+        "median": -12.44,
+        "q3": -9.43,
+        "iqr": 3.39,
+        "lowerFence": -17.905,
+        "upperFence": -4.345
+      },
+      "counts": {
+        "totalRecords": 2201,
+        "validRecords": 2032,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 169,
+        "unusualMeasurementRecords": 169,
+        "cleanedDailyObservations": 560
+      }
+    },
+    {
+      "stationId": "NGP-GANGALDOH",
+      "originalStationName": "Gangaldoh",
+      "tehsil": "Unspecified",
+      "latitude": 21.303782,
+      "longitude": 78.663836,
+      "rlMsl": 497,
+      "iqrStats": {
+        "sampleSize": 2843,
+        "available": true,
+        "q1": -3.12,
+        "median": -2.58,
+        "q3": -2.13,
+        "iqr": 0.99,
+        "lowerFence": -4.605,
+        "upperFence": -0.645
+      },
+      "counts": {
+        "totalRecords": 2846,
+        "validRecords": 2655,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 189,
+        "unusualMeasurementRecords": 191,
+        "cleanedDailyObservations": 691
+      }
+    },
+    {
+      "stationId": "NGP-GHARATWADA",
+      "originalStationName": "Gharatwada",
+      "tehsil": "Unspecified",
+      "latitude": 21.229214,
+      "longitude": 78.607711,
+      "rlMsl": 442,
+      "iqrStats": {
+        "sampleSize": 2111,
+        "available": true,
+        "q1": -12.325,
+        "median": -6.65,
+        "q3": -3.42,
+        "iqr": 8.905,
+        "lowerFence": -25.6825,
+        "upperFence": 9.9375
+      },
+      "counts": {
+        "totalRecords": 2111,
+        "validRecords": 2111,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 589
+      }
+    },
+    {
+      "stationId": "NGP-GONDIDIGRAS",
+      "originalStationName": "Gondidigras",
+      "tehsil": "Unspecified",
+      "latitude": 21.365319,
+      "longitude": 78.59665,
+      "rlMsl": 409,
+      "iqrStats": {
+        "sampleSize": 3397,
+        "available": true,
+        "q1": -6.813,
+        "median": -5.31,
+        "q3": -3.92,
+        "iqr": 2.893,
+        "lowerFence": -11.1525,
+        "upperFence": 0.4195
+      },
+      "counts": {
+        "totalRecords": 3398,
+        "validRecords": 3397,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 878
+      }
+    },
+    {
+      "stationId": "NGP-GONHI",
+      "originalStationName": "Gonhi",
+      "tehsil": "Unspecified",
+      "latitude": 21.326574,
+      "longitude": 78.620058,
+      "rlMsl": 411,
+      "iqrStats": {
+        "sampleSize": 3632,
+        "available": true,
+        "q1": -13.578,
+        "median": -12.65,
+        "q3": -11.81,
+        "iqr": 1.768,
+        "lowerFence": -16.23,
+        "upperFence": -9.158
+      },
+      "counts": {
+        "totalRecords": 3632,
+        "validRecords": 2600,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 1032,
+        "unusualMeasurementRecords": 1032,
+        "cleanedDailyObservations": 660
+      }
+    },
+    {
+      "stationId": "NGP-HATLA-1",
+      "originalStationName": "Hatla_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.260887,
+      "longitude": 78.660235,
+      "rlMsl": 461,
+      "iqrStats": {
+        "sampleSize": 3672,
+        "available": true,
+        "q1": -5.68,
+        "median": -5.2,
+        "q3": -4.47,
+        "iqr": 1.21,
+        "lowerFence": -7.495,
+        "upperFence": -2.655
+      },
+      "counts": {
+        "totalRecords": 3674,
+        "validRecords": 2983,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 691,
+        "unusualMeasurementRecords": 691,
+        "cleanedDailyObservations": 779
+      }
+    },
+    {
+      "stationId": "NGP-HINGANA-BA",
+      "originalStationName": "Hingana (Ba)",
+      "tehsil": "Parshioni",
+      "latitude": 21.301951,
+      "longitude": 79.151855,
+      "rlMsl": 317,
+      "iqrStats": {
+        "sampleSize": 3882,
+        "available": true,
+        "q1": -12.6543,
+        "median": -11.6145,
+        "q3": -5.2695,
+        "iqr": 7.3848,
+        "lowerFence": -23.7314,
+        "upperFence": 5.8076
+      },
+      "counts": {
+        "totalRecords": 3905,
+        "validRecords": 3626,
+        "missingRecords": 5,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 251,
+        "unusualMeasurementRecords": 274,
+        "cleanedDailyObservations": 823
+      }
+    },
+    {
+      "stationId": "NGP-ISAPUR-BK",
+      "originalStationName": "Isapur Bk",
+      "tehsil": "Unspecified",
+      "latitude": 21.329838,
+      "longitude": 78.648172,
+      "rlMsl": 450,
+      "iqrStats": {
+        "sampleSize": 3861,
+        "available": true,
+        "q1": -10.91,
+        "median": -9.09,
+        "q3": -6.84,
+        "iqr": 4.07,
+        "lowerFence": -17.015,
+        "upperFence": -0.735
+      },
+      "counts": {
+        "totalRecords": 3861,
+        "validRecords": 3816,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 45,
+        "unusualMeasurementRecords": 45,
+        "cleanedDailyObservations": 985
+      }
+    },
+    {
+      "stationId": "NGP-ISAPUR-KH",
+      "originalStationName": "Isapur Kh",
+      "tehsil": "Unspecified",
+      "latitude": 21.325681,
+      "longitude": 78.648367,
+      "rlMsl": 480,
+      "iqrStats": {
+        "sampleSize": 1285,
+        "available": true,
+        "q1": -3.35,
+        "median": -3.21,
+        "q3": -2.785,
+        "iqr": 0.565,
+        "lowerFence": -4.1975,
+        "upperFence": -1.9375
+      },
+      "counts": {
+        "totalRecords": 1309,
+        "validRecords": 1024,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 285,
+        "unusualMeasurementRecords": 285,
+        "cleanedDailyObservations": 274
+      }
+    },
+    {
+      "stationId": "NGP-JUNONA-FUKE",
+      "originalStationName": "Junona (Fuke)",
+      "tehsil": "Unspecified",
+      "latitude": 21.411594,
+      "longitude": 78.642201,
+      "rlMsl": 428,
+      "iqrStats": {
+        "sampleSize": 3651,
+        "available": true,
+        "q1": -24.51,
+        "median": -24.23,
+        "q3": -23.86,
+        "iqr": 0.65,
+        "lowerFence": -25.485,
+        "upperFence": -22.885
+      },
+      "counts": {
+        "totalRecords": 3652,
+        "validRecords": 3515,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 137,
+        "unusualMeasurementRecords": 137,
+        "cleanedDailyObservations": 904
+      }
+    },
+    {
+      "stationId": "NGP-KADHOLI",
+      "originalStationName": "Kadholi",
+      "tehsil": "KAMPTEE",
+      "latitude": 21.14444444,
+      "longitude": 79.25139167,
+      "rlMsl": 280.92,
+      "iqrStats": {
+        "sampleSize": 4215,
+        "available": true,
+        "q1": -5.15,
+        "median": -4.26,
+        "q3": -3.1925,
+        "iqr": 1.9575,
+        "lowerFence": -8.0863,
+        "upperFence": -0.2562
+      },
+      "counts": {
+        "totalRecords": 4216,
+        "validRecords": 3514,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 702,
+        "unusualMeasurementRecords": 702,
+        "cleanedDailyObservations": 923
+      }
+    },
+    {
+      "stationId": "NGP-KALAMBHA",
+      "originalStationName": "Kalambha",
+      "tehsil": "Unspecified",
+      "latitude": 21.363176,
+      "longitude": 78.568628,
+      "rlMsl": 390,
+      "iqrStats": {
+        "sampleSize": 3643,
+        "available": true,
+        "q1": -44.099,
+        "median": -41.36,
+        "q3": -34.785,
+        "iqr": 9.314,
+        "lowerFence": -58.07,
+        "upperFence": -20.814
+      },
+      "counts": {
+        "totalRecords": 3649,
+        "validRecords": 3642,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 7,
+        "unusualMeasurementRecords": 7,
+        "cleanedDailyObservations": 944
+      }
+    },
+    {
+      "stationId": "NGP-KARANDALA-BK",
+      "originalStationName": "Karandala Bk",
+      "tehsil": "Unspecified",
+      "latitude": 21.388669,
+      "longitude": 78.5626,
+      "rlMsl": 413,
+      "iqrStats": {
+        "sampleSize": 3681,
+        "available": true,
+        "q1": -51.459,
+        "median": -50.63,
+        "q3": -48.83,
+        "iqr": 2.629,
+        "lowerFence": -55.4025,
+        "upperFence": -44.8865
+      },
+      "counts": {
+        "totalRecords": 3682,
+        "validRecords": 3499,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 183,
+        "unusualMeasurementRecords": 183,
+        "cleanedDailyObservations": 910
+      }
+    },
+    {
+      "stationId": "NGP-KHAIRI-KH",
+      "originalStationName": "Khairi (Kh)",
+      "tehsil": "Unspecified",
+      "latitude": 21.131618,
+      "longitude": 78.591318,
+      "rlMsl": 441,
+      "iqrStats": {
+        "sampleSize": 3155,
+        "available": true,
+        "q1": -32.19,
+        "median": -29.72,
+        "q3": -10.565,
+        "iqr": 21.625,
+        "lowerFence": -64.6275,
+        "upperFence": 21.8725
+      },
+      "counts": {
+        "totalRecords": 3156,
+        "validRecords": 3155,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 803
+      }
+    },
+    {
+      "stationId": "NGP-KHAMLI",
+      "originalStationName": "Khamli",
+      "tehsil": "Unspecified",
+      "latitude": 21.380061,
+      "longitude": 78.602653,
+      "rlMsl": 410,
+      "iqrStats": {
+        "sampleSize": 3625,
+        "available": true,
+        "q1": -33.38,
+        "median": -33.31,
+        "q3": -32.43,
+        "iqr": 0.95,
+        "lowerFence": -34.805,
+        "upperFence": -31.005
+      },
+      "counts": {
+        "totalRecords": 3627,
+        "validRecords": 3017,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 610,
+        "unusualMeasurementRecords": 610,
+        "cleanedDailyObservations": 765
+      }
+    },
+    {
+      "stationId": "NGP-KHANDALA-KH",
+      "originalStationName": "Khandala (Kh)",
+      "tehsil": "Unspecified",
+      "latitude": 21.259311,
+      "longitude": 78.555026,
+      "rlMsl": 450,
+      "iqrStats": {
+        "sampleSize": 1024,
+        "available": true,
+        "q1": -8.852,
+        "median": -6.884,
+        "q3": -2.2428,
+        "iqr": 6.6093,
+        "lowerFence": -18.7659,
+        "upperFence": 7.6711
+      },
+      "counts": {
+        "totalRecords": 1024,
+        "validRecords": 1024,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 284
+      }
+    },
+    {
+      "stationId": "NGP-KHANGAON",
+      "originalStationName": "Khangaon",
+      "tehsil": "KATOL",
+      "latitude": 21.30833333,
+      "longitude": 78.55000278,
+      "rlMsl": 409.63,
+      "iqrStats": {
+        "sampleSize": 4157,
+        "available": true,
+        "q1": -9.341,
+        "median": -6.55,
+        "q3": -4.803,
+        "iqr": 4.538,
+        "lowerFence": -16.148,
+        "upperFence": 2.004
+      },
+      "counts": {
+        "totalRecords": 4158,
+        "validRecords": 4138,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 19,
+        "unusualMeasurementRecords": 20,
+        "cleanedDailyObservations": 1040
+      }
+    },
+    {
+      "stationId": "NGP-KHANGAON-1",
+      "originalStationName": "Khangaon_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.296687,
+      "longitude": 78.54709,
+      "rlMsl": 410,
+      "iqrStats": {
+        "sampleSize": 3896,
+        "available": true,
+        "q1": -7.765,
+        "median": -5.5,
+        "q3": -3.4255,
+        "iqr": 4.3395,
+        "lowerFence": -14.2743,
+        "upperFence": 3.0838
+      },
+      "counts": {
+        "totalRecords": 3896,
+        "validRecords": 3896,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 1000
+      }
+    },
+    {
+      "stationId": "NGP-KHEDI-G-1",
+      "originalStationName": "Khedi G_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.45683,
+      "longitude": 78.643774,
+      "rlMsl": 352,
+      "iqrStats": {
+        "sampleSize": 3900,
+        "available": true,
+        "q1": -6.97,
+        "median": -4.32,
+        "q3": -1.92,
+        "iqr": 5.05,
+        "lowerFence": -14.545,
+        "upperFence": 5.655
+      },
+      "counts": {
+        "totalRecords": 3912,
+        "validRecords": 3900,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 12,
+        "cleanedDailyObservations": 1010
+      }
+    },
+    {
+      "stationId": "NGP-KHURSAPUR",
+      "originalStationName": "Khursapur",
+      "tehsil": "Unspecified",
+      "latitude": 21.161074,
+      "longitude": 78.582651,
+      "rlMsl": 500,
+      "iqrStats": {
+        "sampleSize": 3737,
+        "available": true,
+        "q1": -12.2,
+        "median": -9.5,
+        "q3": -5.86,
+        "iqr": 6.34,
+        "lowerFence": -21.71,
+        "upperFence": 3.65
+      },
+      "counts": {
+        "totalRecords": 3777,
+        "validRecords": 3737,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 40,
+        "cleanedDailyObservations": 965
+      }
+    },
+    {
+      "stationId": "NGP-KHUTAMBA",
+      "originalStationName": "Khutamba",
+      "tehsil": "Unspecified",
+      "latitude": 21.220758,
+      "longitude": 78.593188,
+      "rlMsl": 440,
+      "iqrStats": {
+        "sampleSize": 3007,
+        "available": true,
+        "q1": -7.555,
+        "median": -6.63,
+        "q3": -1.79,
+        "iqr": 5.765,
+        "lowerFence": -16.2025,
+        "upperFence": 6.8575
+      },
+      "counts": {
+        "totalRecords": 3014,
+        "validRecords": 3007,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 7,
+        "cleanedDailyObservations": 811
+      }
+    },
+    {
+      "stationId": "NGP-KOHALA",
+      "originalStationName": "Kohala",
+      "tehsil": "Unspecified",
+      "latitude": 21.282802,
+      "longitude": 78.671948,
+      "rlMsl": 440,
+      "iqrStats": {
+        "sampleSize": 1415,
+        "available": true,
+        "q1": -3.732,
+        "median": -2.676,
+        "q3": -1.4015,
+        "iqr": 2.3305,
+        "lowerFence": -7.2278,
+        "upperFence": 2.0943
+      },
+      "counts": {
+        "totalRecords": 1483,
+        "validRecords": 1323,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 92,
+        "unusualMeasurementRecords": 160,
+        "cleanedDailyObservations": 340
+      }
+    },
+    {
+      "stationId": "NGP-KONDHALI-1",
+      "originalStationName": "Kondhali_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.136996,
+      "longitude": 78.639493,
+      "rlMsl": 460,
+      "iqrStats": {
+        "sampleSize": 3868,
+        "available": true,
+        "q1": -11.35,
+        "median": -8.17,
+        "q3": -6.1775,
+        "iqr": 5.1725,
+        "lowerFence": -19.1088,
+        "upperFence": 1.5812
+      },
+      "counts": {
+        "totalRecords": 3868,
+        "validRecords": 3868,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 997
+      }
+    },
+    {
+      "stationId": "NGP-KONDHASAOLI",
+      "originalStationName": "Kondhasaoli",
+      "tehsil": "Unspecified",
+      "latitude": 21.227452,
+      "longitude": 78.666508,
+      "rlMsl": 500,
+      "iqrStats": {
+        "sampleSize": 3275,
+        "available": true,
+        "q1": -5.77,
+        "median": -5.67,
+        "q3": -1.37,
+        "iqr": 4.4,
+        "lowerFence": -12.37,
+        "upperFence": 5.23
+      },
+      "counts": {
+        "totalRecords": 3276,
+        "validRecords": 3275,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 849
+      }
+    },
+    {
+      "stationId": "NGP-LADGAON",
+      "originalStationName": "Ladgaon",
+      "tehsil": "Unspecified",
+      "latitude": 21.227109,
+      "longitude": 78.565723,
+      "rlMsl": 457,
+      "iqrStats": {
+        "sampleSize": 3038,
+        "available": true,
+        "q1": -8.67,
+        "median": -5.25,
+        "q3": -2.3525,
+        "iqr": 6.3175,
+        "lowerFence": -18.1463,
+        "upperFence": 7.1238
+      },
+      "counts": {
+        "totalRecords": 3039,
+        "validRecords": 3038,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 812
+      }
+    },
+    {
+      "stationId": "NGP-LINGA-2",
+      "originalStationName": "Linga_2",
+      "tehsil": "Unspecified",
+      "latitude": 21.25663,
+      "longitude": 78.6315,
+      "rlMsl": 420,
+      "iqrStats": {
+        "sampleSize": 3596,
+        "available": true,
+        "q1": -8.12,
+        "median": -6.54,
+        "q3": -5.2092,
+        "iqr": 2.9107,
+        "lowerFence": -12.4861,
+        "upperFence": -0.8431
+      },
+      "counts": {
+        "totalRecords": 3598,
+        "validRecords": 3596,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 2,
+        "cleanedDailyObservations": 933
+      }
+    },
+    {
+      "stationId": "NGP-MALAPUR-3",
+      "originalStationName": "Malapur_3",
+      "tehsil": "Unspecified",
+      "latitude": 21.398241,
+      "longitude": 78.660491,
+      "rlMsl": 427,
+      "iqrStats": {
+        "sampleSize": 3497,
+        "available": true,
+        "q1": -23.4,
+        "median": -12.99,
+        "q3": -3.37,
+        "iqr": 20.03,
+        "lowerFence": -53.445,
+        "upperFence": 26.675
+      },
+      "counts": {
+        "totalRecords": 3614,
+        "validRecords": 3495,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 119,
+        "cleanedDailyObservations": 886
+      }
+    },
+    {
+      "stationId": "NGP-MALEGAON-2",
+      "originalStationName": "Malegaon_2",
+      "tehsil": "Unspecified",
+      "latitude": 21.310923,
+      "longitude": 78.709298,
+      "rlMsl": 522,
+      "iqrStats": {
+        "sampleSize": 2315,
+        "available": true,
+        "q1": -15.19,
+        "median": -7.81,
+        "q3": -3.47,
+        "iqr": 11.72,
+        "lowerFence": -32.77,
+        "upperFence": 14.11
+      },
+      "counts": {
+        "totalRecords": 2316,
+        "validRecords": 2315,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 581
+      }
+    },
+    {
+      "stationId": "NGP-MARAGSUR-1",
+      "originalStationName": "Maragsur_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.20678,
+      "longitude": 78.708025,
+      "rlMsl": 480,
+      "iqrStats": {
+        "sampleSize": 2931,
+        "available": true,
+        "q1": -11.744,
+        "median": -10.25,
+        "q3": -8.62,
+        "iqr": 3.124,
+        "lowerFence": -16.43,
+        "upperFence": -3.934
+      },
+      "counts": {
+        "totalRecords": 2951,
+        "validRecords": 2412,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 539,
+        "unusualMeasurementRecords": 539,
+        "cleanedDailyObservations": 621
+      }
+    },
+    {
+      "stationId": "NGP-MASLI",
+      "originalStationName": "Masli",
+      "tehsil": "Unspecified",
+      "latitude": 21.361179,
+      "longitude": 78.532472,
+      "rlMsl": 400,
+      "iqrStats": {
+        "sampleSize": 3236,
+        "available": true,
+        "q1": -10.4025,
+        "median": -9.38,
+        "q3": -5.7445,
+        "iqr": 4.658,
+        "lowerFence": -17.3895,
+        "upperFence": 1.2425
+      },
+      "counts": {
+        "totalRecords": 3236,
+        "validRecords": 3236,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 843
+      }
+    },
+    {
+      "stationId": "NGP-MASOD-1",
+      "originalStationName": "Masod_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.08212,
+      "longitude": 78.621777,
+      "rlMsl": 500,
+      "iqrStats": {
+        "sampleSize": 3700,
+        "available": true,
+        "q1": -12.74,
+        "median": -11.015,
+        "q3": -9.5175,
+        "iqr": 3.2225,
+        "lowerFence": -17.5738,
+        "upperFence": -4.6837
+      },
+      "counts": {
+        "totalRecords": 3702,
+        "validRecords": 3245,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 457,
+        "unusualMeasurementRecords": 457,
+        "cleanedDailyObservations": 830
+      }
+    },
+    {
+      "stationId": "NGP-MENDHALA",
+      "originalStationName": "Mendhala",
+      "tehsil": "NARKHED",
+      "latitude": 21.32916667,
+      "longitude": 78.37778056,
+      "rlMsl": 384.44,
+      "iqrStats": {
+        "sampleSize": 4176,
+        "available": true,
+        "q1": -9.0247,
+        "median": -3.924,
+        "q3": -2.6638,
+        "iqr": 6.361,
+        "lowerFence": -18.5662,
+        "upperFence": 6.8777
+      },
+      "counts": {
+        "totalRecords": 4177,
+        "validRecords": 4173,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 4,
+        "cleanedDailyObservations": 1045
+      }
+    },
+    {
+      "stationId": "NGP-MENDHEPATHAR",
+      "originalStationName": "Mendhepathar",
+      "tehsil": "Unspecified",
+      "latitude": 21.245947,
+      "longitude": 78.6851,
+      "rlMsl": 460,
+      "iqrStats": {
+        "sampleSize": 3528,
+        "available": true,
+        "q1": -2.31,
+        "median": -1.66,
+        "q3": -1.41,
+        "iqr": 0.9,
+        "lowerFence": -3.66,
+        "upperFence": -0.06
+      },
+      "counts": {
+        "totalRecords": 3538,
+        "validRecords": 3528,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 10,
+        "cleanedDailyObservations": 920
+      }
+    },
+    {
+      "stationId": "NGP-MENDKI-1",
+      "originalStationName": "Mendki_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.353336,
+      "longitude": 78.629945,
+      "rlMsl": 411,
+      "iqrStats": {
+        "sampleSize": 3471,
+        "available": true,
+        "q1": -4.98,
+        "median": -4.343,
+        "q3": -3.7805,
+        "iqr": 1.1995,
+        "lowerFence": -6.7793,
+        "upperFence": -1.9812
+      },
+      "counts": {
+        "totalRecords": 3473,
+        "validRecords": 2588,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 885,
+        "unusualMeasurementRecords": 885,
+        "cleanedDailyObservations": 650
+      }
+    },
+    {
+      "stationId": "NGP-METHPANJRA",
+      "originalStationName": "Methpanjra",
+      "tehsil": "Unspecified",
+      "latitude": 21.258008,
+      "longitude": 78.697991,
+      "rlMsl": 420,
+      "iqrStats": {
+        "sampleSize": 3513,
+        "available": true,
+        "q1": -48.24,
+        "median": -47.04,
+        "q3": -45.07,
+        "iqr": 3.17,
+        "lowerFence": -52.995,
+        "upperFence": -40.315
+      },
+      "counts": {
+        "totalRecords": 3539,
+        "validRecords": 3473,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 66,
+        "unusualMeasurementRecords": 66,
+        "cleanedDailyObservations": 897
+      }
+    },
+    {
+      "stationId": "NGP-MHASORA",
+      "originalStationName": "Mhasora",
+      "tehsil": "Unspecified",
+      "latitude": 21.429758,
+      "longitude": 78.629234,
+      "rlMsl": 443,
+      "iqrStats": {
+        "sampleSize": 3532,
+        "available": true,
+        "q1": -9.36,
+        "median": -7.73,
+        "q3": -4.36,
+        "iqr": 5,
+        "lowerFence": -16.86,
+        "upperFence": 3.14
+      },
+      "counts": {
+        "totalRecords": 3536,
+        "validRecords": 3532,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 4,
+        "cleanedDailyObservations": 913
+      }
+    },
+    {
+      "stationId": "NGP-NANDORA-1",
+      "originalStationName": "Nandora_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.165413,
+      "longitude": 78.61411,
+      "rlMsl": 490,
+      "iqrStats": {
+        "sampleSize": 2286,
+        "available": true,
+        "q1": -9.39,
+        "median": -8.74,
+        "q3": -5.5838,
+        "iqr": 3.8063,
+        "lowerFence": -15.0994,
+        "upperFence": 0.1256
+      },
+      "counts": {
+        "totalRecords": 2286,
+        "validRecords": 2202,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 84,
+        "unusualMeasurementRecords": 84,
+        "cleanedDailyObservations": 589
+      }
+    },
+    {
+      "stationId": "NGP-PANJARKATE",
+      "originalStationName": "Panjarkate",
+      "tehsil": "Unspecified",
+      "latitude": 21.119509,
+      "longitude": 78.653234,
+      "rlMsl": 476,
+      "iqrStats": {
+        "sampleSize": 3195,
+        "available": true,
+        "q1": -6.815,
+        "median": -5.71,
+        "q3": -4.967,
+        "iqr": 1.848,
+        "lowerFence": -9.587,
+        "upperFence": -2.195
+      },
+      "counts": {
+        "totalRecords": 3195,
+        "validRecords": 2888,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 307,
+        "unusualMeasurementRecords": 307,
+        "cleanedDailyObservations": 754
+      }
+    },
+    {
+      "stationId": "NGP-PANWADI-1",
+      "originalStationName": "Panwadi_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.316615,
+      "longitude": 78.563578,
+      "rlMsl": 375,
+      "iqrStats": {
+        "sampleSize": 2405,
+        "available": true,
+        "q1": -5.63,
+        "median": -4.16,
+        "q3": -2.98,
+        "iqr": 2.65,
+        "lowerFence": -9.605,
+        "upperFence": 0.995
+      },
+      "counts": {
+        "totalRecords": 2408,
+        "validRecords": 2377,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 31,
+        "unusualMeasurementRecords": 31,
+        "cleanedDailyObservations": 645
+      }
+    },
+    {
+      "stationId": "NGP-PARADSINGA-1",
+      "originalStationName": "Paradsinga_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.311285,
+      "longitude": 78.53332,
+      "rlMsl": 440,
+      "iqrStats": {
+        "sampleSize": 3904,
+        "available": true,
+        "q1": -2.72,
+        "median": -2.03,
+        "q3": -1.18,
+        "iqr": 1.54,
+        "lowerFence": -5.03,
+        "upperFence": 1.13
+      },
+      "counts": {
+        "totalRecords": 3907,
+        "validRecords": 3784,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 8,
+        "unusualMeasurementRecords": 123,
+        "cleanedDailyObservations": 981
+      }
+    },
+    {
+      "stationId": "NGP-PARDI-GOTMARE",
+      "originalStationName": "Pardi (Gotmare)",
+      "tehsil": "Unspecified",
+      "latitude": 21.261504,
+      "longitude": 78.635344,
+      "rlMsl": 417,
+      "iqrStats": {
+        "sampleSize": 2723,
+        "available": true,
+        "q1": -15.34,
+        "median": -12.66,
+        "q3": -8.58,
+        "iqr": 6.76,
+        "lowerFence": -25.48,
+        "upperFence": 1.56
+      },
+      "counts": {
+        "totalRecords": 2735,
+        "validRecords": 2723,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 12,
+        "cleanedDailyObservations": 734
+      }
+    },
+    {
+      "stationId": "NGP-PARSHIVNI",
+      "originalStationName": "Parshivni",
+      "tehsil": "PARSEONI",
+      "latitude": 21.37361111,
+      "longitude": 79.15000278,
+      "rlMsl": 303.92,
+      "iqrStats": {
+        "sampleSize": 4049,
+        "available": true,
+        "q1": -6.036,
+        "median": -5.361,
+        "q3": -3.597,
+        "iqr": 2.439,
+        "lowerFence": -9.6945,
+        "upperFence": 0.0615
+      },
+      "counts": {
+        "totalRecords": 4051,
+        "validRecords": 3930,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 119,
+        "unusualMeasurementRecords": 121,
+        "cleanedDailyObservations": 986
+      }
+    },
+    {
+      "stationId": "NGP-POTA-2",
+      "originalStationName": "Pota_2",
+      "tehsil": "Unspecified",
+      "latitude": 21.301744,
+      "longitude": 79.120177,
+      "rlMsl": 283,
+      "iqrStats": {
+        "sampleSize": 3624,
+        "available": true,
+        "q1": -24.9932,
+        "median": -23.425,
+        "q3": -19.3995,
+        "iqr": 5.5938,
+        "lowerFence": -33.3839,
+        "upperFence": -11.0089
+      },
+      "counts": {
+        "totalRecords": 3658,
+        "validRecords": 2285,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 1373,
+        "unusualMeasurementRecords": 1373,
+        "cleanedDailyObservations": 601
+      }
+    },
+    {
+      "stationId": "NGP-RAJNI-1",
+      "originalStationName": "Rajni_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.397026,
+      "longitude": 78.590522,
+      "rlMsl": 413,
+      "iqrStats": {
+        "sampleSize": 3560,
+        "available": true,
+        "q1": -10.7927,
+        "median": -9.3,
+        "q3": -7.34,
+        "iqr": 3.4527,
+        "lowerFence": -15.9719,
+        "upperFence": -2.1609
+      },
+      "counts": {
+        "totalRecords": 3560,
+        "validRecords": 3496,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 64,
+        "unusualMeasurementRecords": 64,
+        "cleanedDailyObservations": 895
+      }
+    },
+    {
+      "stationId": "NGP-RAMTEK",
+      "originalStationName": "Ramtek",
+      "tehsil": "RAMTEK",
+      "latitude": 21.39444444,
+      "longitude": 79.32778056,
+      "rlMsl": 319.27,
+      "iqrStats": {
+        "sampleSize": 3805,
+        "available": true,
+        "q1": -10.35,
+        "median": -10.238,
+        "q3": -2.77,
+        "iqr": 7.58,
+        "lowerFence": -21.72,
+        "upperFence": 8.6
+      },
+      "counts": {
+        "totalRecords": 4035,
+        "validRecords": 3805,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 230,
+        "cleanedDailyObservations": 970
+      }
+    },
+    {
+      "stationId": "NGP-RIDHORA-1",
+      "originalStationName": "Ridhora_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.231876,
+      "longitude": 78.627212,
+      "rlMsl": 427,
+      "iqrStats": {
+        "sampleSize": 1273,
+        "available": true,
+        "q1": -7.91,
+        "median": -7.19,
+        "q3": -6.881,
+        "iqr": 1.029,
+        "lowerFence": -9.4535,
+        "upperFence": -5.3375
+      },
+      "counts": {
+        "totalRecords": 1274,
+        "validRecords": 1273,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 1,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 320
+      }
+    },
+    {
+      "stationId": "NGP-SABKUND",
+      "originalStationName": "Sabkund",
+      "tehsil": "Unspecified",
+      "latitude": 21.199368,
+      "longitude": 78.595942,
+      "rlMsl": 411,
+      "iqrStats": {
+        "sampleSize": 3049,
+        "available": true,
+        "q1": -9.67,
+        "median": -8.95,
+        "q3": -6.22,
+        "iqr": 3.45,
+        "lowerFence": -14.845,
+        "upperFence": -1.045
+      },
+      "counts": {
+        "totalRecords": 3049,
+        "validRecords": 3049,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 797
+      }
+    },
+    {
+      "stationId": "NGP-SAHOLI",
+      "originalStationName": "Saholi",
+      "tehsil": "Parshioni",
+      "latitude": 21.279635,
+      "longitude": 79.135053,
+      "rlMsl": 311,
+      "iqrStats": {
+        "sampleSize": 3484,
+        "available": true,
+        "q1": -18.2482,
+        "median": -17.623,
+        "q3": -17.4068,
+        "iqr": 0.8415,
+        "lowerFence": -19.5105,
+        "upperFence": -16.1445
+      },
+      "counts": {
+        "totalRecords": 3488,
+        "validRecords": 2640,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 848,
+        "unusualMeasurementRecords": 848,
+        "cleanedDailyObservations": 677
+      }
+    },
+    {
+      "stationId": "NGP-SAWANGA-KACHARI",
+      "originalStationName": "Sawanga Kachari",
+      "tehsil": "Unspecified",
+      "latitude": 21.19487,
+      "longitude": 78.653347,
+      "rlMsl": 454,
+      "iqrStats": {
+        "sampleSize": 2770,
+        "available": true,
+        "q1": -41.8,
+        "median": -35.015,
+        "q3": -5.26,
+        "iqr": 36.54,
+        "lowerFence": -96.61,
+        "upperFence": 49.55
+      },
+      "counts": {
+        "totalRecords": 2770,
+        "validRecords": 2770,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 757
+      }
+    },
+    {
+      "stationId": "NGP-SAWARGAON-2",
+      "originalStationName": "Sawargaon_2",
+      "tehsil": "Unspecified",
+      "latitude": 21.398414,
+      "longitude": 78.632799,
+      "rlMsl": 420,
+      "iqrStats": {
+        "sampleSize": 3226,
+        "available": true,
+        "q1": -8.321,
+        "median": -7.89,
+        "q3": -7.56,
+        "iqr": 0.761,
+        "lowerFence": -9.4625,
+        "upperFence": -6.4185
+      },
+      "counts": {
+        "totalRecords": 3255,
+        "validRecords": 2853,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 402,
+        "unusualMeasurementRecords": 402,
+        "cleanedDailyObservations": 752
+      }
+    },
+    {
+      "stationId": "NGP-SHINDI-UMARI",
+      "originalStationName": "Shindi (Umari)",
+      "tehsil": "Unspecified",
+      "latitude": 21.431311,
+      "longitude": 78.65656,
+      "rlMsl": 440,
+      "iqrStats": {
+        "sampleSize": 3561,
+        "available": true,
+        "q1": -10.131,
+        "median": -7.19,
+        "q3": -4.1,
+        "iqr": 6.031,
+        "lowerFence": -19.1775,
+        "upperFence": 4.9465
+      },
+      "counts": {
+        "totalRecords": 3592,
+        "validRecords": 3555,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 37,
+        "cleanedDailyObservations": 915
+      }
+    },
+    {
+      "stationId": "NGP-SINGARKHEDA",
+      "originalStationName": "Singarkheda",
+      "tehsil": "Unspecified",
+      "latitude": 21.377997,
+      "longitude": 78.547832,
+      "rlMsl": 400,
+      "iqrStats": {
+        "sampleSize": 3529,
+        "available": true,
+        "q1": -5.7,
+        "median": -4.91,
+        "q3": -4.03,
+        "iqr": 1.67,
+        "lowerFence": -8.205,
+        "upperFence": -1.525
+      },
+      "counts": {
+        "totalRecords": 3531,
+        "validRecords": 3210,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 321,
+        "unusualMeasurementRecords": 321,
+        "cleanedDailyObservations": 815
+      }
+    },
+    {
+      "stationId": "NGP-SIRSAWADI",
+      "originalStationName": "Sirsawadi",
+      "tehsil": "Unspecified",
+      "latitude": 21.29729,
+      "longitude": 78.585947,
+      "rlMsl": 411,
+      "iqrStats": {
+        "sampleSize": 3082,
+        "available": true,
+        "q1": -4.1275,
+        "median": -3.74,
+        "q3": -3.43,
+        "iqr": 0.6975,
+        "lowerFence": -5.1738,
+        "upperFence": -2.3838
+      },
+      "counts": {
+        "totalRecords": 3084,
+        "validRecords": 2711,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 373,
+        "unusualMeasurementRecords": 373,
+        "cleanedDailyObservations": 688
+      }
+    },
+    {
+      "stationId": "NGP-SIRSI",
+      "originalStationName": "Sirsi",
+      "tehsil": "UMRED",
+      "latitude": 20.67916667,
+      "longitude": 79.16250278,
+      "rlMsl": 253.95,
+      "iqrStats": {
+        "sampleSize": 3994,
+        "available": true,
+        "q1": -2.6555,
+        "median": -1.885,
+        "q3": -1.0393,
+        "iqr": 1.6162,
+        "lowerFence": -5.0799,
+        "upperFence": 1.3851
+      },
+      "counts": {
+        "totalRecords": 4000,
+        "validRecords": 3680,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 309,
+        "unusualMeasurementRecords": 320,
+        "cleanedDailyObservations": 925
+      }
+    },
+    {
+      "stationId": "NGP-SONOLI-1",
+      "originalStationName": "Sonoli_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.366726,
+      "longitude": 78.626038,
+      "rlMsl": 410,
+      "iqrStats": {
+        "sampleSize": 2525,
+        "available": true,
+        "q1": -23.77,
+        "median": -9.83,
+        "q3": -6.71,
+        "iqr": 17.06,
+        "lowerFence": -49.36,
+        "upperFence": 18.88
+      },
+      "counts": {
+        "totalRecords": 2525,
+        "validRecords": 2525,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 0,
+        "cleanedDailyObservations": 680
+      }
+    },
+    {
+      "stationId": "NGP-TAPANI-1",
+      "originalStationName": "Tapani_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.382926,
+      "longitude": 78.648029,
+      "rlMsl": 420,
+      "iqrStats": {
+        "sampleSize": 3625,
+        "available": true,
+        "q1": -8.66,
+        "median": -8.58,
+        "q3": -8.28,
+        "iqr": 0.38,
+        "lowerFence": -9.23,
+        "upperFence": -7.71
+      },
+      "counts": {
+        "totalRecords": 3626,
+        "validRecords": 3103,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 523,
+        "unusualMeasurementRecords": 523,
+        "cleanedDailyObservations": 812
+      }
+    },
+    {
+      "stationId": "NGP-TELKAMTHI",
+      "originalStationName": "Telkamthi",
+      "tehsil": "KALAMESHWAR",
+      "latitude": 21.37083333,
+      "longitude": 78.809725,
+      "rlMsl": 340.14,
+      "iqrStats": {
+        "sampleSize": 3535,
+        "available": true,
+        "q1": -5.224,
+        "median": -4.503,
+        "q3": -1.724,
+        "iqr": 3.5,
+        "lowerFence": -10.474,
+        "upperFence": 3.526
+      },
+      "counts": {
+        "totalRecords": 4128,
+        "validRecords": 3533,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 595,
+        "cleanedDailyObservations": 1017
+      }
+    },
+    {
+      "stationId": "NGP-UMARI-1",
+      "originalStationName": "Umari_1",
+      "tehsil": "Unspecified",
+      "latitude": 21.441544,
+      "longitude": 78.659401,
+      "rlMsl": 450,
+      "iqrStats": {
+        "sampleSize": 3409,
+        "available": true,
+        "q1": -55.21,
+        "median": -51.57,
+        "q3": -46.34,
+        "iqr": 8.87,
+        "lowerFence": -68.515,
+        "upperFence": -33.035
+      },
+      "counts": {
+        "totalRecords": 3412,
+        "validRecords": 3302,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 110,
+        "unusualMeasurementRecords": 110,
+        "cleanedDailyObservations": 864
+      }
+    },
+    {
+      "stationId": "NGP-UMRI-JAMBHULPANI",
+      "originalStationName": "Umri (jambhulpani)",
+      "tehsil": "SAVNER",
+      "latitude": 21.4375,
+      "longitude": 79.00416944,
+      "rlMsl": 330.43,
+      "iqrStats": {
+        "sampleSize": 4215,
+        "available": true,
+        "q1": -7.8585,
+        "median": -5.384,
+        "q3": -4.5775,
+        "iqr": 3.281,
+        "lowerFence": -12.78,
+        "upperFence": 0.344
+      },
+      "counts": {
+        "totalRecords": 4216,
+        "validRecords": 4196,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 18,
+        "unusualMeasurementRecords": 20,
+        "cleanedDailyObservations": 1053
+      }
+    },
+    {
+      "stationId": "NGP-VIVARA",
+      "originalStationName": "Vivara",
+      "tehsil": "Unspecified",
+      "latitude": 21.354228,
+      "longitude": 78.497256,
+      "rlMsl": 388,
+      "iqrStats": {
+        "sampleSize": 1798,
+        "available": true,
+        "q1": -11.36,
+        "median": -10.23,
+        "q3": -9.55,
+        "iqr": 1.81,
+        "lowerFence": -14.075,
+        "upperFence": -6.835
+      },
+      "counts": {
+        "totalRecords": 2300,
+        "validRecords": 1658,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 642,
+        "unusualMeasurementRecords": 642,
+        "cleanedDailyObservations": 439
+      }
+    },
+    {
+      "stationId": "NGP-WADHONA-LODHI",
+      "originalStationName": "Wadhona (Lodhi)",
+      "tehsil": "Unspecified",
+      "latitude": 21.318635,
+      "longitude": 78.577797,
+      "rlMsl": 430,
+      "iqrStats": {
+        "sampleSize": 3603,
+        "available": true,
+        "q1": -45.2,
+        "median": -43.66,
+        "q3": -42.82,
+        "iqr": 2.38,
+        "lowerFence": -48.77,
+        "upperFence": -39.25
+      },
+      "counts": {
+        "totalRecords": 3603,
+        "validRecords": 3595,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 8,
+        "unusualMeasurementRecords": 8,
+        "cleanedDailyObservations": 932
+      }
+    },
+    {
+      "stationId": "NGP-WAGHODA",
+      "originalStationName": "Waghoda",
+      "tehsil": "Parshioni",
+      "latitude": 21.293692,
+      "longitude": 79.178045,
+      "rlMsl": 289,
+      "iqrStats": {
+        "sampleSize": 3500,
+        "available": true,
+        "q1": -13.4512,
+        "median": -13.24,
+        "q3": -12.613,
+        "iqr": 0.8383,
+        "lowerFence": -14.7086,
+        "upperFence": -11.3556
+      },
+      "counts": {
+        "totalRecords": 3540,
+        "validRecords": 2600,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 940,
+        "unusualMeasurementRecords": 940,
+        "cleanedDailyObservations": 673
+      }
+    },
+    {
+      "stationId": "NGP-WAI-BK",
+      "originalStationName": "Wai (Bk)",
+      "tehsil": "Unspecified",
+      "latitude": 21.204321,
+      "longitude": 78.672222,
+      "rlMsl": 435,
+      "iqrStats": {
+        "sampleSize": 2936,
+        "available": true,
+        "q1": -4.53,
+        "median": -4.47,
+        "q3": -3.31,
+        "iqr": 1.22,
+        "lowerFence": -6.36,
+        "upperFence": -1.48
+      },
+      "counts": {
+        "totalRecords": 2937,
+        "validRecords": 2936,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 1,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 796
+      }
+    },
+    {
+      "stationId": "NGP-WANDLI-BK",
+      "originalStationName": "Wandli (Bk)",
+      "tehsil": "Unspecified",
+      "latitude": 21.251873,
+      "longitude": 78.60317,
+      "rlMsl": 500,
+      "iqrStats": {
+        "sampleSize": 3036,
+        "available": true,
+        "q1": -4.55,
+        "median": -4.15,
+        "q3": -3.73,
+        "iqr": 0.82,
+        "lowerFence": -5.78,
+        "upperFence": -2.5
+      },
+      "counts": {
+        "totalRecords": 3036,
+        "validRecords": 2985,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 51,
+        "unusualMeasurementRecords": 51,
+        "cleanedDailyObservations": 804
+      }
+    },
+    {
+      "stationId": "NGP-WANDLI-KH",
+      "originalStationName": "Wandli Kh",
+      "tehsil": "Unspecified",
+      "latitude": 21.359038,
+      "longitude": 78.545856,
+      "rlMsl": 391.76,
+      "iqrStats": {
+        "sampleSize": 3444,
+        "available": true,
+        "q1": -2.92,
+        "median": -1.99,
+        "q3": -1.1595,
+        "iqr": 1.7605,
+        "lowerFence": -5.5607,
+        "upperFence": 1.4812
+      },
+      "counts": {
+        "totalRecords": 3456,
+        "validRecords": 3444,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 12,
+        "cleanedDailyObservations": 890
+      }
+    },
+    {
+      "stationId": "NGP-WELTUR",
+      "originalStationName": "Weltur",
+      "tehsil": "KUHI",
+      "latitude": 20.99583333,
+      "longitude": 79.57916944,
+      "rlMsl": 262.36,
+      "iqrStats": {
+        "sampleSize": 3986,
+        "available": true,
+        "q1": -3.6035,
+        "median": -3.256,
+        "q3": -2.4145,
+        "iqr": 1.189,
+        "lowerFence": -5.387,
+        "upperFence": -0.631
+      },
+      "counts": {
+        "totalRecords": 3996,
+        "validRecords": 3086,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 910,
+        "unusualMeasurementRecords": 910,
+        "cleanedDailyObservations": 809
+      }
+    },
+    {
+      "stationId": "NGP-YENWA",
+      "originalStationName": "Yenwa",
+      "tehsil": "Unspecified",
+      "latitude": 21.343794,
+      "longitude": 78.59659,
+      "rlMsl": 450,
+      "iqrStats": {
+        "sampleSize": 3419,
+        "available": true,
+        "q1": -16.741,
+        "median": -15.793,
+        "q3": -13.69,
+        "iqr": 3.051,
+        "lowerFence": -21.3175,
+        "upperFence": -9.1135
+      },
+      "counts": {
+        "totalRecords": 3420,
+        "validRecords": 3419,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 1,
+        "unusualMeasurementRecords": 1,
+        "cleanedDailyObservations": 878
+      }
+    },
+    {
+      "stationId": "NGP-YERLA-DHOTE",
+      "originalStationName": "Yerla (Dhote)",
+      "tehsil": "Unspecified",
+      "latitude": 21.339015,
+      "longitude": 78.560617,
+      "rlMsl": 430,
+      "iqrStats": {
+        "sampleSize": 1868,
+        "available": true,
+        "q1": -7.43,
+        "median": -5.95,
+        "q3": -3.167,
+        "iqr": 4.263,
+        "lowerFence": -13.8245,
+        "upperFence": 3.2275
+      },
+      "counts": {
+        "totalRecords": 1870,
+        "validRecords": 1868,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 0,
+        "unusualMeasurementRecords": 2,
+        "cleanedDailyObservations": 503
+      }
+    },
+    {
+      "stationId": "NGP-ZILPA",
+      "originalStationName": "Zilpa",
+      "tehsil": "Unspecified",
+      "latitude": 21.341171,
+      "longitude": 78.685019,
+      "rlMsl": 420,
+      "iqrStats": {
+        "sampleSize": 3599,
+        "available": true,
+        "q1": -6.8425,
+        "median": -4.761,
+        "q3": -2.53,
+        "iqr": 4.3125,
+        "lowerFence": -13.3112,
+        "upperFence": 3.9388
+      },
+      "counts": {
+        "totalRecords": 3834,
+        "validRecords": 3559,
+        "missingRecords": 0,
+        "duplicateRecords": 0,
+        "invalidTimestampRecords": 0,
+        "iqrOutlierRecords": 14,
+        "unusualMeasurementRecords": 275,
+        "cleanedDailyObservations": 917
+      }
+    }
+  ]
+}

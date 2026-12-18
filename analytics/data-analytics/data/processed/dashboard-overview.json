@@ -1,0 +1,2313 @@
+{
+  "generatedAt": "2026-12-18T06:50:19.010Z",
+  "district": "Nagpur",
+  "state": "Maharashtra",
+  "measurementInfo": {
+    "column": "Groundwater Level Telemetry 6 Hourly (meter)",
+    "unit": "meter (raw telemetry)",
+    "convention": "UNCONFIRMED_TELEMETRY_METER",
+    "mbglThresholdsApplied": false,
+    "note": "Values preserve original CSV telemetry units. Most stations record negative values that rise toward 0 after monsoon; positive values and spikes are flagged in dataQuality."
+  },
+  "kpis": {
+    "totalStations": 91,
+    "activeStations": 91,
+    "totalRawReadings": 299164,
+    "validReadings": 293859,
+    "suspectReadings": 5300,
+    "invalidReadings": 5,
+    "districtLatestAverageMeter": -9.671,
+    "averageRiskScore": 35.1,
+    "criticalStations": 4,
+    "highRiskStations": 7,
+    "totalAlerts": 28
+  },
+  "charts": {
+    "riskDistribution": [
+      {
+        "name": "Critical",
+        "count": 4,
+        "percentage": 4.4,
+        "color": "#dc2626"
+      },
+      {
+        "name": "High",
+        "count": 7,
+        "percentage": 7.7,
+        "color": "#f97316"
+      },
+      {
+        "name": "Moderate",
+        "count": 51,
+        "percentage": 56,
+        "color": "#eab308"
+      },
+      {
+        "name": "Low",
+        "count": 29,
+        "percentage": 31.9,
+        "color": "#16a34a"
+      },
+      {
+        "name": "Insufficient Data",
+        "count": 0,
+        "percentage": 0,
+        "color": "#6b7280"
+      }
+    ],
+    "topRiskStations": [
+      {
+        "station": "Sawanga Kachari",
+        "tehsil": "Unspecified",
+        "riskScore": 94.4,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -42.28,
+        "annualizedRateMeterPerYear": -21.99
+      },
+      {
+        "station": "Malegaon_2",
+        "tehsil": "Unspecified",
+        "riskScore": 92.9,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -18.42,
+        "annualizedRateMeterPerYear": -7.74
+      },
+      {
+        "station": "Mendki_1",
+        "tehsil": "Unspecified",
+        "riskScore": 86.1,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -12.73,
+        "annualizedRateMeterPerYear": -3.855
+      },
+      {
+        "station": "Khairi (Kh)",
+        "tehsil": "Unspecified",
+        "riskScore": 84.9,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -33.129,
+        "annualizedRateMeterPerYear": -7.734
+      },
+      {
+        "station": "Vivara",
+        "tehsil": "Unspecified",
+        "riskScore": 73.8,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -14.645,
+        "annualizedRateMeterPerYear": -1.502
+      },
+      {
+        "station": "Saholi",
+        "tehsil": "Parshioni",
+        "riskScore": 66.2,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -7.872,
+        "annualizedRateMeterPerYear": -3.471
+      },
+      {
+        "station": "Waghoda",
+        "tehsil": "Parshioni",
+        "riskScore": 66.2,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -7.093,
+        "annualizedRateMeterPerYear": -3.88
+      },
+      {
+        "station": "Chandkapur",
+        "tehsil": "Saoner",
+        "riskScore": 64.9,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -6.208,
+        "annualizedRateMeterPerYear": -2.953
+      },
+      {
+        "station": "Gonhi",
+        "tehsil": "Unspecified",
+        "riskScore": 57.3,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -14.894,
+        "annualizedRateMeterPerYear": -0.802
+      },
+      {
+        "station": "Singarkheda",
+        "tehsil": "Unspecified",
+        "riskScore": 56.9,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -9.189,
+        "annualizedRateMeterPerYear": -0.925
+      },
+      {
+        "station": "Dongargaon_3",
+        "tehsil": "Unspecified",
+        "riskScore": 56.5,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -26.954,
+        "annualizedRateMeterPerYear": 1.268
+      },
+      {
+        "station": "Sirsi",
+        "tehsil": "UMRED",
+        "riskScore": 54,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.241,
+        "annualizedRateMeterPerYear": -0.197
+      },
+      {
+        "station": "Khangaon_1",
+        "tehsil": "Unspecified",
+        "riskScore": 53.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.583,
+        "annualizedRateMeterPerYear": -1.205
+      },
+      {
+        "station": "Zilpa",
+        "tehsil": "Unspecified",
+        "riskScore": 52.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.881,
+        "annualizedRateMeterPerYear": -1.241
+      },
+      {
+        "station": "Sonoli_1",
+        "tehsil": "Unspecified",
+        "riskScore": 50.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.71,
+        "annualizedRateMeterPerYear": -1.592
+      },
+      {
+        "station": "Weltur",
+        "tehsil": "KUHI",
+        "riskScore": 49.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.501,
+        "annualizedRateMeterPerYear": 0.227
+      },
+      {
+        "station": "Umari_1",
+        "tehsil": "Unspecified",
+        "riskScore": 48.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -54.74,
+        "annualizedRateMeterPerYear": -1.058
+      },
+      {
+        "station": "Telkamthi",
+        "tehsil": "KALAMESHWAR",
+        "riskScore": 47.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.94,
+        "annualizedRateMeterPerYear": -0.139
+      },
+      {
+        "station": "Isapur Kh",
+        "tehsil": "Unspecified",
+        "riskScore": 46.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.231,
+        "annualizedRateMeterPerYear": -1.831
+      },
+      {
+        "station": "Ganeshpur_3",
+        "tehsil": "Unspecified",
+        "riskScore": 46.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -9.39,
+        "annualizedRateMeterPerYear": 1.416
+      },
+      {
+        "station": "Bahadura",
+        "tehsil": "NAGPUR (RURAL)",
+        "riskScore": 45.6,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.758,
+        "annualizedRateMeterPerYear": -0.027
+      },
+      {
+        "station": "Wandli Kh",
+        "tehsil": "Unspecified",
+        "riskScore": 45.6,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -2.845,
+        "annualizedRateMeterPerYear": -0.419
+      },
+      {
+        "station": "Bori_2",
+        "tehsil": "Unspecified",
+        "riskScore": 45,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -2.81,
+        "annualizedRateMeterPerYear": -0.632
+      },
+      {
+        "station": "Panjarkate",
+        "tehsil": "Unspecified",
+        "riskScore": 44.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.575,
+        "annualizedRateMeterPerYear": 0.781
+      },
+      {
+        "station": "Masod_1",
+        "tehsil": "Unspecified",
+        "riskScore": 44,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -12.237,
+        "annualizedRateMeterPerYear": 1.275
+      },
+      {
+        "station": "Khutamba",
+        "tehsil": "Unspecified",
+        "riskScore": 43.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.14,
+        "annualizedRateMeterPerYear": 0.138
+      },
+      {
+        "station": "Khedi G_1",
+        "tehsil": "Unspecified",
+        "riskScore": 43.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -4.15,
+        "annualizedRateMeterPerYear": -0.358
+      },
+      {
+        "station": "Fetri_1",
+        "tehsil": "Unspecified",
+        "riskScore": 42.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.87,
+        "annualizedRateMeterPerYear": -0.439
+      },
+      {
+        "station": "Ramtek",
+        "tehsil": "RAMTEK",
+        "riskScore": 42.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.672,
+        "annualizedRateMeterPerYear": 2.079
+      },
+      {
+        "station": "Mhasora",
+        "tehsil": "Unspecified",
+        "riskScore": 42.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.903,
+        "annualizedRateMeterPerYear": -0.016
+      },
+      {
+        "station": "Umri (jambhulpani)",
+        "tehsil": "SAVNER",
+        "riskScore": 41.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.16,
+        "annualizedRateMeterPerYear": 1.542
+      },
+      {
+        "station": "Chacher",
+        "tehsil": "MOUDA",
+        "riskScore": 40.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.653,
+        "annualizedRateMeterPerYear": 0.858
+      },
+      {
+        "station": "Tapani_1",
+        "tehsil": "Unspecified",
+        "riskScore": 40.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.285,
+        "annualizedRateMeterPerYear": 0.122
+      },
+      {
+        "station": "Parshivni",
+        "tehsil": "PARSEONI",
+        "riskScore": 40.1,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.511,
+        "annualizedRateMeterPerYear": 0.67
+      },
+      {
+        "station": "Bhanegaon_1",
+        "tehsil": "Unspecified",
+        "riskScore": 39.1,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.849,
+        "annualizedRateMeterPerYear": 0.652
+      },
+      {
+        "station": "Besur",
+        "tehsil": "BHIWAPUR",
+        "riskScore": 38.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.528,
+        "annualizedRateMeterPerYear": 1.671
+      },
+      {
+        "station": "Khangaon",
+        "tehsil": "KATOL",
+        "riskScore": 38.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.032,
+        "annualizedRateMeterPerYear": 1.918
+      },
+      {
+        "station": "Mendhala",
+        "tehsil": "NARKHED",
+        "riskScore": 38.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.366,
+        "annualizedRateMeterPerYear": 1.774
+      },
+      {
+        "station": "Dudhala_2",
+        "tehsil": "Unspecified",
+        "riskScore": 38.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.021,
+        "annualizedRateMeterPerYear": 0.666
+      },
+      {
+        "station": "Karandala Bk",
+        "tehsil": "Unspecified",
+        "riskScore": 37.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -49.8,
+        "annualizedRateMeterPerYear": -0.439
+      },
+      {
+        "station": "Ladgaon",
+        "tehsil": "Unspecified",
+        "riskScore": 37.4,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.99,
+        "annualizedRateMeterPerYear": -0.17
+      },
+      {
+        "station": "Kadholi",
+        "tehsil": "KAMPTEE",
+        "riskScore": 37.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.383,
+        "annualizedRateMeterPerYear": 0.832
+      },
+      {
+        "station": "Nandora_1",
+        "tehsil": "Unspecified",
+        "riskScore": 37,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.978,
+        "annualizedRateMeterPerYear": 1.066
+      },
+      {
+        "station": "Chikhali (Masod)",
+        "tehsil": "Unspecified",
+        "riskScore": 36,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -13.951,
+        "annualizedRateMeterPerYear": 1.686
+      },
+      {
+        "station": "Khursapur",
+        "tehsil": "Unspecified",
+        "riskScore": 35.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.913,
+        "annualizedRateMeterPerYear": 3.038
+      },
+      {
+        "station": "Shindi (Umari)",
+        "tehsil": "Unspecified",
+        "riskScore": 35.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.07,
+        "annualizedRateMeterPerYear": 0.531
+      },
+      {
+        "station": "Malapur_3",
+        "tehsil": "Unspecified",
+        "riskScore": 34.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.833,
+        "annualizedRateMeterPerYear": 8.717
+      },
+      {
+        "station": "Wandli (Bk)",
+        "tehsil": "Unspecified",
+        "riskScore": 34.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -4.02,
+        "annualizedRateMeterPerYear": -0.231
+      },
+      {
+        "station": "Isapur Bk",
+        "tehsil": "Unspecified",
+        "riskScore": 34.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.68,
+        "annualizedRateMeterPerYear": 0.759
+      },
+      {
+        "station": "Yerla (Dhote)",
+        "tehsil": "Unspecified",
+        "riskScore": 33.4,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.322,
+        "annualizedRateMeterPerYear": 0.099
+      },
+      {
+        "station": "Hatla_1",
+        "tehsil": "Unspecified",
+        "riskScore": 33.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -2.98,
+        "annualizedRateMeterPerYear": 0.632
+      },
+      {
+        "station": "Bina_1",
+        "tehsil": "Unspecified",
+        "riskScore": 33,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.959,
+        "annualizedRateMeterPerYear": 0.457
+      },
+      {
+        "station": "Chicholi_1",
+        "tehsil": "Saoner",
+        "riskScore": 33,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.372,
+        "annualizedRateMeterPerYear": 0.13
+      },
+      {
+        "station": "Kondhali_1",
+        "tehsil": "Unspecified",
+        "riskScore": 33,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.457,
+        "annualizedRateMeterPerYear": 0.858
+      },
+      {
+        "station": "Wadhona (Lodhi)",
+        "tehsil": "Unspecified",
+        "riskScore": 31.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -43.2,
+        "annualizedRateMeterPerYear": -0.15
+      },
+      {
+        "station": "Rajni_1",
+        "tehsil": "Unspecified",
+        "riskScore": 31.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.594,
+        "annualizedRateMeterPerYear": 1.101
+      },
+      {
+        "station": "Bhishnur_1",
+        "tehsil": "Unspecified",
+        "riskScore": 31.1,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -20.871,
+        "annualizedRateMeterPerYear": 4.651
+      },
+      {
+        "station": "Hingana (Ba)",
+        "tehsil": "Parshioni",
+        "riskScore": 31,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -4.804,
+        "annualizedRateMeterPerYear": 1.431
+      },
+      {
+        "station": "Pota_2",
+        "tehsil": "Unspecified",
+        "riskScore": 30.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.425,
+        "annualizedRateMeterPerYear": 3.523
+      },
+      {
+        "station": "Dhawalapur",
+        "tehsil": "Unspecified",
+        "riskScore": 30.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.684,
+        "annualizedRateMeterPerYear": 0.024
+      },
+      {
+        "station": "Gharatwada",
+        "tehsil": "Unspecified",
+        "riskScore": 30,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.76,
+        "annualizedRateMeterPerYear": 5.496
+      },
+      {
+        "station": "Kalambha",
+        "tehsil": "Unspecified",
+        "riskScore": 30,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -40.53,
+        "annualizedRateMeterPerYear": 3.182
+      },
+      {
+        "station": "Masli",
+        "tehsil": "Unspecified",
+        "riskScore": 27.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -6.173,
+        "annualizedRateMeterPerYear": -0.819
+      },
+      {
+        "station": "Dodki",
+        "tehsil": "Unspecified",
+        "riskScore": 26.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.19,
+        "annualizedRateMeterPerYear": 2.8
+      },
+      {
+        "station": "Kohala",
+        "tehsil": "Unspecified",
+        "riskScore": 25,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.567,
+        "annualizedRateMeterPerYear": 0.129
+      },
+      {
+        "station": "Yenwa",
+        "tehsil": "Unspecified",
+        "riskScore": 22.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -12.82,
+        "annualizedRateMeterPerYear": -0.848
+      },
+      {
+        "station": "Sawargaon_2",
+        "tehsil": "Unspecified",
+        "riskScore": 22.6,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -7.92,
+        "annualizedRateMeterPerYear": 0.38
+      },
+      {
+        "station": "Mendhepathar",
+        "tehsil": "Unspecified",
+        "riskScore": 22.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.602,
+        "annualizedRateMeterPerYear": 0.319
+      },
+      {
+        "station": "Pardi (Gotmare)",
+        "tehsil": "Unspecified",
+        "riskScore": 20.2,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -7.472,
+        "annualizedRateMeterPerYear": 0.163
+      },
+      {
+        "station": "Junona (Fuke)",
+        "tehsil": "Unspecified",
+        "riskScore": 19.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -23.48,
+        "annualizedRateMeterPerYear": 0.215
+      },
+      {
+        "station": "Methpanjra",
+        "tehsil": "Unspecified",
+        "riskScore": 19.3,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -42.59,
+        "annualizedRateMeterPerYear": -0.33
+      },
+      {
+        "station": "Digras (Bk)",
+        "tehsil": "Unspecified",
+        "riskScore": 18.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -10.82,
+        "annualizedRateMeterPerYear": -0.554
+      },
+      {
+        "station": "Khamli",
+        "tehsil": "Unspecified",
+        "riskScore": 18,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -15.883,
+        "annualizedRateMeterPerYear": 6.296
+      },
+      {
+        "station": "Ambada (Sonak)",
+        "tehsil": "Unspecified",
+        "riskScore": 15.6,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.524,
+        "annualizedRateMeterPerYear": -0.435
+      },
+      {
+        "station": "Sirsawadi",
+        "tehsil": "Unspecified",
+        "riskScore": 11.8,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -3.337,
+        "annualizedRateMeterPerYear": -0.279
+      },
+      {
+        "station": "Ridhora_1",
+        "tehsil": "Unspecified",
+        "riskScore": 11.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -6.361,
+        "annualizedRateMeterPerYear": 0.374
+      },
+      {
+        "station": "Wai (Bk)",
+        "tehsil": "Unspecified",
+        "riskScore": 10.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -3.34,
+        "annualizedRateMeterPerYear": 0.753
+      },
+      {
+        "station": "Linga_2",
+        "tehsil": "Unspecified",
+        "riskScore": 10.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -4.981,
+        "annualizedRateMeterPerYear": -0.295
+      },
+      {
+        "station": "Sabkund",
+        "tehsil": "Unspecified",
+        "riskScore": 8.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -5.372,
+        "annualizedRateMeterPerYear": 0.904
+      },
+      {
+        "station": "Gangaldoh",
+        "tehsil": "Unspecified",
+        "riskScore": 8,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -0.471,
+        "annualizedRateMeterPerYear": -0.48
+      },
+      {
+        "station": "Gondidigras",
+        "tehsil": "Unspecified",
+        "riskScore": 8,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.469,
+        "annualizedRateMeterPerYear": -0.292
+      },
+      {
+        "station": "Dhurkheda",
+        "tehsil": "Unspecified",
+        "riskScore": 7.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -4.42,
+        "annualizedRateMeterPerYear": 0.137
+      },
+      {
+        "station": "Bihalgondi",
+        "tehsil": "Unspecified",
+        "riskScore": 7.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -7.98,
+        "annualizedRateMeterPerYear": 3.146
+      },
+      {
+        "station": "Kondhasaoli",
+        "tehsil": "Unspecified",
+        "riskScore": 5.1,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.41,
+        "annualizedRateMeterPerYear": 2.677
+      },
+      {
+        "station": "Ajangaon Bk",
+        "tehsil": "Unspecified",
+        "riskScore": 4.6,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -3.69,
+        "annualizedRateMeterPerYear": 0.865
+      },
+      {
+        "station": "Khandala (Kh)",
+        "tehsil": "Unspecified",
+        "riskScore": 4.3,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.215,
+        "annualizedRateMeterPerYear": 2.779
+      },
+      {
+        "station": "Panwadi_1",
+        "tehsil": "Unspecified",
+        "riskScore": 4.2,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.506,
+        "annualizedRateMeterPerYear": 0.972
+      },
+      {
+        "station": "Chikhali (Malode)",
+        "tehsil": "Unspecified",
+        "riskScore": 4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.24,
+        "annualizedRateMeterPerYear": 0.77
+      },
+      {
+        "station": "Maragsur_1",
+        "tehsil": "Unspecified",
+        "riskScore": 3.1,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.583,
+        "annualizedRateMeterPerYear": 1.09
+      },
+      {
+        "station": "Paradsinga_1",
+        "tehsil": "Unspecified",
+        "riskScore": 2.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -0.403,
+        "annualizedRateMeterPerYear": 0.896
+      },
+      {
+        "station": "Dorli (Bhandwalkar)",
+        "tehsil": "Unspecified",
+        "riskScore": 1.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.715,
+        "annualizedRateMeterPerYear": 4.788
+      }
+    ],
+    "districtMonthlyTrend": [
+      {
+        "month": "2022-12",
+        "averageMeter": -6.853,
+        "minStationMeanMeter": -25.61,
+        "maxStationMeanMeter": -1.724,
+        "reportingStations": 22
+      },
+      {
+        "month": "2023-01",
+        "averageMeter": -8.517,
+        "minStationMeanMeter": -31.77,
+        "maxStationMeanMeter": -1.724,
+        "reportingStations": 27
+      },
+      {
+        "month": "2023-02",
+        "averageMeter": -14.753,
+        "minStationMeanMeter": -54.572,
+        "maxStationMeanMeter": -1.724,
+        "reportingStations": 47
+      },
+      {
+        "month": "2023-03",
+        "averageMeter": -14.406,
+        "minStationMeanMeter": -56.913,
+        "maxStationMeanMeter": -1.084,
+        "reportingStations": 54
+      },
+      {
+        "month": "2023-04",
+        "averageMeter": -14.914,
+        "minStationMeanMeter": -58.171,
+        "maxStationMeanMeter": -1.418,
+        "reportingStations": 50
+      },
+      {
+        "month": "2023-05",
+        "averageMeter": -14.225,
+        "minStationMeanMeter": -53.253,
+        "maxStationMeanMeter": -0.937,
+        "reportingStations": 59
+      },
+      {
+        "month": "2023-06",
+        "averageMeter": -12.63,
+        "minStationMeanMeter": -54.153,
+        "maxStationMeanMeter": -0.553,
+        "reportingStations": 77
+      },
+      {
+        "month": "2023-07",
+        "averageMeter": -11.339,
+        "minStationMeanMeter": -52.943,
+        "maxStationMeanMeter": -0.285,
+        "reportingStations": 77
+      },
+      {
+        "month": "2023-08",
+        "averageMeter": -10.973,
+        "minStationMeanMeter": -51.083,
+        "maxStationMeanMeter": -0.212,
+        "reportingStations": 76
+      },
+      {
+        "month": "2023-09",
+        "averageMeter": -10.715,
+        "minStationMeanMeter": -48.481,
+        "maxStationMeanMeter": -0.191,
+        "reportingStations": 77
+      },
+      {
+        "month": "2023-10",
+        "averageMeter": -10.772,
+        "minStationMeanMeter": -49.353,
+        "maxStationMeanMeter": -1.332,
+        "reportingStations": 80
+      },
+      {
+        "month": "2023-11",
+        "averageMeter": -11.962,
+        "minStationMeanMeter": -50.708,
+        "maxStationMeanMeter": -1.622,
+        "reportingStations": 80
+      },
+      {
+        "month": "2023-12",
+        "averageMeter": -11.046,
+        "minStationMeanMeter": -50.715,
+        "maxStationMeanMeter": -1.789,
+        "reportingStations": 87
+      },
+      {
+        "month": "2024-01",
+        "averageMeter": -10.933,
+        "minStationMeanMeter": -51.1,
+        "maxStationMeanMeter": -1.437,
+        "reportingStations": 87
+      },
+      {
+        "month": "2024-02",
+        "averageMeter": -11.603,
+        "minStationMeanMeter": -51.319,
+        "maxStationMeanMeter": -1.43,
+        "reportingStations": 87
+      },
+      {
+        "month": "2024-03",
+        "averageMeter": -12.199,
+        "minStationMeanMeter": -51.31,
+        "maxStationMeanMeter": -1.631,
+        "reportingStations": 87
+      },
+      {
+        "month": "2024-04",
+        "averageMeter": -12.746,
+        "minStationMeanMeter": -51.517,
+        "maxStationMeanMeter": -1.699,
+        "reportingStations": 90
+      },
+      {
+        "month": "2024-05",
+        "averageMeter": -13.2,
+        "minStationMeanMeter": -52.467,
+        "maxStationMeanMeter": -2.029,
+        "reportingStations": 90
+      },
+      {
+        "month": "2024-06",
+        "averageMeter": -13.218,
+        "minStationMeanMeter": -52.201,
+        "maxStationMeanMeter": -2.068,
+        "reportingStations": 90
+      },
+      {
+        "month": "2024-07",
+        "averageMeter": -11.087,
+        "minStationMeanMeter": -51.455,
+        "maxStationMeanMeter": -0.923,
+        "reportingStations": 89
+      },
+      {
+        "month": "2024-08",
+        "averageMeter": -9.441,
+        "minStationMeanMeter": -47.324,
+        "maxStationMeanMeter": -0.263,
+        "reportingStations": 90
+      },
+      {
+        "month": "2024-09",
+        "averageMeter": -9.463,
+        "minStationMeanMeter": -46.739,
+        "maxStationMeanMeter": -0.111,
+        "reportingStations": 90
+      },
+      {
+        "month": "2024-10",
+        "averageMeter": -9.899,
+        "minStationMeanMeter": -47.411,
+        "maxStationMeanMeter": -1.072,
+        "reportingStations": 89
+      },
+      {
+        "month": "2024-11",
+        "averageMeter": -10.489,
+        "minStationMeanMeter": -49.743,
+        "maxStationMeanMeter": -1.325,
+        "reportingStations": 89
+      },
+      {
+        "month": "2024-12",
+        "averageMeter": -10.764,
+        "minStationMeanMeter": -54.61,
+        "maxStationMeanMeter": -1.052,
+        "reportingStations": 89
+      },
+      {
+        "month": "2025-01",
+        "averageMeter": -11.416,
+        "minStationMeanMeter": -56.584,
+        "maxStationMeanMeter": -1.399,
+        "reportingStations": 82
+      },
+      {
+        "month": "2025-02",
+        "averageMeter": -12.33,
+        "minStationMeanMeter": -56.647,
+        "maxStationMeanMeter": -0.952,
+        "reportingStations": 83
+      },
+      {
+        "month": "2025-03",
+        "averageMeter": -12.234,
+        "minStationMeanMeter": -55.797,
+        "maxStationMeanMeter": -0.882,
+        "reportingStations": 89
+      },
+      {
+        "month": "2025-04",
+        "averageMeter": -13.116,
+        "minStationMeanMeter": -55.581,
+        "maxStationMeanMeter": -0.511,
+        "reportingStations": 86
+      },
+      {
+        "month": "2025-05",
+        "averageMeter": -14.377,
+        "minStationMeanMeter": -55.078,
+        "maxStationMeanMeter": -0.293,
+        "reportingStations": 88
+      },
+      {
+        "month": "2025-06",
+        "averageMeter": -15.725,
+        "minStationMeanMeter": -62.823,
+        "maxStationMeanMeter": -0.471,
+        "reportingStations": 85
+      },
+      {
+        "month": "2025-07",
+        "averageMeter": -13.825,
+        "minStationMeanMeter": -66.55,
+        "maxStationMeanMeter": -0.288,
+        "reportingStations": 82
+      },
+      {
+        "month": "2025-08",
+        "averageMeter": -11.938,
+        "minStationMeanMeter": -65.322,
+        "maxStationMeanMeter": -0.213,
+        "reportingStations": 87
+      },
+      {
+        "month": "2025-09",
+        "averageMeter": -7.842,
+        "minStationMeanMeter": -50.139,
+        "maxStationMeanMeter": -0.166,
+        "reportingStations": 85
+      },
+      {
+        "month": "2025-10",
+        "averageMeter": -7.036,
+        "minStationMeanMeter": -54.865,
+        "maxStationMeanMeter": -0.29,
+        "reportingStations": 89
+      },
+      {
+        "month": "2025-11",
+        "averageMeter": -7.657,
+        "minStationMeanMeter": -54.725,
+        "maxStationMeanMeter": -0.292,
+        "reportingStations": 87
+      },
+      {
+        "month": "2025-12",
+        "averageMeter": -1.811,
+        "minStationMeanMeter": -2.228,
+        "maxStationMeanMeter": -1.279,
+        "reportingStations": 20
+      }
+    ],
+    "mapMarkers": [
+      {
+        "station": "Sawanga Kachari",
+        "tehsil": "Unspecified",
+        "latitude": 21.19487,
+        "longitude": 78.653347,
+        "riskScore": 94.4,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -42.28
+      },
+      {
+        "station": "Malegaon_2",
+        "tehsil": "Unspecified",
+        "latitude": 21.310923,
+        "longitude": 78.709298,
+        "riskScore": 92.9,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -18.42
+      },
+      {
+        "station": "Mendki_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.353336,
+        "longitude": 78.629945,
+        "riskScore": 86.1,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -12.73
+      },
+      {
+        "station": "Khairi (Kh)",
+        "tehsil": "Unspecified",
+        "latitude": 21.131618,
+        "longitude": 78.591318,
+        "riskScore": 84.9,
+        "riskLevel": "Critical",
+        "color": "#dc2626",
+        "latestMeter": -33.129
+      },
+      {
+        "station": "Vivara",
+        "tehsil": "Unspecified",
+        "latitude": 21.354228,
+        "longitude": 78.497256,
+        "riskScore": 73.8,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -14.645
+      },
+      {
+        "station": "Saholi",
+        "tehsil": "Parshioni",
+        "latitude": 21.279635,
+        "longitude": 79.135053,
+        "riskScore": 66.2,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -7.872
+      },
+      {
+        "station": "Waghoda",
+        "tehsil": "Parshioni",
+        "latitude": 21.293692,
+        "longitude": 79.178045,
+        "riskScore": 66.2,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -7.093
+      },
+      {
+        "station": "Chandkapur",
+        "tehsil": "Saoner",
+        "latitude": 21.291978,
+        "longitude": 79.106565,
+        "riskScore": 64.9,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -6.208
+      },
+      {
+        "station": "Gonhi",
+        "tehsil": "Unspecified",
+        "latitude": 21.326574,
+        "longitude": 78.620058,
+        "riskScore": 57.3,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -14.894
+      },
+      {
+        "station": "Singarkheda",
+        "tehsil": "Unspecified",
+        "latitude": 21.377997,
+        "longitude": 78.547832,
+        "riskScore": 56.9,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -9.189
+      },
+      {
+        "station": "Dongargaon_3",
+        "tehsil": "Unspecified",
+        "latitude": 21.305135,
+        "longitude": 78.603904,
+        "riskScore": 56.5,
+        "riskLevel": "High",
+        "color": "#f97316",
+        "latestMeter": -26.954
+      },
+      {
+        "station": "Sirsi",
+        "tehsil": "UMRED",
+        "latitude": 20.67916667,
+        "longitude": 79.16250278,
+        "riskScore": 54,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.241
+      },
+      {
+        "station": "Khangaon_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.296687,
+        "longitude": 78.54709,
+        "riskScore": 53.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.583
+      },
+      {
+        "station": "Zilpa",
+        "tehsil": "Unspecified",
+        "latitude": 21.341171,
+        "longitude": 78.685019,
+        "riskScore": 52.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.881
+      },
+      {
+        "station": "Sonoli_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.366726,
+        "longitude": 78.626038,
+        "riskScore": 50.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.71
+      },
+      {
+        "station": "Weltur",
+        "tehsil": "KUHI",
+        "latitude": 20.99583333,
+        "longitude": 79.57916944,
+        "riskScore": 49.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.501
+      },
+      {
+        "station": "Umari_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.441544,
+        "longitude": 78.659401,
+        "riskScore": 48.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -54.74
+      },
+      {
+        "station": "Telkamthi",
+        "tehsil": "KALAMESHWAR",
+        "latitude": 21.37083333,
+        "longitude": 78.809725,
+        "riskScore": 47.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.94
+      },
+      {
+        "station": "Isapur Kh",
+        "tehsil": "Unspecified",
+        "latitude": 21.325681,
+        "longitude": 78.648367,
+        "riskScore": 46.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.231
+      },
+      {
+        "station": "Ganeshpur_3",
+        "tehsil": "Unspecified",
+        "latitude": 21.172352,
+        "longitude": 78.671609,
+        "riskScore": 46.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -9.39
+      },
+      {
+        "station": "Bahadura",
+        "tehsil": "NAGPUR (RURAL)",
+        "latitude": 21.08611111,
+        "longitude": 79.16750278,
+        "riskScore": 45.6,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.758
+      },
+      {
+        "station": "Wandli Kh",
+        "tehsil": "Unspecified",
+        "latitude": 21.359038,
+        "longitude": 78.545856,
+        "riskScore": 45.6,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -2.845
+      },
+      {
+        "station": "Bori_2",
+        "tehsil": "Unspecified",
+        "latitude": 21.355813,
+        "longitude": 78.671227,
+        "riskScore": 45,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -2.81
+      },
+      {
+        "station": "Panjarkate",
+        "tehsil": "Unspecified",
+        "latitude": 21.119509,
+        "longitude": 78.653234,
+        "riskScore": 44.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.575
+      },
+      {
+        "station": "Masod_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.08212,
+        "longitude": 78.621777,
+        "riskScore": 44,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -12.237
+      },
+      {
+        "station": "Khutamba",
+        "tehsil": "Unspecified",
+        "latitude": 21.220758,
+        "longitude": 78.593188,
+        "riskScore": 43.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.14
+      },
+      {
+        "station": "Khedi G_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.45683,
+        "longitude": 78.643774,
+        "riskScore": 43.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -4.15
+      },
+      {
+        "station": "Fetri_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.278151,
+        "longitude": 78.524715,
+        "riskScore": 42.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.87
+      },
+      {
+        "station": "Ramtek",
+        "tehsil": "RAMTEK",
+        "latitude": 21.39444444,
+        "longitude": 79.32778056,
+        "riskScore": 42.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.672
+      },
+      {
+        "station": "Mhasora",
+        "tehsil": "Unspecified",
+        "latitude": 21.429758,
+        "longitude": 78.629234,
+        "riskScore": 42.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.903
+      },
+      {
+        "station": "Umri (jambhulpani)",
+        "tehsil": "SAVNER",
+        "latitude": 21.4375,
+        "longitude": 79.00416944,
+        "riskScore": 41.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.16
+      },
+      {
+        "station": "Chacher",
+        "tehsil": "MOUDA",
+        "latitude": 21.27916667,
+        "longitude": 79.33750278,
+        "riskScore": 40.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.653
+      },
+      {
+        "station": "Tapani_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.382926,
+        "longitude": 78.648029,
+        "riskScore": 40.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.285
+      },
+      {
+        "station": "Parshivni",
+        "tehsil": "PARSEONI",
+        "latitude": 21.37361111,
+        "longitude": 79.15000278,
+        "riskScore": 40.1,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.511
+      },
+      {
+        "station": "Bhanegaon_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.263096,
+        "longitude": 79.126087,
+        "riskScore": 39.1,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.849
+      },
+      {
+        "station": "Besur",
+        "tehsil": "BHIWAPUR",
+        "latitude": 20.69166667,
+        "longitude": 79.26778056,
+        "riskScore": 38.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.528
+      },
+      {
+        "station": "Khangaon",
+        "tehsil": "KATOL",
+        "latitude": 21.30833333,
+        "longitude": 78.55000278,
+        "riskScore": 38.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.032
+      },
+      {
+        "station": "Mendhala",
+        "tehsil": "NARKHED",
+        "latitude": 21.32916667,
+        "longitude": 78.37778056,
+        "riskScore": 38.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.366
+      },
+      {
+        "station": "Dudhala_2",
+        "tehsil": "Unspecified",
+        "latitude": 21.143178,
+        "longitude": 78.65502,
+        "riskScore": 38.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.021
+      },
+      {
+        "station": "Karandala Bk",
+        "tehsil": "Unspecified",
+        "latitude": 21.388669,
+        "longitude": 78.5626,
+        "riskScore": 37.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -49.8
+      },
+      {
+        "station": "Ladgaon",
+        "tehsil": "Unspecified",
+        "latitude": 21.227109,
+        "longitude": 78.565723,
+        "riskScore": 37.4,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.99
+      },
+      {
+        "station": "Kadholi",
+        "tehsil": "KAMPTEE",
+        "latitude": 21.14444444,
+        "longitude": 79.25139167,
+        "riskScore": 37.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.383
+      },
+      {
+        "station": "Nandora_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.165413,
+        "longitude": 78.61411,
+        "riskScore": 37,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.978
+      },
+      {
+        "station": "Chikhali (Masod)",
+        "tehsil": "Unspecified",
+        "latitude": 21.096698,
+        "longitude": 78.608633,
+        "riskScore": 36,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -13.951
+      },
+      {
+        "station": "Khursapur",
+        "tehsil": "Unspecified",
+        "latitude": 21.161074,
+        "longitude": 78.582651,
+        "riskScore": 35.7,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.913
+      },
+      {
+        "station": "Shindi (Umari)",
+        "tehsil": "Unspecified",
+        "latitude": 21.431311,
+        "longitude": 78.65656,
+        "riskScore": 35.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.07
+      },
+      {
+        "station": "Malapur_3",
+        "tehsil": "Unspecified",
+        "latitude": 21.398241,
+        "longitude": 78.660491,
+        "riskScore": 34.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -8.833
+      },
+      {
+        "station": "Wandli (Bk)",
+        "tehsil": "Unspecified",
+        "latitude": 21.251873,
+        "longitude": 78.60317,
+        "riskScore": 34.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -4.02
+      },
+      {
+        "station": "Isapur Bk",
+        "tehsil": "Unspecified",
+        "latitude": 21.329838,
+        "longitude": 78.648172,
+        "riskScore": 34.5,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.68
+      },
+      {
+        "station": "Yerla (Dhote)",
+        "tehsil": "Unspecified",
+        "latitude": 21.339015,
+        "longitude": 78.560617,
+        "riskScore": 33.4,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.322
+      },
+      {
+        "station": "Hatla_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.260887,
+        "longitude": 78.660235,
+        "riskScore": 33.2,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -2.98
+      },
+      {
+        "station": "Bina_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.263799,
+        "longitude": 79.163612,
+        "riskScore": 33,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -7.959
+      },
+      {
+        "station": "Chicholi_1",
+        "tehsil": "Saoner",
+        "latitude": 21.268257,
+        "longitude": 79.116561,
+        "riskScore": 33,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.372
+      },
+      {
+        "station": "Kondhali_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.136996,
+        "longitude": 78.639493,
+        "riskScore": 33,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.457
+      },
+      {
+        "station": "Wadhona (Lodhi)",
+        "tehsil": "Unspecified",
+        "latitude": 21.318635,
+        "longitude": 78.577797,
+        "riskScore": 31.9,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -43.2
+      },
+      {
+        "station": "Rajni_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.397026,
+        "longitude": 78.590522,
+        "riskScore": 31.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -5.594
+      },
+      {
+        "station": "Bhishnur_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.358792,
+        "longitude": 78.510874,
+        "riskScore": 31.1,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -20.871
+      },
+      {
+        "station": "Hingana (Ba)",
+        "tehsil": "Parshioni",
+        "latitude": 21.301951,
+        "longitude": 79.151855,
+        "riskScore": 31,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -4.804
+      },
+      {
+        "station": "Pota_2",
+        "tehsil": "Unspecified",
+        "latitude": 21.301744,
+        "longitude": 79.120177,
+        "riskScore": 30.8,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -6.425
+      },
+      {
+        "station": "Dhawalapur",
+        "tehsil": "Unspecified",
+        "latitude": 21.26569,
+        "longitude": 78.655406,
+        "riskScore": 30.3,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.684
+      },
+      {
+        "station": "Gharatwada",
+        "tehsil": "Unspecified",
+        "latitude": 21.229214,
+        "longitude": 78.607711,
+        "riskScore": 30,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -3.76
+      },
+      {
+        "station": "Kalambha",
+        "tehsil": "Unspecified",
+        "latitude": 21.363176,
+        "longitude": 78.568628,
+        "riskScore": 30,
+        "riskLevel": "Moderate",
+        "color": "#eab308",
+        "latestMeter": -40.53
+      },
+      {
+        "station": "Masli",
+        "tehsil": "Unspecified",
+        "latitude": 21.361179,
+        "longitude": 78.532472,
+        "riskScore": 27.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -6.173
+      },
+      {
+        "station": "Dodki",
+        "tehsil": "Unspecified",
+        "latitude": 21.100666,
+        "longitude": 78.663312,
+        "riskScore": 26.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.19
+      },
+      {
+        "station": "Kohala",
+        "tehsil": "Unspecified",
+        "latitude": 21.282802,
+        "longitude": 78.671948,
+        "riskScore": 25,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.567
+      },
+      {
+        "station": "Yenwa",
+        "tehsil": "Unspecified",
+        "latitude": 21.343794,
+        "longitude": 78.59659,
+        "riskScore": 22.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -12.82
+      },
+      {
+        "station": "Sawargaon_2",
+        "tehsil": "Unspecified",
+        "latitude": 21.398414,
+        "longitude": 78.632799,
+        "riskScore": 22.6,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -7.92
+      },
+      {
+        "station": "Mendhepathar",
+        "tehsil": "Unspecified",
+        "latitude": 21.245947,
+        "longitude": 78.6851,
+        "riskScore": 22.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.602
+      },
+      {
+        "station": "Pardi (Gotmare)",
+        "tehsil": "Unspecified",
+        "latitude": 21.261504,
+        "longitude": 78.635344,
+        "riskScore": 20.2,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -7.472
+      },
+      {
+        "station": "Junona (Fuke)",
+        "tehsil": "Unspecified",
+        "latitude": 21.411594,
+        "longitude": 78.642201,
+        "riskScore": 19.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -23.48
+      },
+      {
+        "station": "Methpanjra",
+        "tehsil": "Unspecified",
+        "latitude": 21.258008,
+        "longitude": 78.697991,
+        "riskScore": 19.3,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -42.59
+      },
+      {
+        "station": "Digras (Bk)",
+        "tehsil": "Unspecified",
+        "latitude": 21.330837,
+        "longitude": 78.544541,
+        "riskScore": 18.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -10.82
+      },
+      {
+        "station": "Khamli",
+        "tehsil": "Unspecified",
+        "latitude": 21.380061,
+        "longitude": 78.602653,
+        "riskScore": 18,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -15.883
+      },
+      {
+        "station": "Ambada (Sonak)",
+        "tehsil": "Unspecified",
+        "latitude": 21.269161,
+        "longitude": 78.551872,
+        "riskScore": 15.6,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.524
+      },
+      {
+        "station": "Sirsawadi",
+        "tehsil": "Unspecified",
+        "latitude": 21.29729,
+        "longitude": 78.585947,
+        "riskScore": 11.8,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -3.337
+      },
+      {
+        "station": "Ridhora_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.231876,
+        "longitude": 78.627212,
+        "riskScore": 11.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -6.361
+      },
+      {
+        "station": "Wai (Bk)",
+        "tehsil": "Unspecified",
+        "latitude": 21.204321,
+        "longitude": 78.672222,
+        "riskScore": 10.9,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -3.34
+      },
+      {
+        "station": "Linga_2",
+        "tehsil": "Unspecified",
+        "latitude": 21.25663,
+        "longitude": 78.6315,
+        "riskScore": 10.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -4.981
+      },
+      {
+        "station": "Sabkund",
+        "tehsil": "Unspecified",
+        "latitude": 21.199368,
+        "longitude": 78.595942,
+        "riskScore": 8.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -5.372
+      },
+      {
+        "station": "Gangaldoh",
+        "tehsil": "Unspecified",
+        "latitude": 21.303782,
+        "longitude": 78.663836,
+        "riskScore": 8,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -0.471
+      },
+      {
+        "station": "Gondidigras",
+        "tehsil": "Unspecified",
+        "latitude": 21.365319,
+        "longitude": 78.59665,
+        "riskScore": 8,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.469
+      },
+      {
+        "station": "Dhurkheda",
+        "tehsil": "Unspecified",
+        "latitude": 21.112783,
+        "longitude": 78.614008,
+        "riskScore": 7.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -4.42
+      },
+      {
+        "station": "Bihalgondi",
+        "tehsil": "Unspecified",
+        "latitude": 21.159326,
+        "longitude": 78.666362,
+        "riskScore": 7.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -7.98
+      },
+      {
+        "station": "Kondhasaoli",
+        "tehsil": "Unspecified",
+        "latitude": 21.227452,
+        "longitude": 78.666508,
+        "riskScore": 5.1,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.41
+      },
+      {
+        "station": "Ajangaon Bk",
+        "tehsil": "Unspecified",
+        "latitude": 21.264952,
+        "longitude": 78.685945,
+        "riskScore": 4.6,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -3.69
+      },
+      {
+        "station": "Khandala (Kh)",
+        "tehsil": "Unspecified",
+        "latitude": 21.259311,
+        "longitude": 78.555026,
+        "riskScore": 4.3,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.215
+      },
+      {
+        "station": "Panwadi_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.316615,
+        "longitude": 78.563578,
+        "riskScore": 4.2,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -2.506
+      },
+      {
+        "station": "Chikhali (Malode)",
+        "tehsil": "Unspecified",
+        "latitude": 21.217747,
+        "longitude": 78.6898,
+        "riskScore": 4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.24
+      },
+      {
+        "station": "Maragsur_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.20678,
+        "longitude": 78.708025,
+        "riskScore": 3.1,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.583
+      },
+      {
+        "station": "Paradsinga_1",
+        "tehsil": "Unspecified",
+        "latitude": 21.311285,
+        "longitude": 78.53332,
+        "riskScore": 2.5,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -0.403
+      },
+      {
+        "station": "Dorli (Bhandwalkar)",
+        "tehsil": "Unspecified",
+        "latitude": 21.37083,
+        "longitude": 78.574299,
+        "riskScore": 1.4,
+        "riskLevel": "Low",
+        "color": "#16a34a",
+        "latestMeter": -1.715
+      }
+    ]
+  },
+  "alertsSummary": {
+    "Critical": 4,
+    "High": 14,
+    "Warning": 6,
+    "Info": 4
+  },
+  "recentAlerts": [
+    {
+      "station": "Khairi (Kh)",
+      "tehsil": "Unspecified",
+      "code": "CRITICAL_RISK_STATION",
+      "severity": "Critical",
+      "category": "Groundwater Stress",
+      "message": "Khairi (Kh) reached Critical risk (84.9/100) at -33.129 m.",
+      "metricValue": 84.9
+    },
+    {
+      "station": "Malegaon_2",
+      "tehsil": "Unspecified",
+      "code": "CRITICAL_RISK_STATION",
+      "severity": "Critical",
+      "category": "Groundwater Stress",
+      "message": "Malegaon_2 reached Critical risk (92.9/100) at -18.42 m.",
+      "metricValue": 92.9
+    },
+    {
+      "station": "Mendki_1",
+      "tehsil": "Unspecified",
+      "code": "CRITICAL_RISK_STATION",
+      "severity": "Critical",
+      "category": "Groundwater Stress",
+      "message": "Mendki_1 reached Critical risk (86.1/100) at -12.73 m.",
+      "metricValue": 86.1
+    },
+    {
+      "station": "Sawanga Kachari",
+      "tehsil": "Unspecified",
+      "code": "CRITICAL_RISK_STATION",
+      "severity": "Critical",
+      "category": "Groundwater Stress",
+      "message": "Sawanga Kachari reached Critical risk (94.4/100) at -42.28 m.",
+      "metricValue": 94.4
+    },
+    {
+      "station": "Chandkapur",
+      "tehsil": "Saoner",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Chandkapur is at High risk (64.9/100) at -6.208 m.",
+      "metricValue": 64.9
+    },
+    {
+      "station": "Chandkapur",
+      "tehsil": "Saoner",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Chandkapur shows rapid telemetry decline of -2.953 m/year.",
+      "metricValue": -2.953
+    },
+    {
+      "station": "Dongargaon_3",
+      "tehsil": "Unspecified",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Dongargaon_3 is at High risk (56.5/100) at -26.954 m.",
+      "metricValue": 56.5
+    },
+    {
+      "station": "Gonhi",
+      "tehsil": "Unspecified",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Gonhi is at High risk (57.3/100) at -14.894 m.",
+      "metricValue": 57.3
+    },
+    {
+      "station": "Khairi (Kh)",
+      "tehsil": "Unspecified",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Khairi (Kh) shows rapid telemetry decline of -7.734 m/year.",
+      "metricValue": -7.734
+    },
+    {
+      "station": "Malegaon_2",
+      "tehsil": "Unspecified",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Malegaon_2 shows rapid telemetry decline of -7.74 m/year.",
+      "metricValue": -7.74
+    },
+    {
+      "station": "Mendki_1",
+      "tehsil": "Unspecified",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Mendki_1 shows rapid telemetry decline of -3.855 m/year.",
+      "metricValue": -3.855
+    },
+    {
+      "station": "Saholi",
+      "tehsil": "Parshioni",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Saholi is at High risk (66.2/100) at -7.872 m.",
+      "metricValue": 66.2
+    },
+    {
+      "station": "Saholi",
+      "tehsil": "Parshioni",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Saholi shows rapid telemetry decline of -3.471 m/year.",
+      "metricValue": -3.471
+    },
+    {
+      "station": "Sawanga Kachari",
+      "tehsil": "Unspecified",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Sawanga Kachari shows rapid telemetry decline of -21.99 m/year.",
+      "metricValue": -21.99
+    },
+    {
+      "station": "Singarkheda",
+      "tehsil": "Unspecified",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Singarkheda is at High risk (56.9/100) at -9.189 m.",
+      "metricValue": 56.9
+    },
+    {
+      "station": "Vivara",
+      "tehsil": "Unspecified",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Vivara is at High risk (73.8/100) at -14.645 m.",
+      "metricValue": 73.8
+    },
+    {
+      "station": "Waghoda",
+      "tehsil": "Parshioni",
+      "code": "HIGH_RISK_STATION",
+      "severity": "High",
+      "category": "Groundwater Stress",
+      "message": "Waghoda is at High risk (66.2/100) at -7.093 m.",
+      "metricValue": 66.2
+    },
+    {
+      "station": "Waghoda",
+      "tehsil": "Parshioni",
+      "code": "RAPID_TELEMETRY_DECLINE",
+      "severity": "High",
+      "category": "Trend Depletion",
+      "message": "Waghoda shows rapid telemetry decline of -3.88 m/year.",
+      "metricValue": -3.88
+    },
+    {
+      "station": "Dudhala_2",
+      "tehsil": "Unspecified",
+      "code": "TELEMETRY_QUALITY_AUDIT",
+      "severity": "Warning",
+      "category": "Sensor Quality",
+      "message": "Dudhala_2 has 22/2338 flagged readings (0.9%; out-of-range spikes: 2, positive: 2).",
+      "metricValue": 0.9
+    },
+    {
+      "station": "Khairi (Kh)",
+      "tehsil": "Unspecified",
+      "code": "PROJECTED_30DAY_DROP",
+      "severity": "Warning",
+      "category": "Forecast",
+      "message": "30-day forecast projects a -0.72 m drop at Khairi (Kh) (to -33.852 m by 2025-06-29).",
+      "metricValue": -0.723
+    },
+    {
+      "station": "Malegaon_2",
+      "tehsil": "Unspecified",
+      "code": "NEAR_HISTORICAL_LOW",
+      "severity": "Warning",
+      "category": "Baseline Proximity",
+      "message": "Malegaon_2 (-18.42 m) is within 10% of its historical minimum (-18.43 m).",
+      "metricValue": -18.42
+    },
+    {
+      "station": "Sawanga Kachari",
+      "tehsil": "Unspecified",
+      "code": "NEAR_HISTORICAL_LOW",
+      "severity": "Warning",
+      "category": "Baseline Proximity",
+      "message": "Sawanga Kachari (-42.28 m) is within 10% of its historical minimum (-44.53 m).",
+      "metricValue": -42.28
+    },
+    {
+      "station": "Sirsi",
+      "tehsil": "UMRED",
+      "code": "NEAR_HISTORICAL_LOW",
+      "severity": "Warning",
+      "category": "Baseline Proximity",
+      "message": "Sirsi (-8.241 m) is within 10% of its historical minimum (-8.898 m).",
+      "metricValue": -8.241
+    },
+    {
+      "station": "Vivara",
+      "tehsil": "Unspecified",
+      "code": "NEAR_HISTORICAL_LOW",
+      "severity": "Warning",
+      "category": "Baseline Proximity",
+      "message": "Vivara (-14.645 m) is within 10% of its historical minimum (-14.662 m).",
+      "metricValue": -14.645
+    },
+    {
+      "station": "Chacher",
+      "tehsil": "MOUDA",
+      "code": "TELEMETRY_QUALITY_AUDIT",
+      "severity": "Info",
+      "category": "Sensor Quality",
+      "message": "Chacher has 996/4160 flagged readings (23.9%; out-of-range spikes: 0, positive: 0).",
+      "metricValue": 23.9
+    },
+    {
+      "station": "Dorli (Bhandwalkar)",
+      "tehsil": "Unspecified",
+      "code": "TELEMETRY_QUALITY_AUDIT",
+      "severity": "Info",
+      "category": "Sensor Quality",
+      "message": "Dorli (Bhandwalkar) has 366/3624 flagged readings (10.1%; out-of-range spikes: 0, positive: 364).",
+      "metricValue": 10.1
+    },
+    {
+      "station": "Telkamthi",
+      "tehsil": "KALAMESHWAR",
+      "code": "TELEMETRY_QUALITY_AUDIT",
+      "severity": "Info",
+      "category": "Sensor Quality",
+      "message": "Telkamthi has 595/4128 flagged readings (14.4%; out-of-range spikes: 0, positive: 2).",
+      "metricValue": 14.4
+    },
+    {
+      "station": "Vivara",
+      "tehsil": "Unspecified",
+      "code": "TELEMETRY_QUALITY_AUDIT",
+      "severity": "Info",
+      "category": "Sensor Quality",
+      "message": "Vivara has 502/2300 flagged readings (21.8%; out-of-range spikes: 0, positive: 0).",
+      "metricValue": 21.8
+    }
+  ]
+}

@@ -88,6 +88,12 @@ export function resolveCsvPath(customPath) {
   }
 
   if (fs.existsSync(DATA_DIR)) {
+    for (const preferred of ["groundwater_data.csv", "groundwater_data.csv.csv"]) {
+      const candidate = path.join(DATA_DIR, preferred);
+      if (fs.existsSync(candidate)) {
+        return candidate;
+      }
+    }
     const csvInDataDir = fs
       .readdirSync(DATA_DIR)
       .find((fileName) => fileName.toLowerCase().endsWith(".csv"));
