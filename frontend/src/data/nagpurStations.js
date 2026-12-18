@@ -1,0 +1,863 @@
+/**
+ * DEMONSTRATION DATASET — NAGPUR DISTRICT DWLR NETWORK
+ * ---------------------------------------------------------------------------
+ * Explicitly labeled demonstration data used while Member 4 / backend REST
+ * endpoints (/stations, /predictions, /alerts) are pending integration.
+ * Groundwater measurements are expressed in meters below ground level (m bgl):
+ * higher numeric values represent deeper water tables (greater depletion).
+ */
+
+export const DATA_PROVENANCE = {
+  mode: 'DEMO_TELEMETRY',
+  label: 'Demonstration Dataset (DWLR Simulation)',
+  sourceStandard: 'CGWB / GSDA DWLR Telemetry Schema',
+  district: 'Nagpur, Maharashtra',
+  lastSyncIso: '2026-12-18T11:45:00+05:30',
+};
+
+const RAW_STATIONS = [
+  {
+    id: 'DWLR-NGP-01',
+    name: 'Hingna MIDC Industrial Well',
+    location: 'Hingna Industrial Belt, Sector C',
+    tehsil: 'Hingna',
+    zone: 'West Industrial Corridor',
+    lat: 21.0965,
+    lng: 78.9832,
+    aquiferType: 'Deccan Trap Basalt (Fractured)',
+    wellDepthM: 48.0,
+    moderateThresholdM: 14.5,
+    criticalThresholdM: 18.0,
+    currentLevelM: 21.4,
+    change7dM: 0.65,
+    change30dM: 2.35,
+    change90dM: 4.9,
+    risk: 'critical',
+    trend: 'rapid_decline',
+    sensorStatus: 'online',
+    reliabilityPct: 97,
+    lastMeasurement: '2026-12-18T11:30:00+05:30',
+    fluctuationIndex: 0.84,
+    activeAlertId: 'ALT-NGP-101',
+  },
+  {
+    id: 'DWLR-NGP-02',
+    name: 'Butibori Textile Zone Piezometer',
+    location: 'Butibori MIDC Phase II',
+    tehsil: 'Nagpur Rural',
+    zone: 'South Industrial Cluster',
+    lat: 20.9288,
+    lng: 78.9994,
+    aquiferType: 'Deccan Trap Basalt',
+    wellDepthM: 52.0,
+    moderateThresholdM: 15.0,
+    criticalThresholdM: 19.0,
+    currentLevelM: 20.8,
+    change7dM: 0.52,
+    change30dM: 1.95,
+    change90dM: 4.2,
+    risk: 'critical',
+    trend: 'rapid_decline',
+    sensorStatus: 'online',
+    reliabilityPct: 95,
+    lastMeasurement: '2026-12-18T11:35:00+05:30',
+    fluctuationIndex: 0.72,
+    activeAlertId: 'ALT-NGP-102',
+  },
+  {
+    id: 'DWLR-NGP-03',
+    name: 'Kamptee Kanhan Basin Borewell',
+    location: 'Kamptee Cantonment Perimeter',
+    tehsil: 'Kamptee',
+    zone: 'North-East Alluvial Belt',
+    lat: 21.2248,
+    lng: 79.1932,
+    aquiferType: 'Kanhan Alluvial Deposit',
+    wellDepthM: 36.0,
+    moderateThresholdM: 12.0,
+    criticalThresholdM: 16.0,
+    currentLevelM: 17.6,
+    change7dM: 0.41,
+    change30dM: 1.65,
+    change90dM: 3.4,
+    risk: 'critical',
+    trend: 'declining',
+    sensorStatus: 'online',
+    reliabilityPct: 93,
+    lastMeasurement: '2026-12-18T11:20:00+05:30',
+    fluctuationIndex: 0.68,
+    activeAlertId: 'ALT-NGP-103',
+  },
+  {
+    id: 'DWLR-NGP-04',
+    name: 'Kalmeshwar Agrarian Observation Well',
+    location: 'Kalmeshwar Tehsil HQ',
+    tehsil: 'Kalmeshwar',
+    zone: 'North-West Recharge Zone',
+    lat: 21.2361,
+    lng: 78.9125,
+    aquiferType: 'Weathered Vesicular Basalt',
+    wellDepthM: 42.0,
+    moderateThresholdM: 13.5,
+    criticalThresholdM: 17.5,
+    currentLevelM: 18.4,
+    change7dM: 0.36,
+    change30dM: 1.5,
+    change90dM: 3.15,
+    risk: 'critical',
+    trend: 'declining',
+    sensorStatus: 'delayed',
+    reliabilityPct: 86,
+    lastMeasurement: '2026-12-18T09:15:00+05:30',
+    fluctuationIndex: 0.91,
+    activeAlertId: 'ALT-NGP-104',
+  },
+  {
+    id: 'DWLR-NGP-05',
+    name: 'MIHAN SEZ Central Aquifer Station',
+    location: 'MIHAN Airport South Gate',
+    tehsil: 'Nagpur Rural',
+    zone: 'South-West Urban Expansion',
+    lat: 21.0642,
+    lng: 79.0481,
+    aquiferType: 'Deccan Trap Basalt',
+    wellDepthM: 45.0,
+    moderateThresholdM: 14.0,
+    criticalThresholdM: 18.0,
+    currentLevelM: 16.3,
+    change7dM: 0.24,
+    change30dM: 1.05,
+    change90dM: 2.35,
+    risk: 'moderate',
+    trend: 'declining',
+    sensorStatus: 'online',
+    reliabilityPct: 98,
+    lastMeasurement: '2026-12-18T11:40:00+05:30',
+    fluctuationIndex: 0.44,
+    activeAlertId: 'ALT-NGP-105',
+  },
+  {
+    id: 'DWLR-NGP-06',
+    name: 'Sitabuldi Urban Core Piezometer',
+    location: 'Zero Mile Observatory Compound',
+    tehsil: 'Nagpur Urban',
+    zone: 'Central Urban Core',
+    lat: 21.1498,
+    lng: 79.0806,
+    aquiferType: 'Deccan Trap Basalt',
+    wellDepthM: 40.0,
+    moderateThresholdM: 13.0,
+    criticalThresholdM: 17.0,
+    currentLevelM: 15.1,
+    change7dM: 0.18,
+    change30dM: 0.85,
+    change90dM: 1.85,
+    risk: 'moderate',
+    trend: 'declining',
+    sensorStatus: 'online',
+    reliabilityPct: 99,
+    lastMeasurement: '2026-12-18T11:42:00+05:30',
+    fluctuationIndex: 0.36,
+    activeAlertId: 'ALT-NGP-106',
+  },
+  {
+    id: 'DWLR-NGP-07',
+    name: 'Saoner Coal-Belt Periphery Well',
+    location: 'Saoner Ward 4',
+    tehsil: 'Saoner',
+    zone: 'North Gondwana Margin',
+    lat: 21.3879,
+    lng: 78.9182,
+    aquiferType: 'Gondwana Sandstone',
+    wellDepthM: 50.0,
+    moderateThresholdM: 14.0,
+    criticalThresholdM: 18.5,
+    currentLevelM: 16.9,
+    change7dM: 0.29,
+    change30dM: 1.25,
+    change90dM: 2.6,
+    risk: 'moderate',
+    trend: 'declining',
+    sensorStatus: 'online',
+    reliabilityPct: 94,
+    lastMeasurement: '2026-12-18T11:25:00+05:30',
+    fluctuationIndex: 0.58,
+    activeAlertId: 'ALT-NGP-107',
+  },
+  {
+    id: 'DWLR-NGP-08',
+    name: 'Katol Citrus Belt Station',
+    location: 'Katol Agricultural Mandi Road',
+    tehsil: 'Katol',
+    zone: 'Western Orange Orchard Belt',
+    lat: 21.2738,
+    lng: 78.5872,
+    aquiferType: 'Fractured Basalt',
+    wellDepthM: 46.0,
+    moderateThresholdM: 13.5,
+    criticalThresholdM: 17.5,
+    currentLevelM: 15.8,
+    change7dM: 0.22,
+    change30dM: 0.95,
+    change90dM: 2.1,
+    risk: 'moderate',
+    trend: 'declining',
+    sensorStatus: 'online',
+    reliabilityPct: 96,
+    lastMeasurement: '2026-12-18T11:30:00+05:30',
+    fluctuationIndex: 0.49,
+    activeAlertId: 'ALT-NGP-108',
+  },
+  {
+    id: 'DWLR-NGP-09',
+    name: 'Koradi Thermal Buffer Station',
+    location: 'Koradi Colony Sector B',
+    tehsil: 'Kamptee',
+    zone: 'North Peri-Urban',
+    lat: 21.2564,
+    lng: 79.0976,
+    aquiferType: 'Alluvial / Sandstone Contact',
+    wellDepthM: 38.0,
+    moderateThresholdM: 12.5,
+    criticalThresholdM: 16.5,
+    currentLevelM: 13.7,
+    change7dM: 0.14,
+    change30dM: 0.6,
+    change90dM: 1.4,
+    risk: 'moderate',
+    trend: 'declining',
+    sensorStatus: 'online',
+    reliabilityPct: 92,
+    lastMeasurement: '2026-12-18T11:18:00+05:30',
+    fluctuationIndex: 0.42,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-10',
+    name: 'Narkhed Watershed Monitoring Well',
+    location: 'Narkhed Block Office',
+    tehsil: 'Narkhed',
+    zone: 'Far North-West Plateau',
+    lat: 21.4641,
+    lng: 78.5349,
+    aquiferType: 'Deccan Trap Basalt',
+    wellDepthM: 44.0,
+    moderateThresholdM: 13.5,
+    criticalThresholdM: 17.5,
+    currentLevelM: 14.4,
+    change7dM: 0.11,
+    change30dM: 0.45,
+    change90dM: 1.1,
+    risk: 'moderate',
+    trend: 'stable',
+    sensorStatus: 'delayed',
+    reliabilityPct: 83,
+    lastMeasurement: '2026-12-18T07:50:00+05:30',
+    fluctuationIndex: 0.64,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-11',
+    name: 'Umred Command Canal Station',
+    location: 'Umred Irrigation Sub-Division',
+    tehsil: 'Umred',
+    zone: 'South-East Canal Command',
+    lat: 20.8542,
+    lng: 79.3254,
+    aquiferType: 'Metamorphic / Schistose',
+    wellDepthM: 34.0,
+    moderateThresholdM: 12.0,
+    criticalThresholdM: 16.0,
+    currentLevelM: 9.2,
+    change7dM: -0.08,
+    change30dM: -0.25,
+    change90dM: 0.35,
+    risk: 'safe',
+    trend: 'stable',
+    sensorStatus: 'online',
+    reliabilityPct: 98,
+    lastMeasurement: '2026-12-18T11:38:00+05:30',
+    fluctuationIndex: 0.19,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-12',
+    name: 'Ramtek Totladoh Spillway Well',
+    location: 'Ramtek Reservoir Downslope',
+    tehsil: 'Ramtek',
+    zone: 'North-East Surface Recharge',
+    lat: 21.3965,
+    lng: 79.3259,
+    aquiferType: 'Crystalline Gneiss',
+    wellDepthM: 32.0,
+    moderateThresholdM: 11.5,
+    criticalThresholdM: 15.5,
+    currentLevelM: 7.4,
+    change7dM: -0.15,
+    change30dM: -0.4,
+    change90dM: -0.6,
+    risk: 'safe',
+    trend: 'rising',
+    sensorStatus: 'online',
+    reliabilityPct: 99,
+    lastMeasurement: '2026-12-18T11:44:00+05:30',
+    fluctuationIndex: 0.16,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-13',
+    name: 'Ambazari Catchment Piezometer',
+    location: 'Ambazari Overflow Ridge',
+    tehsil: 'Nagpur Urban',
+    zone: 'West Urban Lake Basin',
+    lat: 21.1282,
+    lng: 79.0412,
+    aquiferType: 'Weathered Basalt',
+    wellDepthM: 35.0,
+    moderateThresholdM: 12.0,
+    criticalThresholdM: 16.0,
+    currentLevelM: 8.9,
+    change7dM: -0.05,
+    change30dM: -0.15,
+    change90dM: 0.25,
+    risk: 'safe',
+    trend: 'stable',
+    sensorStatus: 'online',
+    reliabilityPct: 97,
+    lastMeasurement: '2026-12-18T11:41:00+05:30',
+    fluctuationIndex: 0.22,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-14',
+    name: 'Parseoni Pench Canal Station',
+    location: 'Parseoni Gram Panchayat',
+    tehsil: 'Parseoni',
+    zone: 'North-Central Irrigation Belt',
+    lat: 21.3741,
+    lng: 79.1524,
+    aquiferType: 'Alluvial / Gneiss Contact',
+    wellDepthM: 34.0,
+    moderateThresholdM: 12.0,
+    criticalThresholdM: 15.8,
+    currentLevelM: 8.1,
+    change7dM: -0.12,
+    change30dM: -0.35,
+    change90dM: -0.2,
+    risk: 'safe',
+    trend: 'rising',
+    sensorStatus: 'online',
+    reliabilityPct: 96,
+    lastMeasurement: '2026-12-18T11:36:00+05:30',
+    fluctuationIndex: 0.21,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-15',
+    name: 'Mouda Wainganga Basin Well',
+    location: 'Mouda NH-53 Corridor',
+    tehsil: 'Mouda',
+    zone: 'East Alluvial Plain',
+    lat: 21.1684,
+    lng: 79.4018,
+    aquiferType: 'Alluvial',
+    wellDepthM: 30.0,
+    moderateThresholdM: 11.5,
+    criticalThresholdM: 15.0,
+    currentLevelM: 7.9,
+    change7dM: -0.09,
+    change30dM: -0.2,
+    change90dM: 0.15,
+    risk: 'safe',
+    trend: 'stable',
+    sensorStatus: 'online',
+    reliabilityPct: 98,
+    lastMeasurement: '2026-12-18T11:39:00+05:30',
+    fluctuationIndex: 0.18,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-16',
+    name: 'Kuhi Rural Recharge Observation Well',
+    location: 'Kuhi Tehsil Compound',
+    tehsil: 'Kuhi',
+    zone: 'East-South Rural Aquifer',
+    lat: 21.0167,
+    lng: 79.3736,
+    aquiferType: 'Metamorphic Granite-Gneiss',
+    wellDepthM: 34.0,
+    moderateThresholdM: 12.5,
+    criticalThresholdM: 16.0,
+    currentLevelM: 9.8,
+    change7dM: 0.04,
+    change30dM: 0.15,
+    change90dM: 0.55,
+    risk: 'safe',
+    trend: 'stable',
+    sensorStatus: 'online',
+    reliabilityPct: 95,
+    lastMeasurement: '2026-12-18T11:33:00+05:30',
+    fluctuationIndex: 0.25,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-17',
+    name: 'Bhiwapur Southern Aquifer Well',
+    location: 'Bhiwapur Sub-Station',
+    tehsil: 'Bhiwapur',
+    zone: 'Far South-East Basin',
+    lat: 20.7661,
+    lng: 79.5204,
+    aquiferType: 'Crystalline Metamorphic',
+    wellDepthM: 33.0,
+    moderateThresholdM: 12.5,
+    criticalThresholdM: 16.5,
+    currentLevelM: 10.4,
+    change7dM: 0.06,
+    change30dM: 0.2,
+    change90dM: 0.7,
+    risk: 'safe',
+    trend: 'stable',
+    sensorStatus: 'online',
+    reliabilityPct: 94,
+    lastMeasurement: '2026-12-18T11:28:00+05:30',
+    fluctuationIndex: 0.23,
+    activeAlertId: null,
+  },
+  {
+    id: 'DWLR-NGP-18',
+    name: 'Seminary Hills Forest Piezometer',
+    location: 'Seminary Hills Reserve Zone',
+    tehsil: 'Nagpur Urban',
+    zone: 'Central-West Forested Ridge',
+    lat: 21.1649,
+    lng: 79.0588,
+    aquiferType: 'Weathered Basalt',
+    wellDepthM: 38.0,
+    moderateThresholdM: 12.5,
+    criticalThresholdM: 16.5,
+    currentLevelM: 9.6,
+    change7dM: -0.02,
+    change30dM: 0.05,
+    change90dM: 0.4,
+    risk: 'safe',
+    trend: 'stable',
+    sensorStatus: 'online',
+    reliabilityPct: 99,
+    lastMeasurement: '2026-12-18T11:43:00+05:30',
+    fluctuationIndex: 0.14,
+    activeAlertId: null,
+  },
+];
+
+function formatDateOffset(baseIso, offsetDays) {
+  const date = new Date(baseIso);
+  date.setDate(date.getDate() + offsetDays);
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * Generates deterministic historical + forecast series anchored to each station's
+ * currentLevelM, change30dM, and change90dM so observed and predicted data remain
+ * mathematically consistent and clearly separated.
+ */
+function buildStationSeries(station) {
+  const baseDate = '2026-12-18T00:00:00Z';
+  const dailySlope30 = station.change30dM / 30;
+  const dailySlope90 = station.change90dM / 90;
+  const series = [];
+
+  // 365 days historical (weekly points before last 30d, daily points in last 30d)
+  for (let d = -360; d < -30; d += 15) {
+    const seasonalWave = Math.sin((d / 365) * Math.PI * 2) * 1.15;
+    const baseLevel = station.currentLevelM - station.change30dM + ((d + 30) * dailySlope90) + seasonalWave;
+    const actual = Number(Math.max(2.5, baseLevel).toFixed(2));
+    series.push({
+      date: formatDateOffset(baseDate, d),
+      daysFromNow: d,
+      actual,
+      forecast: null,
+      forecastLow: null,
+      forecastHigh: null,
+      criticalThreshold: station.criticalThresholdM,
+      isForecast: false,
+    });
+  }
+
+  for (let d = -30; d <= 0; d += 3) {
+    const jitter = ((Math.abs(d) * 7 + station.id.charCodeAt(9)) % 5 - 2) * 0.04 * station.fluctuationIndex;
+    const actual = Number(Math.max(2.5, station.currentLevelM + d * dailySlope30 + jitter).toFixed(2));
+    series.push({
+      date: formatDateOffset(baseDate, d),
+      daysFromNow: d,
+      actual,
+      forecast: d === 0 ? actual : null,
+      forecastLow: d === 0 ? actual : null,
+      forecastHigh: d === 0 ? actual : null,
+      criticalThreshold: station.criticalThresholdM,
+      isForecast: false,
+    });
+  }
+
+  // 90-day forward forecast (explicitly flagged isForecast: true)
+  const projectedSlope = dailySlope30 * 0.85 + dailySlope90 * 0.15;
+  for (let d = 5; d <= 90; d += 5) {
+    const projected = station.currentLevelM + d * projectedSlope;
+    const uncertainty = 0.25 + (d / 90) * (1.1 + station.fluctuationIndex * 0.7);
+    series.push({
+      date: formatDateOffset(baseDate, d),
+      daysFromNow: d,
+      actual: null,
+      forecast: Number(Math.max(2.5, projected).toFixed(2)),
+      forecastLow: Number(Math.max(2.0, projected - uncertainty).toFixed(2)),
+      forecastHigh: Number((projected + uncertainty).toFixed(2)),
+      criticalThreshold: station.criticalThresholdM,
+      isForecast: true,
+    });
+  }
+
+  return series;
+}
+
+/**
+ * Computes explainable risk factors strictly from the station's measurable attributes.
+ */
+function buildExplainability(station) {
+  const factors = [];
+  const criticalGap = Number((station.currentLevelM - station.criticalThresholdM).toFixed(2));
+  const moderateGap = Number((station.currentLevelM - station.moderateThresholdM).toFixed(2));
+
+  if (criticalGap >= 0) {
+    factors.push({
+      factor: 'Critical Threshold Breach',
+      severity: 'critical',
+      metric: `+${criticalGap} m deeper than ${station.criticalThresholdM} m limit`,
+      detail: `Current depth (${station.currentLevelM} m bgl) exceeds regional critical threshold (${station.criticalThresholdM} m bgl).`,
+    });
+  } else if (moderateGap >= 0) {
+    factors.push({
+      factor: 'Moderate Stress Zone',
+      severity: 'moderate',
+      metric: `${Math.abs(criticalGap).toFixed(2)} m margin to critical`,
+      detail: `Depth (${station.currentLevelM} m bgl) sits above moderate trigger (${station.moderateThresholdM} m bgl).`,
+    });
+  } else {
+    factors.push({
+      factor: 'Within Safe Buffer',
+      severity: 'safe',
+      metric: `${Math.abs(moderateGap).toFixed(2)} m above moderate trigger`,
+      detail: `Depth (${station.currentLevelM} m bgl) remains comfortably shallower than stress thresholds.`,
+    });
+  }
+
+  if (station.change30dM >= 1.2) {
+    factors.push({
+      factor: 'Accelerated 30-Day Drawdown',
+      severity: 'critical',
+      metric: `+${station.change30dM.toFixed(2)} m drop in 30d`,
+      detail: `Rapid depletion rate of ${(station.change30dM / 30).toFixed(3)} m/day over the past 30 days.`,
+    });
+  } else if (station.change30dM >= 0.4) {
+    factors.push({
+      factor: 'Sustained Seasonal Decline',
+      severity: 'moderate',
+      metric: `+${station.change30dM.toFixed(2)} m drop in 30d`,
+      detail: `Persistent downward water table drift requiring monitoring.`,
+    });
+  } else {
+    factors.push({
+      factor: 'Stable Short-Term Regime',
+      severity: 'safe',
+      metric: `${station.change30dM >= 0 ? '+' : ''}${station.change30dM.toFixed(2)} m in 30d`,
+      detail: `Minimal drawdown or net post-monsoon recovery observed over 30 days.`,
+    });
+  }
+
+  if (station.fluctuationIndex >= 0.65) {
+    factors.push({
+      factor: 'High Pumping Fluctuation',
+      severity: 'moderate',
+      metric: `Variance index ${station.fluctuationIndex.toFixed(2)}`,
+      detail: `Irregular sub-daily drawdown spikes indicate heavy localized groundwater extraction.`,
+    });
+  }
+
+  factors.push({
+    factor: 'DWLR Telemetry Reliability',
+    severity: station.reliabilityPct < 90 ? 'moderate' : 'safe',
+    metric: `${station.reliabilityPct}% packet integrity`,
+    detail:
+      station.reliabilityPct < 90
+        ? `Sensor ${station.sensorStatus}; delayed uplink warrants field sensor verification.`
+        : `Continuous automated DWLR telemetry with high measurement consistency.`,
+  });
+
+  return factors;
+}
+
+/**
+ * Builds an illustrative state-transition timeline for Signature Feature A.
+ */
+function buildCrisisTimeline(station) {
+  const stages = [
+    {
+      stage: 'Normal',
+      status: 'safe',
+      date: '2026-09-20',
+      levelM: Number(Math.max(3.5, station.currentLevelM - station.change90dM).toFixed(1)),
+      note: 'Post-monsoon baseline within seasonal aquifer capacity.',
+    },
+  ];
+
+  if (station.change90dM > 1.2 || station.risk !== 'safe') {
+    stages.push({
+      stage: 'Declining',
+      status: 'info',
+      date: '2026-10-22',
+      levelM: Number((station.currentLevelM - station.change30dM * 1.4).toFixed(1)),
+      note: 'Sustained post-monsoon extraction outpaced natural recharge.',
+    });
+  }
+
+  if (station.risk === 'moderate' || station.risk === 'critical') {
+    stages.push({
+      stage: 'Moderate Risk',
+      status: 'moderate',
+      date: '2026-11-19',
+      levelM: Number(Math.max(station.moderateThresholdM + 0.3, station.currentLevelM - station.change30dM * 0.6).toFixed(1)),
+      note: `Crossed moderate stress threshold (${station.moderateThresholdM} m bgl).`,
+    });
+  }
+
+  if (station.risk === 'critical') {
+    stages.push({
+      stage: 'Critical',
+      status: 'critical',
+      date: '2026-12-10',
+      levelM: station.currentLevelM,
+      note: `Breached critical threshold (${station.criticalThresholdM} m bgl); active alert issued.`,
+    });
+  }
+
+  return stages;
+}
+
+export const NAGPUR_STATIONS = RAW_STATIONS.map((station) => ({
+  ...station,
+  series: buildStationSeries(station),
+  explainability: buildExplainability(station),
+  crisisTimeline: buildCrisisTimeline(station),
+}));
+
+export const DEMONSTRATION_ALERTS = [
+  {
+    id: 'ALT-NGP-101',
+    stationId: 'DWLR-NGP-01',
+    stationName: 'Hingna MIDC Industrial Well',
+    location: 'Hingna Industrial Belt, Sector C',
+    severity: 'critical',
+    status: 'Active',
+    detectedAt: '2026-12-18T08:15:00+05:30',
+    title: 'Critical Aquifer Depletion & Rapid Drawdown',
+    description: 'Water table reached 21.4 m bgl (+3.4 m past critical limit) with +2.35 m drop over 30 days.',
+    evidence: '30-day decline rate 0.078 m/day; pumping variance index 0.84.',
+    recommendedResponse: 'Dispatch GSDA inspection team; issue temporary borewell extraction cap for Sector C industrial units.',
+  },
+  {
+    id: 'ALT-NGP-102',
+    stationId: 'DWLR-NGP-02',
+    stationName: 'Butibori Textile Zone Piezometer',
+    location: 'Butibori MIDC Phase II',
+    severity: 'critical',
+    status: 'Active',
+    detectedAt: '2026-12-18T06:40:00+05:30',
+    title: 'Critical Threshold Breach in Industrial Cluster',
+    description: 'Depth measured at 20.8 m bgl against 19.0 m critical boundary; steady industrial draw.',
+    evidence: '90-day cumulative drawdown +4.20 m; zero recharge recovery in 6 weeks.',
+    recommendedResponse: 'Enforce recycled process water mandate and audit unauthorized deep tube wells.',
+  },
+  {
+    id: 'ALT-NGP-103',
+    stationId: 'DWLR-NGP-03',
+    stationName: 'Kamptee Kanhan Basin Borewell',
+    location: 'Kamptee Cantonment Perimeter',
+    severity: 'critical',
+    status: 'Acknowledged',
+    detectedAt: '2026-12-17T19:10:00+05:30',
+    title: 'Alluvial Aquifer Over-Extraction Warning',
+    description: 'Alluvial water level at 17.6 m bgl (+1.6 m beyond critical limit) near Kanhan intake zone.',
+    evidence: '30-day depletion +1.65 m; municipal tanker loading pressure elevated.',
+    recommendedResponse: 'Shift municipal supply buffer to Kanhan surface intake and restrict commercial tanker filling.',
+  },
+  {
+    id: 'ALT-NGP-104',
+    stationId: 'DWLR-NGP-04',
+    stationName: 'Kalmeshwar Agrarian Observation Well',
+    location: 'Kalmeshwar Tehsil HQ',
+    severity: 'critical',
+    status: 'Active',
+    detectedAt: '2026-12-17T14:20:00+05:30',
+    title: 'Threshold Breach + Telemetry Uplink Delay',
+    description: 'Depth at 18.4 m bgl with 2-hour telemetry lag and elevated fluctuation index (0.91).',
+    evidence: 'Reliability dropped to 86%; high Rabi irrigation pumping spikes detected.',
+    recommendedResponse: 'Inspect DWLR pressure transducer calibration and initiate micro-irrigation advisory.',
+  },
+  {
+    id: 'ALT-NGP-105',
+    stationId: 'DWLR-NGP-05',
+    stationName: 'MIHAN SEZ Central Aquifer Station',
+    location: 'MIHAN Airport South Gate',
+    severity: 'moderate',
+    status: 'Active',
+    detectedAt: '2026-12-16T16:00:00+05:30',
+    title: 'Approaching Critical Threshold (1.7 m Margin)',
+    description: 'Water level at 16.3 m bgl; linear projection reaches 18.0 m critical limit within ~48 days.',
+    evidence: 'Consistent +1.05 m/month drawdown driven by construction dewatering.',
+    recommendedResponse: 'Mandate rainwater harvesting pit desilting across SEZ plots before summer cycle.',
+  },
+  {
+    id: 'ALT-NGP-106',
+    stationId: 'DWLR-NGP-06',
+    stationName: 'Sitabuldi Urban Core Piezometer',
+    location: 'Zero Mile Observatory Compound',
+    severity: 'moderate',
+    status: 'Acknowledged',
+    detectedAt: '2026-12-15T11:30:00+05:30',
+    title: 'Urban Impervious Zone Drawdown',
+    description: 'Urban basalt pocket dropped to 15.1 m bgl; recharge infiltration remains low.',
+    evidence: '90-day decline +1.85 m; moderate threshold (13.0 m) exceeded.',
+    recommendedResponse: 'Activate NMC rooftop recharge well audit in Ward 12-18.',
+  },
+  {
+    id: 'ALT-NGP-107',
+    stationId: 'DWLR-NGP-07',
+    stationName: 'Saoner Coal-Belt Periphery Well',
+    location: 'Saoner Ward 4',
+    severity: 'moderate',
+    status: 'Active',
+    detectedAt: '2026-12-14T15:45:00+05:30',
+    title: 'Gondwana Sandstone Drawdown Acceleration',
+    description: 'Level declined +1.25 m in 30 days to 16.9 m bgl near mining dewatering belt.',
+    evidence: 'Fluctuation index 0.58; 1.6 m buffer remaining to critical level.',
+    recommendedResponse: 'Coordinate hydrogeological review with mine dewatering discharge logs.',
+  },
+  {
+    id: 'ALT-NGP-108',
+    stationId: 'DWLR-NGP-08',
+    stationName: 'Katol Citrus Belt Station',
+    location: 'Katol Agricultural Mandi Road',
+    severity: 'moderate',
+    status: 'Active',
+    detectedAt: '2026-12-13T10:05:00+05:30',
+    title: 'Orchard Irrigation Stress Detected',
+    description: 'Water level reached 15.8 m bgl during citrus winter irrigation demand.',
+    evidence: '30-day decline +0.95 m; moderate threshold crossed 18 days ago.',
+    recommendedResponse: 'Promote drip-schedule optimization and check-dam storage conservation.',
+  },
+  {
+    id: 'ALT-NGP-109',
+    stationId: 'DWLR-NGP-11',
+    stationName: 'Umred Command Canal Station',
+    location: 'Umred Irrigation Sub-Division',
+    severity: 'moderate',
+    status: 'Resolved',
+    detectedAt: '2026-11-28T09:00:00+05:30',
+    resolvedAt: '2026-12-09T14:30:00+05:30',
+    title: 'Canal Seepage Recovery Restored Level',
+    description: 'Temporary pre-rabi drop recovered from 12.4 m back to 9.2 m bgl following canal release.',
+    evidence: '30-day net recovery -0.25 m; sensor telemetry verified at 98% integrity.',
+    recommendedResponse: 'Maintain routine weekly observation.',
+  },
+  {
+    id: 'ALT-NGP-110',
+    stationId: 'DWLR-NGP-13',
+    stationName: 'Ambazari Catchment Piezometer',
+    location: 'Ambazari Overflow Ridge',
+    severity: 'moderate',
+    status: 'Resolved',
+    detectedAt: '2026-11-19T12:15:00+05:30',
+    resolvedAt: '2026-12-04T10:00:00+05:30',
+    title: 'Telemetry Packet Drop Resolved',
+    description: 'GSM modem packet delay cleared after battery bank replacement; level steady at 8.9 m bgl.',
+    evidence: 'Reliability restored from 74% to 97%.',
+    recommendedResponse: 'Completed — no further intervention required.',
+  },
+];
+
+export const DEMONSTRATION_DECISIONS = [
+  {
+    id: 'DEC-01',
+    priority: 'P1 — Immediate',
+    urgencyScore: 96,
+    stationId: 'DWLR-NGP-01',
+    affectedLocation: 'Hingna MIDC Sector C & Butibori Phase II',
+    detectedCondition: 'Concurrent critical aquifer breach (>20.8 m bgl) with >1.95 m 30-day drawdown.',
+    evidence: 'DWLR-NGP-01 (+2.35 m/30d) and DWLR-NGP-02 (+1.95 m/30d) both exceed critical limits with high pumping variance.',
+    recommendedAction: 'Prioritize joint GSDA–MIDC field inspection; enforce staged industrial borewell pumping windows and mandate effluent-recycled cooling water.',
+    urgency: 'Within 48 Hours',
+    expectedOutcome: 'Stabilize drawdown velocity by 30–40% within 21 days and avert borewell dry-out.',
+    dataReliabilityPct: 96,
+    status: 'Pending Review',
+    ruleBasis: 'Rule R-CRIT-01: Critical breach > 1.5 m AND 30d slope > 0.06 m/day',
+  },
+  {
+    id: 'DEC-02',
+    priority: 'P1 — Immediate',
+    urgencyScore: 91,
+    stationId: 'DWLR-NGP-03',
+    affectedLocation: 'Kamptee Kanhan Alluvial Belt',
+    detectedCondition: 'Critical depletion (17.6 m bgl) in high-permeability municipal water supply aquifer.',
+    evidence: 'DWLR-NGP-03 exceeded 16.0 m limit; 90-day drop of 3.4 m threatens shallow drinking water wells.',
+    recommendedAction: 'Reallocate municipal abstraction to Kanhan surface water treatment reserve and suspend private commercial tanker extraction.',
+    urgency: 'Within 72 Hours',
+    expectedOutcome: 'Protect drinking water security for ~65,000 peri-urban residents.',
+    dataReliabilityPct: 93,
+    status: 'Approved',
+    ruleBasis: 'Rule R-DRINK-02: Alluvial drinking-belt breach > 1.0 m',
+  },
+  {
+    id: 'DEC-03',
+    priority: 'P2 — High',
+    urgencyScore: 84,
+    stationId: 'DWLR-NGP-04',
+    affectedLocation: 'Kalmeshwar Tehsil Agricultural Belt',
+    detectedCondition: 'Critical level (18.4 m bgl) paired with telemetry lag (86% reliability) and 0.91 fluctuation.',
+    evidence: 'Last measurement delayed >2 hours; extreme pumping spikes observed during daytime hours.',
+    recommendedAction: 'Dispatch field hydrologist for DWLR sensor recalibration and issue daytime pump feeder scheduling advisory.',
+    urgency: 'Within 5 Days',
+    expectedOutcome: 'Restore >95% telemetry integrity and curb uncontrolled agricultural drawdown.',
+    dataReliabilityPct: 86,
+    status: 'In Execution',
+    ruleBasis: 'Rule R-QUAL-03: Critical breach AND reliability < 90%',
+  },
+  {
+    id: 'DEC-04',
+    priority: 'P2 — High',
+    urgencyScore: 76,
+    stationId: 'DWLR-NGP-05',
+    affectedLocation: 'MIHAN SEZ & Saoner Peri-Urban Corridor',
+    detectedCondition: 'Rapid moderate-zone decline projected to cross critical threshold within 40–55 days.',
+    evidence: 'DWLR-NGP-05 (16.3 m, +1.05 m/30d) and DWLR-NGP-07 (16.9 m, +1.25 m/30d) show unbroken downward trends.',
+    recommendedAction: 'Pre-emptively activate artificial recharge shaft cleaning and restrict dewatering discharge permits.',
+    urgency: 'Within 14 Days',
+    expectedOutcome: 'Delay or prevent transition from Moderate Risk to Critical tier before pre-summer peak.',
+    dataReliabilityPct: 96,
+    status: 'Pending Review',
+    ruleBasis: 'Rule R-FORE-04: Forecast crosses critical threshold in < 60 days',
+  },
+  {
+    id: 'DEC-05',
+    priority: 'P3 — Preventive',
+    urgencyScore: 58,
+    stationId: 'DWLR-NGP-06',
+    affectedLocation: 'Nagpur Urban Core & Katol Orchard Belt',
+    detectedCondition: 'Persistent moderate drawdown (+0.85 m to +0.95 m/30d) with low natural infiltration.',
+    evidence: 'DWLR-NGP-06 (15.1 m) and DWLR-NGP-08 (15.8 m) trending downward steadily.',
+    recommendedAction: 'Conduct municipal rainwater harvesting compliance audit and prioritize desilting of local percolation tanks.',
+    urgency: 'Within 30 Days',
+    expectedOutcome: 'Improve seasonal recharge capture and maintain safe buffer through Q1.',
+    dataReliabilityPct: 97,
+    status: 'Pending Review',
+    ruleBasis: 'Rule R-PREV-05: Sustained 90d decline > 1.8 m in Moderate tier',
+  },
+];
