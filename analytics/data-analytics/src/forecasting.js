@@ -119,6 +119,7 @@ export function forecastStation(stationAnalytics, userConfig = {}) {
   }
 
   const forecast7Day = forecast30Day.slice(0, 7);
+  const forecast15Day = forecast30Day.slice(0, 15);
 
   return {
     station: stationAnalytics.station,
@@ -138,8 +139,105 @@ export function forecastStation(stationAnalytics, userConfig = {}) {
       explanation: `Blends ${Math.round(wRecent * 100)}% recent ${windowToUse.length}-day slope (${roundTo(recentReg.slope, 4)} m/day) with ${Math.round((1 - wRecent) * 100)}% full-history slope (${roundTo(fullSlope, 4)} m/day), anchored at ${latest.date} (${roundTo(latest.avgMeter, 2)} m).`,
     },
     summary7DayEnd: forecast7Day[forecast7Day.length - 1],
+    summary15DayEnd: forecast15Day[forecast15Day.length - 1],
     summary30DayEnd: forecast30Day[forecast30Day.length - 1],
     forecast7Day,
+    forecast15Day,
     forecast30Day,
+  };
+}
+
+/**
+ * Evaluates forecast accuracy on held-out historical daily readings using MAE and RMSE.
+ * Never fabricates errors: returns null metrics if insufficient history exists for a split.
+ *
+ * @param {object} stationAnalytics
+ * @param {number} [horizonDays=15]
+ * @param {object} [userConfig]
+ * @returns {object}
+ */
+export function evaluateForecastBacktest(
+  stationAnalytics,
+  horizonDays = 15,
+  userConfig = {}
+) {
+  const config = { ...DEFAULT_FORECAST_CONFIG, ...userConfig };
+  const dailySeries = stationAnalytics?.dailySeries || [];
+  const holdoutCount = Math.min(30, Math.max(7, Number(horizonDays) || 15));
+
+  if (dailySeries.length < config.minUsableDays + holdoutCount) {
+    return {
+      evaluated: false,
+      holdoutDays: 0,
+      maeMeter: null,
+      rmseMeter: null,
+      note: `Need at least ${config.minUsableDays + holdoutCount} daily points for held-out evaluation (found ${dailySeries.length}).`,
+    };
+  }
+
+  const trainSeries = dailySeries.slice(0, dailySeries.length - holdoutCount);
+  const testSeries = dailySeries.slice(dailySeries.length - holdoutCount);
+
+  const startMs = trainSeries[0].timestampMs;
+  const trainReg = computeLinearRegression(
+    trainSeries.map((d) => ({
+      x: (d.timestampMs - startMs) / MS_PER_DAY,
+      y: d.avgMeter,
+    }))
+  );
+
+  const trainAnalytics = {
+    ...stationAnalytics,
+    dailySeries: trainSeries,
+    trend: {
+      ...(stationAnalytics.trend || {}),
+      slopePerDayMeter: trainReg.slope,
+    },
+  };
+
+  const backtestForecast = forecastStation(trainAnalytics, config);
+  if (!backtestForecast.forecastAvailable) {
+    return {
+      evaluated: false,
+      holdoutDays: 0,
+      maeMeter: null,
+      rmseMeter: null,
+      note: backtestForecast.reason,
+    };
+  }
+
+  const predByDate = new Map(
+    backtestForecast.forecast30Day.map((p) => [p.date, p.predictedMeter])
+  );
+
+  let absSum = 0;
+  let sqSum = 0;
+  let matched = 0;
+
+  for (const actual of testSeries) {
+    const pred = predByDate.get(actual.date);
+    if (pred === undefined) continue;
+    const err = pred - actual.avgMeter;
+    absSum += Math.abs(err);
+    sqSum += err * err;
+    matched += 1;
+  }
+
+  if (matched === 0) {
+    return {
+      evaluated: false,
+      holdoutDays: 0,
+      maeMeter: null,
+      rmseMeter: null,
+      note: "No overlapping held-out dates for backtest comparison.",
+    };
+  }
+
+  return {
+    evaluated: true,
+    holdoutDays: matched,
+    maeMeter: roundTo(absSum / matched, 3),
+    rmseMeter: roundTo(Math.sqrt(sqSum / matched), 3),
+    note: `Evaluated against last ${matched} held-out historical daily readings (${testSeries[0].date} to ${testSeries[testSeries.length - 1].date}).`,
   };
 }

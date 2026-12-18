@@ -16,6 +16,11 @@ const PROCESSED_TIMESERIES_PATH = path.resolve(
 
 let cachedResult = null;
 
+function toDdmmyyyyHhMm(isoDateStr) {
+  const [yyyy, mm, dd] = String(isoDateStr).slice(0, 10).split("-");
+  return `${dd}-${mm}-${yyyy} 00:00`;
+}
+
 function buildDatasetFromSupabase(stations, readings) {
   const readingsByStationId = new Map();
   for (const r of readings) {
@@ -37,7 +42,7 @@ function buildDatasetFromSupabase(stations, readings) {
           latitude: Number(s.lat),
           longitude: Number(s.lng),
           rlMsl: null,
-          rawTimestamp: r.measured_at,
+          rawTimestamp: toDdmmyyyyHhMm(r.measured_at),
           rawTelemetryStr: String(r.level_m),
           rawTelemetryMeter: Number.isFinite(val) ? val : null,
         };
@@ -81,7 +86,7 @@ function buildDatasetFromProcessedJson() {
         latitude: meta.latitude ?? null,
         longitude: meta.longitude ?? null,
         rlMsl: meta.rlMsl ?? null,
-        rawTimestamp: `${d.date} 00:00:00`,
+        rawTimestamp: toDdmmyyyyHhMm(d.date),
         rawTelemetryStr: String(d.avgMeter),
         rawTelemetryMeter: Number(d.avgMeter),
       };

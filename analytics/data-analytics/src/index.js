@@ -37,6 +37,7 @@ import {
 import {
   DEFAULT_FORECAST_CONFIG,
   forecastStation,
+  evaluateForecastBacktest,
 } from "./forecasting.js";
 import {
   DEFAULT_RISK_CONFIG,
@@ -52,6 +53,30 @@ import {
   buildOverviewDashboardPayload,
   buildStationDashboardPayload,
 } from "./dashboardData.js";
+import {
+  QC_STATUS,
+  QC_FLAGS,
+  MEASUREMENT_CONVENTIONS,
+  CONDITION_CLASSIFICATIONS,
+  DEFAULT_QC_CONFIG,
+  getDepletionSignForConvention,
+  runSensorQualityControl,
+  classifyGroundwaterCondition,
+} from "./sensorQualityEngine.js";
+import {
+  SUPPORTED_HORIZONS,
+  FORECAST_MODEL_VERSION,
+  DEFAULT_ADVANCED_FORECAST_CONFIG,
+  evaluateMultiModelBacktest,
+  runMultiModelForecast,
+} from "./advancedForecasting.js";
+import {
+  RISK_LEVELS,
+  DEFAULT_CRISIS_THRESHOLDS,
+  generateInterventionRecommendation,
+  evaluateStationCrisisDecision,
+  evaluateWarningAction,
+} from "./crisisDecisionEngine.js";
 
 export async function runStage1Validation(options = {}) {
   const loaded = await loadGroundwaterDataset({
@@ -336,12 +361,31 @@ export {
   analyzeStationGroundwater,
   analyzeAllStations,
   forecastStation,
+  evaluateForecastBacktest,
   assessStationRisk,
   assessDistrictRisk,
   generateStationAlerts,
   generateDistrictAlerts,
   buildOverviewDashboardPayload,
   buildStationDashboardPayload,
+  QC_STATUS,
+  QC_FLAGS,
+  MEASUREMENT_CONVENTIONS,
+  CONDITION_CLASSIFICATIONS,
+  DEFAULT_QC_CONFIG,
+  getDepletionSignForConvention,
+  runSensorQualityControl,
+  classifyGroundwaterCondition,
+  SUPPORTED_HORIZONS,
+  FORECAST_MODEL_VERSION,
+  DEFAULT_ADVANCED_FORECAST_CONFIG,
+  evaluateMultiModelBacktest,
+  runMultiModelForecast,
+  RISK_LEVELS,
+  DEFAULT_CRISIS_THRESHOLDS,
+  generateInterventionRecommendation,
+  evaluateStationCrisisDecision,
+  evaluateWarningAction,
 };
 
 // CLI Demo Runner: `node src/index.js --demo`

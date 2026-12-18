@@ -1,20 +1,28 @@
-import dotenv from "dotenv";
+import "dotenv/config";
 import mongoose from "mongoose";
+import { envConfig, validateEnvironment } from "./config/env.js";
 import app from "./app.js";
-
-dotenv.config();
-
-const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
-    if (process.env.MONGODB_URI) {
-      await mongoose.connect(process.env.MONGODB_URI);
+    const envStatus = validateEnvironment();
+    if (!envStatus.valid) {
+      console.error("Environment validation failed:", envStatus.errors);
+      process.exit(1);
+    }
+    for (const warning of envStatus.warnings) {
+      console.warn(`[CONFIG WARNING] ${warning}`);
+    }
+
+    if (envConfig.mongodbUri) {
+      await mongoose.connect(envConfig.mongodbUri);
       console.log("MongoDB connected successfully!");
     }
 
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
+    app.listen(envConfig.port, () => {
+      console.log(
+        `JALRAKSHAK API running at http://localhost:${envConfig.port} (${envConfig.nodeEnv})`
+      );
     });
   } catch (error) {
     console.error("Server startup failed:", error.message);
