@@ -1,0 +1,2919 @@
+{
+  "generatedAt": "2026-12-18T06:27:09.188Z",
+  "sourceFile": "C:\\Users\\tejas\\Downloads\\5b0a8a48-83cf-4ffd-8cf2-5e299e51dc60.csv",
+  "stationCount": 91,
+  "stations": [
+    {
+      "station": "Ajangaon Bk",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.264952,
+        "longitude": 78.685945,
+        "rlMsl": 445
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2947,
+      "dailyObservationCount": 755,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-11-20"
+      },
+      "rawNumericRange": {
+        "min": -20.38,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -20.38,
+        "max": -1.391
+      }
+    },
+    {
+      "station": "Ambada (Sonak)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.269161,
+        "longitude": 78.551872,
+        "rlMsl": 428
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 1645,
+      "dailyObservationCount": 440,
+      "dateRange": {
+        "startDate": "2024-04-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -16.26,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -16.26,
+        "max": -1.4
+      }
+    },
+    {
+      "station": "Bahadura",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "NAGPUR (RURAL)",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.08611111,
+        "longitude": 79.16750278,
+        "rlMsl": 348.6
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4024,
+      "dailyObservationCount": 993,
+      "dateRange": {
+        "startDate": "2022-12-19",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -12.422,
+        "max": 1.111
+      },
+      "usableNumericRange": {
+        "min": -11.449,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Besur",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "BHIWAPUR",
+        "river": "-",
+        "basin": "-",
+        "latitude": 20.69166667,
+        "longitude": 79.26778056,
+        "rlMsl": 277
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4152,
+      "dailyObservationCount": 1038,
+      "dateRange": {
+        "startDate": "2022-12-23",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -14.709,
+        "max": 0.339
+      },
+      "usableNumericRange": {
+        "min": -14.709,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Bhanegaon_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.263096,
+        "longitude": 79.126087,
+        "rlMsl": 244
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3638,
+      "dailyObservationCount": 910,
+      "dateRange": {
+        "startDate": "2023-05-17",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -21.526,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -21.526,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Bhishnur_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.358792,
+        "longitude": 78.510874,
+        "rlMsl": 381
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3806,
+      "dailyObservationCount": 979,
+      "dateRange": {
+        "startDate": "2023-01-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -54.87,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -39.17,
+        "max": -16.7
+      }
+    },
+    {
+      "station": "Bihalgondi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.159326,
+        "longitude": 78.666362,
+        "rlMsl": 478
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3691,
+      "dailyObservationCount": 938,
+      "dateRange": {
+        "startDate": "2023-02-21",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -30.66,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -25.7,
+        "max": -4.65
+      }
+    },
+    {
+      "station": "Bina_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.263799,
+        "longitude": 79.163612,
+        "rlMsl": 221
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3640,
+      "dailyObservationCount": 910,
+      "dateRange": {
+        "startDate": "2023-05-17",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -43.405,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -43.405,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Bori_2",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.355813,
+        "longitude": 78.671227,
+        "rlMsl": 444
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3870,
+      "dailyObservationCount": 1002,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -6.16,
+        "max": -0.01
+      },
+      "usableNumericRange": {
+        "min": -6.16,
+        "max": -0.01
+      }
+    },
+    {
+      "station": "Chacher",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "MOUDA",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.27916667,
+        "longitude": 79.33750278,
+        "rlMsl": 289
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4160,
+      "dailyObservationCount": 791,
+      "dateRange": {
+        "startDate": "2022-12-20",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -12.791,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -12.791,
+        "max": -0.004
+      }
+    },
+    {
+      "station": "Chandkapur",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "Saoner",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.291978,
+        "longitude": 79.106565,
+        "rlMsl": 323
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3656,
+      "dailyObservationCount": 914,
+      "dateRange": {
+        "startDate": "2023-05-16",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -54.875,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -54.875,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Chicholi_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "Saoner",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.268257,
+        "longitude": 79.116561,
+        "rlMsl": 244
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3664,
+      "dailyObservationCount": 916,
+      "dateRange": {
+        "startDate": "2023-05-16",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -23.494,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -23.494,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Chikhali (Malode)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.217747,
+        "longitude": 78.6898,
+        "rlMsl": 488
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3176,
+      "dailyObservationCount": 828,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-20"
+      },
+      "rawNumericRange": {
+        "min": -6.363,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -6.363,
+        "max": -1.09
+      }
+    },
+    {
+      "station": "Chikhali (Masod)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.096698,
+        "longitude": 78.608633,
+        "rlMsl": 506
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3514,
+      "dailyObservationCount": 906,
+      "dateRange": {
+        "startDate": "2023-02-21",
+        "endDate": "2025-11-20"
+      },
+      "rawNumericRange": {
+        "min": -32.45,
+        "max": -9.292
+      },
+      "usableNumericRange": {
+        "min": -32.45,
+        "max": -9.292
+      }
+    },
+    {
+      "station": "Dhawalapur",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.26569,
+        "longitude": 78.655406,
+        "rlMsl": 437
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3641,
+      "dailyObservationCount": 944,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-20"
+      },
+      "rawNumericRange": {
+        "min": -15.32,
+        "max": -1.633
+      },
+      "usableNumericRange": {
+        "min": -15.32,
+        "max": -1.633
+      }
+    },
+    {
+      "station": "Dhurkheda",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.112783,
+        "longitude": 78.614008,
+        "rlMsl": 442
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2086,
+      "dailyObservationCount": 559,
+      "dateRange": {
+        "startDate": "2023-01-04",
+        "endDate": "2025-10-23"
+      },
+      "rawNumericRange": {
+        "min": -12.05,
+        "max": -2.23
+      },
+      "usableNumericRange": {
+        "min": -12.05,
+        "max": -2.23
+      }
+    },
+    {
+      "station": "Digras (Bk)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.330837,
+        "longitude": 78.544541,
+        "rlMsl": 411
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3042,
+      "dailyObservationCount": 819,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -17.77,
+        "max": -7.67
+      },
+      "usableNumericRange": {
+        "min": -17.77,
+        "max": -7.67
+      }
+    },
+    {
+      "station": "Dodki",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.100666,
+        "longitude": 78.663312,
+        "rlMsl": 500
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2213,
+      "dailyObservationCount": 603,
+      "dateRange": {
+        "startDate": "2023-03-10",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -21.43,
+        "max": 0.01
+      },
+      "usableNumericRange": {
+        "min": -21.43,
+        "max": -0.01
+      }
+    },
+    {
+      "station": "Dongargaon_3",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.305135,
+        "longitude": 78.603904,
+        "rlMsl": 328
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3789,
+      "dailyObservationCount": 933,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -89.1,
+        "max": 4.66
+      },
+      "usableNumericRange": {
+        "min": -33.8,
+        "max": -0.07
+      }
+    },
+    {
+      "station": "Dorli (Bhandwalkar)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.37083,
+        "longitude": 78.574299,
+        "rlMsl": 400
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3624,
+      "dailyObservationCount": 837,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -62.54,
+        "max": 39.99
+      },
+      "usableNumericRange": {
+        "min": -62.54,
+        "max": -0.01
+      }
+    },
+    {
+      "station": "Dudhala_2",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.143178,
+        "longitude": 78.65502,
+        "rlMsl": 461
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2338,
+      "dailyObservationCount": 631,
+      "dateRange": {
+        "startDate": "2023-12-20",
+        "endDate": "2025-11-25"
+      },
+      "rawNumericRange": {
+        "min": -39.301,
+        "max": 273.796
+      },
+      "usableNumericRange": {
+        "min": -12.866,
+        "max": -0.843
+      }
+    },
+    {
+      "station": "Fetri_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.278151,
+        "longitude": 78.524715,
+        "rlMsl": 426
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3025,
+      "dailyObservationCount": 816,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -8.38,
+        "max": -0.23
+      },
+      "usableNumericRange": {
+        "min": -8.38,
+        "max": -0.23
+      }
+    },
+    {
+      "station": "Ganeshpur_3",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.172352,
+        "longitude": 78.671609,
+        "rlMsl": 457
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2201,
+      "dailyObservationCount": 600,
+      "dateRange": {
+        "startDate": "2023-03-10",
+        "endDate": "2025-11-03"
+      },
+      "rawNumericRange": {
+        "min": -13.14,
+        "max": -1.09
+      },
+      "usableNumericRange": {
+        "min": -13.14,
+        "max": -1.09
+      }
+    },
+    {
+      "station": "Gangaldoh",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.303782,
+        "longitude": 78.663836,
+        "rlMsl": 497
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2846,
+      "dailyObservationCount": 733,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-10-03"
+      },
+      "rawNumericRange": {
+        "min": -4.3,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -4.3,
+        "max": -0.1
+      }
+    },
+    {
+      "station": "Gharatwada",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.229214,
+        "longitude": 78.607711,
+        "rlMsl": 442
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2111,
+      "dailyObservationCount": 589,
+      "dateRange": {
+        "startDate": "2023-06-03",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.82,
+        "max": -1.87
+      },
+      "usableNumericRange": {
+        "min": -15.82,
+        "max": -1.87
+      }
+    },
+    {
+      "station": "Gondidigras",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.365319,
+        "longitude": 78.59665,
+        "rlMsl": 409
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3398,
+      "dailyObservationCount": 878,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-01"
+      },
+      "rawNumericRange": {
+        "min": -9.76,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -9.76,
+        "max": -1.25
+      }
+    },
+    {
+      "station": "Gonhi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.326574,
+        "longitude": 78.620058,
+        "rlMsl": 411
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3632,
+      "dailyObservationCount": 943,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -20.08,
+        "max": -4.78
+      },
+      "usableNumericRange": {
+        "min": -20.08,
+        "max": -4.78
+      }
+    },
+    {
+      "station": "Hatla_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.260887,
+        "longitude": 78.660235,
+        "rlMsl": 461
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3674,
+      "dailyObservationCount": 950,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -9.94,
+        "max": -0.33
+      },
+      "usableNumericRange": {
+        "min": -9.94,
+        "max": -0.33
+      }
+    },
+    {
+      "station": "Hingana (Ba)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "Parshioni",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.301951,
+        "longitude": 79.151855,
+        "rlMsl": 317
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3905,
+      "dailyObservationCount": 883,
+      "dateRange": {
+        "startDate": "2023-05-17",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -30.483,
+        "max": 0.974
+      },
+      "usableNumericRange": {
+        "min": -30.483,
+        "max": -0.005
+      }
+    },
+    {
+      "station": "Isapur Bk",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.329838,
+        "longitude": 78.648172,
+        "rlMsl": 450
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3861,
+      "dailyObservationCount": 986,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -35.18,
+        "max": -0.078
+      },
+      "usableNumericRange": {
+        "min": -20.015,
+        "max": -0.078
+      }
+    },
+    {
+      "station": "Isapur Kh",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.325681,
+        "longitude": 78.648367,
+        "rlMsl": 480
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 1309,
+      "dailyObservationCount": 332,
+      "dateRange": {
+        "startDate": "2023-01-15",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -50.72,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -18.439,
+        "max": -0.63
+      }
+    },
+    {
+      "station": "Junona (Fuke)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.411594,
+        "longitude": 78.642201,
+        "rlMsl": 428
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3652,
+      "dailyObservationCount": 921,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -47.48,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -27.35,
+        "max": -21.13
+      }
+    },
+    {
+      "station": "Kadholi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "KAMPTEE",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.14444444,
+        "longitude": 79.25139167,
+        "rlMsl": 280.92
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4216,
+      "dailyObservationCount": 1051,
+      "dateRange": {
+        "startDate": "2022-12-20",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -13.988,
+        "max": 0.211
+      },
+      "usableNumericRange": {
+        "min": -13.445,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Kalambha",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.363176,
+        "longitude": 78.568628,
+        "rlMsl": 390
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3649,
+      "dailyObservationCount": 944,
+      "dateRange": {
+        "startDate": "2023-02-24",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -82.29,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -53.25,
+        "max": -21.35
+      }
+    },
+    {
+      "station": "Karandala Bk",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.388669,
+        "longitude": 78.5626,
+        "rlMsl": 413
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3682,
+      "dailyObservationCount": 950,
+      "dateRange": {
+        "startDate": "2023-02-24",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -53.06,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -53.06,
+        "max": -42.37
+      }
+    },
+    {
+      "station": "Khairi (Kh)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.131618,
+        "longitude": 78.591318,
+        "rlMsl": 441
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3156,
+      "dailyObservationCount": 803,
+      "dateRange": {
+        "startDate": "2023-02-21",
+        "endDate": "2025-05-30"
+      },
+      "rawNumericRange": {
+        "min": -39.84,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -39.84,
+        "max": -6.44
+      }
+    },
+    {
+      "station": "Khamli",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.380061,
+        "longitude": 78.602653,
+        "rlMsl": 410
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3627,
+      "dailyObservationCount": 933,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -65.74,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -34.19,
+        "max": -15.359
+      }
+    },
+    {
+      "station": "Khandala (Kh)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.259311,
+        "longitude": 78.555026,
+        "rlMsl": 450
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 1024,
+      "dailyObservationCount": 284,
+      "dateRange": {
+        "startDate": "2023-06-16",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -11.621,
+        "max": -2.069
+      },
+      "usableNumericRange": {
+        "min": -11.621,
+        "max": -2.069
+      }
+    },
+    {
+      "station": "Khangaon",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "KATOL",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.30833333,
+        "longitude": 78.55000278,
+        "rlMsl": 409.63
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4158,
+      "dailyObservationCount": 1040,
+      "dateRange": {
+        "startDate": "2022-12-24",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -44.334,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -16.513,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Khangaon_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.296687,
+        "longitude": 78.54709,
+        "rlMsl": 410
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3896,
+      "dailyObservationCount": 1000,
+      "dateRange": {
+        "startDate": "2023-01-01",
+        "endDate": "2025-11-24"
+      },
+      "rawNumericRange": {
+        "min": -10.72,
+        "max": -0.552
+      },
+      "usableNumericRange": {
+        "min": -10.72,
+        "max": -0.552
+      }
+    },
+    {
+      "station": "Khedi G_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.45683,
+        "longitude": 78.643774,
+        "rlMsl": 352
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3912,
+      "dailyObservationCount": 1010,
+      "dateRange": {
+        "startDate": "2022-12-30",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -8.25,
+        "max": -0.24
+      },
+      "usableNumericRange": {
+        "min": -8.25,
+        "max": -0.24
+      }
+    },
+    {
+      "station": "Khursapur",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.161074,
+        "longitude": 78.582651,
+        "rlMsl": 500
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3777,
+      "dailyObservationCount": 965,
+      "dateRange": {
+        "startDate": "2022-12-30",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.87,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -15.87,
+        "max": -1.04
+      }
+    },
+    {
+      "station": "Khutamba",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.220758,
+        "longitude": 78.593188,
+        "rlMsl": 440
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3014,
+      "dailyObservationCount": 811,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -9.67,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -9.67,
+        "max": -0.18
+      }
+    },
+    {
+      "station": "Kohala",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.282802,
+        "longitude": 78.671948,
+        "rlMsl": 440
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 1483,
+      "dailyObservationCount": 363,
+      "dateRange": {
+        "startDate": "2024-03-31",
+        "endDate": "2025-11-04"
+      },
+      "rawNumericRange": {
+        "min": -8.267,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -8.267,
+        "max": -0.01
+      }
+    },
+    {
+      "station": "Kondhali_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.136996,
+        "longitude": 78.639493,
+        "rlMsl": 460
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3868,
+      "dailyObservationCount": 997,
+      "dateRange": {
+        "startDate": "2022-12-30",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.94,
+        "max": -2.411
+      },
+      "usableNumericRange": {
+        "min": -15.94,
+        "max": -2.411
+      }
+    },
+    {
+      "station": "Kondhasaoli",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.227452,
+        "longitude": 78.666508,
+        "rlMsl": 500
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3276,
+      "dailyObservationCount": 849,
+      "dateRange": {
+        "startDate": "2023-05-31",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -6.28,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -6.28,
+        "max": -1.08
+      }
+    },
+    {
+      "station": "Ladgaon",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.227109,
+        "longitude": 78.565723,
+        "rlMsl": 457
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3039,
+      "dailyObservationCount": 812,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -10.19,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -10.19,
+        "max": -0.65
+      }
+    },
+    {
+      "station": "Linga_2",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.25663,
+        "longitude": 78.6315,
+        "rlMsl": 420
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3598,
+      "dailyObservationCount": 933,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-02"
+      },
+      "rawNumericRange": {
+        "min": -10.67,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -10.67,
+        "max": -3.6
+      }
+    },
+    {
+      "station": "Malapur_3",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.398241,
+        "longitude": 78.660491,
+        "rlMsl": 427
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3614,
+      "dailyObservationCount": 886,
+      "dateRange": {
+        "startDate": "2022-12-30",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -35.671,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -35.671,
+        "max": -0.148
+      }
+    },
+    {
+      "station": "Malegaon_2",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.310923,
+        "longitude": 78.709298,
+        "rlMsl": 522
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2316,
+      "dailyObservationCount": 581,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-05-20"
+      },
+      "rawNumericRange": {
+        "min": -18.43,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -18.43,
+        "max": -2.56
+      }
+    },
+    {
+      "station": "Maragsur_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.20678,
+        "longitude": 78.708025,
+        "rlMsl": 480
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2951,
+      "dailyObservationCount": 757,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -24.29,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -19.45,
+        "max": -1.431
+      }
+    },
+    {
+      "station": "Masli",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.361179,
+        "longitude": 78.532472,
+        "rlMsl": 400
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3236,
+      "dailyObservationCount": 843,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.49,
+        "max": -4.17
+      },
+      "usableNumericRange": {
+        "min": -15.49,
+        "max": -4.17
+      }
+    },
+    {
+      "station": "Masod_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.08212,
+        "longitude": 78.621777,
+        "rlMsl": 500
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3702,
+      "dailyObservationCount": 859,
+      "dateRange": {
+        "startDate": "2023-02-21",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -22.54,
+        "max": 37.317
+      },
+      "usableNumericRange": {
+        "min": -21.877,
+        "max": -0.474
+      }
+    },
+    {
+      "station": "Mendhala",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "NARKHED",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.32916667,
+        "longitude": 78.37778056,
+        "rlMsl": 384.44
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4177,
+      "dailyObservationCount": 1045,
+      "dateRange": {
+        "startDate": "2022-12-24",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -17.82,
+        "max": 0.318
+      },
+      "usableNumericRange": {
+        "min": -17.82,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Mendhepathar",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.245947,
+        "longitude": 78.6851,
+        "rlMsl": 460
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3538,
+      "dailyObservationCount": 920,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-20"
+      },
+      "rawNumericRange": {
+        "min": -3.19,
+        "max": -0.6
+      },
+      "usableNumericRange": {
+        "min": -3.19,
+        "max": -0.6
+      }
+    },
+    {
+      "station": "Mendki_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.353336,
+        "longitude": 78.629945,
+        "rlMsl": 411
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3473,
+      "dailyObservationCount": 899,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.2,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -15.2,
+        "max": -1.1
+      }
+    },
+    {
+      "station": "Methpanjra",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.258008,
+        "longitude": 78.697991,
+        "rlMsl": 420
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3539,
+      "dailyObservationCount": 897,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-18"
+      },
+      "rawNumericRange": {
+        "min": -48.72,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -48.72,
+        "max": -42.49
+      }
+    },
+    {
+      "station": "Mhasora",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.429758,
+        "longitude": 78.629234,
+        "rlMsl": 443
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3536,
+      "dailyObservationCount": 913,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -12.07,
+        "max": -0.281
+      },
+      "usableNumericRange": {
+        "min": -12.07,
+        "max": -0.281
+      }
+    },
+    {
+      "station": "Nandora_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.165413,
+        "longitude": 78.61411,
+        "rlMsl": 490
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2286,
+      "dailyObservationCount": 610,
+      "dateRange": {
+        "startDate": "2023-03-10",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -16.839,
+        "max": -1.439
+      },
+      "usableNumericRange": {
+        "min": -16.839,
+        "max": -1.439
+      }
+    },
+    {
+      "station": "Panjarkate",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.119509,
+        "longitude": 78.653234,
+        "rlMsl": 476
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3195,
+      "dailyObservationCount": 830,
+      "dateRange": {
+        "startDate": "2023-06-04",
+        "endDate": "2025-11-25"
+      },
+      "rawNumericRange": {
+        "min": -9.68,
+        "max": -0.11
+      },
+      "usableNumericRange": {
+        "min": -9.68,
+        "max": -0.11
+      }
+    },
+    {
+      "station": "Panwadi_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.316615,
+        "longitude": 78.563578,
+        "rlMsl": 375
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2408,
+      "dailyObservationCount": 645,
+      "dateRange": {
+        "startDate": "2023-03-10",
+        "endDate": "2025-11-03"
+      },
+      "rawNumericRange": {
+        "min": -16.777,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -7.5,
+        "max": -1.78
+      }
+    },
+    {
+      "station": "Paradsinga_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.311285,
+        "longitude": 78.53332,
+        "rlMsl": 440
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3907,
+      "dailyObservationCount": 981,
+      "dateRange": {
+        "startDate": "2023-01-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -4.36,
+        "max": 1.352
+      },
+      "usableNumericRange": {
+        "min": -4.36,
+        "max": -0.004
+      }
+    },
+    {
+      "station": "Pardi (Gotmare)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.261504,
+        "longitude": 78.635344,
+        "rlMsl": 417
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2735,
+      "dailyObservationCount": 734,
+      "dateRange": {
+        "startDate": "2023-06-03",
+        "endDate": "2025-11-20"
+      },
+      "rawNumericRange": {
+        "min": -17.59,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -17.59,
+        "max": -5.688
+      }
+    },
+    {
+      "station": "Parshivni",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "PARSEONI",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.37361111,
+        "longitude": 79.15000278,
+        "rlMsl": 303.92
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4051,
+      "dailyObservationCount": 1014,
+      "dateRange": {
+        "startDate": "2022-12-20",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -13.47,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -13.174,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Pota_2",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.301744,
+        "longitude": 79.120177,
+        "rlMsl": 283
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3658,
+      "dailyObservationCount": 915,
+      "dateRange": {
+        "startDate": "2023-05-16",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -53.501,
+        "max": 23.342
+      },
+      "usableNumericRange": {
+        "min": -53.501,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Rajni_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.397026,
+        "longitude": 78.590522,
+        "rlMsl": 413
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3560,
+      "dailyObservationCount": 911,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -16.635,
+        "max": -3.56
+      },
+      "usableNumericRange": {
+        "min": -16.635,
+        "max": -3.56
+      }
+    },
+    {
+      "station": "Ramtek",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "RAMTEK",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.39444444,
+        "longitude": 79.32778056,
+        "rlMsl": 319.27
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4035,
+      "dailyObservationCount": 970,
+      "dateRange": {
+        "startDate": "2022-12-20",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -13.183,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -13.183,
+        "max": -0.008
+      }
+    },
+    {
+      "station": "Ridhora_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.231876,
+        "longitude": 78.627212,
+        "rlMsl": 427
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 1274,
+      "dailyObservationCount": 320,
+      "dateRange": {
+        "startDate": "2024-04-01",
+        "endDate": "2025-11-01"
+      },
+      "rawNumericRange": {
+        "min": -8.19,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -8.19,
+        "max": -5.38
+      }
+    },
+    {
+      "station": "Sabkund",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.199368,
+        "longitude": 78.595942,
+        "rlMsl": 411
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3049,
+      "dailyObservationCount": 797,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-24"
+      },
+      "rawNumericRange": {
+        "min": -10.05,
+        "max": -4.988
+      },
+      "usableNumericRange": {
+        "min": -10.05,
+        "max": -4.988
+      }
+    },
+    {
+      "station": "Saholi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "Parshioni",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.279635,
+        "longitude": 79.135053,
+        "rlMsl": 311
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3488,
+      "dailyObservationCount": 872,
+      "dateRange": {
+        "startDate": "2023-05-17",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -69.078,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -69.078,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Sawanga Kachari",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.19487,
+        "longitude": 78.653347,
+        "rlMsl": 454
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2770,
+      "dailyObservationCount": 757,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -44.53,
+        "max": -2.7
+      },
+      "usableNumericRange": {
+        "min": -44.53,
+        "max": -2.7
+      }
+    },
+    {
+      "station": "Sawargaon_2",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.398414,
+        "longitude": 78.632799,
+        "rlMsl": 420
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3255,
+      "dailyObservationCount": 830,
+      "dateRange": {
+        "startDate": "2023-06-04",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -9.811,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -9.811,
+        "max": -4.721
+      }
+    },
+    {
+      "station": "Shindi (Umari)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.431311,
+        "longitude": 78.65656,
+        "rlMsl": 440
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3592,
+      "dailyObservationCount": 915,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.169,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -15.169,
+        "max": -0.03
+      }
+    },
+    {
+      "station": "Singarkheda",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.377997,
+        "longitude": 78.547832,
+        "rlMsl": 400
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3531,
+      "dailyObservationCount": 897,
+      "dateRange": {
+        "startDate": "2023-02-23",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -12.71,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -12.71,
+        "max": -1.43
+      }
+    },
+    {
+      "station": "Sirsawadi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.29729,
+        "longitude": 78.585947,
+        "rlMsl": 411
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3084,
+      "dailyObservationCount": 758,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-01"
+      },
+      "rawNumericRange": {
+        "min": -16.517,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -6.27,
+        "max": -2.17
+      }
+    },
+    {
+      "station": "Sirsi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "UMRED",
+        "river": "-",
+        "basin": "-",
+        "latitude": 20.67916667,
+        "longitude": 79.16250278,
+        "rlMsl": 253.95
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4000,
+      "dailyObservationCount": 985,
+      "dateRange": {
+        "startDate": "2022-12-23",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -10.43,
+        "max": 0.461
+      },
+      "usableNumericRange": {
+        "min": -8.898,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Sonoli_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.366726,
+        "longitude": 78.626038,
+        "rlMsl": 410
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2525,
+      "dailyObservationCount": 680,
+      "dateRange": {
+        "startDate": "2023-01-15",
+        "endDate": "2025-11-25"
+      },
+      "rawNumericRange": {
+        "min": -26.63,
+        "max": -4.17
+      },
+      "usableNumericRange": {
+        "min": -26.63,
+        "max": -4.17
+      }
+    },
+    {
+      "station": "Tapani_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.382926,
+        "longitude": 78.648029,
+        "rlMsl": 420
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3626,
+      "dailyObservationCount": 932,
+      "dateRange": {
+        "startDate": "2023-02-28",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.93,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -11.06,
+        "max": -5.76
+      }
+    },
+    {
+      "station": "Telkamthi",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "KALAMESHWAR",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.37083333,
+        "longitude": 78.809725,
+        "rlMsl": 340.14
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4128,
+      "dailyObservationCount": 1017,
+      "dateRange": {
+        "startDate": "2022-12-21",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -9.555,
+        "max": 0.405
+      },
+      "usableNumericRange": {
+        "min": -9.555,
+        "max": -0.004
+      }
+    },
+    {
+      "station": "Umari_1",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.441544,
+        "longitude": 78.659401,
+        "rlMsl": 450
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3412,
+      "dailyObservationCount": 882,
+      "dateRange": {
+        "startDate": "2023-02-22",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -59.63,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -59.63,
+        "max": -29.74
+      }
+    },
+    {
+      "station": "Umri (jambhulpani)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "SAVNER",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.4375,
+        "longitude": 79.00416944,
+        "rlMsl": 330.43
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 4216,
+      "dailyObservationCount": 1055,
+      "dateRange": {
+        "startDate": "2022-12-21",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -13.334,
+        "max": 0.117
+      },
+      "usableNumericRange": {
+        "min": -13.334,
+        "max": -0.002
+      }
+    },
+    {
+      "station": "Vivara",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.354228,
+        "longitude": 78.497256,
+        "rlMsl": 388
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2300,
+      "dailyObservationCount": 476,
+      "dateRange": {
+        "startDate": "2023-01-15",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -14.662,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -14.662,
+        "max": -5.95
+      }
+    },
+    {
+      "station": "Wadhona (Lodhi)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.318635,
+        "longitude": 78.577797,
+        "rlMsl": 430
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3603,
+      "dailyObservationCount": 932,
+      "dateRange": {
+        "startDate": "2023-02-24",
+        "endDate": "2025-11-24"
+      },
+      "rawNumericRange": {
+        "min": -45.81,
+        "max": -38.68
+      },
+      "usableNumericRange": {
+        "min": -45.81,
+        "max": -39.18
+      }
+    },
+    {
+      "station": "Waghoda",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "Parshioni",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.293692,
+        "longitude": 79.178045,
+        "rlMsl": 289
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3540,
+      "dailyObservationCount": 885,
+      "dateRange": {
+        "startDate": "2023-05-16",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -56.282,
+        "max": 0
+      },
+      "usableNumericRange": {
+        "min": -56.282,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Wai (Bk)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.204321,
+        "longitude": 78.672222,
+        "rlMsl": 435
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 2937,
+      "dailyObservationCount": 796,
+      "dateRange": {
+        "startDate": "2023-06-01",
+        "endDate": "2025-11-23"
+      },
+      "rawNumericRange": {
+        "min": -4.64,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -4.64,
+        "max": -2.87
+      }
+    },
+    {
+      "station": "Wandli (Bk)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.251873,
+        "longitude": 78.60317,
+        "rlMsl": 500
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3036,
+      "dailyObservationCount": 814,
+      "dateRange": {
+        "startDate": "2023-06-02",
+        "endDate": "2025-11-25"
+      },
+      "rawNumericRange": {
+        "min": -5.91,
+        "max": -2.06
+      },
+      "usableNumericRange": {
+        "min": -5.91,
+        "max": -2.06
+      }
+    },
+    {
+      "station": "Wandli Kh",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.359038,
+        "longitude": 78.545856,
+        "rlMsl": 391.76
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3456,
+      "dailyObservationCount": 890,
+      "dateRange": {
+        "startDate": "2023-02-24",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -4.896,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -4.896,
+        "max": -0.01
+      }
+    },
+    {
+      "station": "Weltur",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "KUHI",
+        "river": "-",
+        "basin": "-",
+        "latitude": 20.99583333,
+        "longitude": 79.57916944,
+        "rlMsl": 262.36
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3996,
+      "dailyObservationCount": 1001,
+      "dateRange": {
+        "startDate": "2022-12-24",
+        "endDate": "2025-12-31"
+      },
+      "rawNumericRange": {
+        "min": -10.27,
+        "max": 0.069
+      },
+      "usableNumericRange": {
+        "min": -10.27,
+        "max": -0.001
+      }
+    },
+    {
+      "station": "Yenwa",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.343794,
+        "longitude": 78.59659,
+        "rlMsl": 450
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3420,
+      "dailyObservationCount": 878,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-01"
+      },
+      "rawNumericRange": {
+        "min": -18.16,
+        "max": -1
+      },
+      "usableNumericRange": {
+        "min": -18.16,
+        "max": -12.31
+      }
+    },
+    {
+      "station": "Yerla (Dhote)",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.339015,
+        "longitude": 78.560617,
+        "rlMsl": 430
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 1870,
+      "dailyObservationCount": 503,
+      "dateRange": {
+        "startDate": "2023-03-10",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -9.526,
+        "max": -0.82
+      },
+      "usableNumericRange": {
+        "min": -9.526,
+        "max": -0.82
+      }
+    },
+    {
+      "station": "Zilpa",
+      "sourceMetadata": {
+        "agency": "Maharashtra GW",
+        "state": "Maharashtra",
+        "stateLgdCode": "27",
+        "district": "Nagpur",
+        "districtLgdCode": "484",
+        "tehsil": "-",
+        "river": "-",
+        "basin": "-",
+        "latitude": 21.341171,
+        "longitude": 78.685019,
+        "rlMsl": 420
+      },
+      "measurementColumn": "Groundwater Level Telemetry 6 Hourly (meter)",
+      "measurementConvention": "UNCONFIRMED_TELEMETRY_METER",
+      "sixHourlyRecordCount": 3834,
+      "dailyObservationCount": 920,
+      "dateRange": {
+        "startDate": "2022-12-31",
+        "endDate": "2025-11-26"
+      },
+      "rawNumericRange": {
+        "min": -15.04,
+        "max": 1
+      },
+      "usableNumericRange": {
+        "min": -14.28,
+        "max": -0.01
+      }
+    }
+  ]
+}
