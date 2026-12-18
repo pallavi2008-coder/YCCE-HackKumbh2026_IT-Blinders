@@ -1,20 +1,58 @@
 import { checkBackendHealth } from './apiClient';
-import { checkSupabaseHealth } from '../lib/supabaseClient';
+import { checkSupabaseHealth, supabase } from '../lib/supabaseClient';
 import { DATA_PROVENANCE, NAGPUR_STATIONS, DEMONSTRATION_ALERTS } from '../data/nagpurStations';
+
+const DEMO_STATION_MAP = new Map(NAGPUR_STATIONS.map((s) => [s.id, s]));
+
+function mapSupabaseStation(row) {
+  const fallback = DEMO_STATION_MAP.get(row.id);
+  return {
+    id: row.id,
+    name: row.name,
+    location: row.location,
+    tehsil: row.tehsil,
+    zone: row.zone,
+    lat: Number(row.lat),
+    lng: Number(row.lng),
+    aquiferType: row.aquifer_type,
+    wellDepthM: Number(row.well_depth_m),
+    moderateThresholdM: Number(row.moderate_threshold_m),
+    criticalThresholdM: Number(row.critical_threshold_m),
+    currentLevelM: Number(row.current_level_m),
+    change7dM: Number(row.change_7d_m ?? 0),
+    change30dM: Number(row.change_30d_m ?? 0),
+    change90dM: Number(row.change_90d_m ?? 0),
+    risk: row.risk,
+    trend: row.trend,
+    sensorStatus: row.sensor_status,
+    reliabilityPct: Number(row.reliability_pct ?? 100),
+    lastMeasurement: row.last_measurement,
+    fluctuationIndex: Number(row.fluctuation_index ?? 0),
+    activeAlertId: row.active_alert_id,
+    series: fallback?.series || [],
+    explainability: fallback?.explainability || null,
+    crisisTimeline: fallback?.crisisTimeline || [],
+  };
+}
 
 /**
  * Monitoring Service Adapter
  * ---------------------------------------------------------------------------
- * Currently checks the real `/api/health` endpoint and serves structured
- * demonstration DWLR telemetry from `nagpurStations.js`.
- * Replace body of fetchStations() when `/api/stations` is added to backend.
+ * Fetches live DWLR station telemetry from Supabase (`public.stations`) and
+ * falls back to `nagpurStations.js` if the table is empty or unreachable.
  */
 export async function fetchMonitoringSnapshot() {
-  const [health, supabaseHealth] = await Promise.all([
+  const [health, supabaseHealth, stationsRes] = await Promise.all([
     checkBackendHealth(),
     checkSupabaseHealth(),
+    supabase.from('stations').select('*').order('id'),
   ]);
-  const stations = NAGPUR_STATIONS;
+
+  const hasLiveStations =
+    !stationsRes.error && Array.isArray(stationsRes.data) && stationsRes.data.length > 0;
+  const stations = hasLiveStations
+    ? stationsRes.data.map(mapSupabaseStation)
+    : NAGPUR_STATIONS;
 
   const totalStations = stations.length;
   const safeCount = stations.filter((s) => s.risk === 'safe').length;
@@ -33,7 +71,14 @@ export async function fetchMonitoringSnapshot() {
   );
 
   return {
-    provenance: DATA_PROVENANCE,
+    provenance: hasLiveStations
+      ? {
+          ...DATA_PROVENANCE,
+          mode: 'SUPABASE_LIVE',
+          label: 'Supabase Live Telemetry (DWLR)',
+          lastSyncIso: new Date().toISOString(),
+        }
+      : DATA_PROVENANCE,
     backendHealth: health,
     supabaseHealth,
     stations,
