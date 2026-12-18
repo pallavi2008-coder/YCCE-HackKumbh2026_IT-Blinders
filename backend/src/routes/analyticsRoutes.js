@@ -5,6 +5,7 @@ import {
   getAnalyticsStations,
   syncAnalyticsToSupabase,
 } from "../services/analyticsDatabaseService.js";
+import { syncLiveIndiaWrisToSupabase } from "../services/indiaWrisService.js";
 
 const router = Router();
 
@@ -65,6 +66,23 @@ router.post("/sync", async (_req, res) => {
     });
   } catch (error) {
     res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+});
+
+router.post("/sync-live", async (req, res) => {
+  try {
+    const days = Number(req.body?.days || req.query?.days) || 45;
+    const result = await syncLiveIndiaWrisToSupabase({ days });
+    res.json({
+      success: true,
+      message: "Live India-WRIS readings synced to Supabase.",
+      ...result,
+    });
+  } catch (error) {
+    res.status(500).json({
       success: false,
       message: error.message,
     });

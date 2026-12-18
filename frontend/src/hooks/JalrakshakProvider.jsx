@@ -2,6 +2,8 @@ import { useEffect, useState, useCallback } from 'react';
 import { fetchMonitoringSnapshot } from '../services/monitoringService';
 import { fetchAlerts } from '../services/alertService';
 import { fetchDecisionRecommendations } from '../services/decisionService';
+import { apiClient } from '../services/apiClient';
+import { supabase } from '../lib/supabaseClient';
 import { JalrakshakContext } from './useJalrakshakData';
 
 export function JalrakshakProvider({ children }) {
@@ -22,6 +24,8 @@ export function JalrakshakProvider({ children }) {
     setLoading(true);
     setError(null);
     try {
+      // Trigger backend live India-WRIS sync if backend server is running
+      await apiClient.post('/analytics/sync-live').catch(() => null);
       const [monData, alertData, decisionData] = await Promise.all([
         fetchMonitoringSnapshot(),
         fetchAlerts(),
@@ -59,8 +63,22 @@ export function JalrakshakProvider({ children }) {
         if (mounted) setLoading(false);
       });
 
+    const channel = supabase
+      .channel('stations-live-changes')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'stations' },
+        () => {
+          fetchMonitoringSnapshot().then((monData) => {
+            if (mounted) setSnapshot(monData);
+          });
+        }
+      )
+      .subscribe();
+
     return () => {
       mounted = false;
+      supabase.removeChannel(channel);
     };
   }, []);
 
