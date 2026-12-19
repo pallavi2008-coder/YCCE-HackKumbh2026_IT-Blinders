@@ -1,8 +1,8 @@
 import { useState, useMemo, useEffect } from 'react';
-import { BellRing, CheckCircle2, Send, Eye, AlertTriangle, ShieldAlert, Languages } from 'lucide-react';
+import { BellRing, CheckCircle2, Send, Eye, AlertTriangle, ShieldAlert } from 'lucide-react';
 import { useJalrakshakData } from '../hooks/useJalrakshakData';
 import { fetchEarlyWarnings } from '../services/intelligenceService';
-import { SUPPORTED_LANGUAGES, getAlertStrings } from '../utils/i18nAlerts';
+import { getAlertStrings } from '../utils/i18nAlerts';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { KpiCard } from '../components/ui/KpiCard';
 import { AlertDetailModal } from '../components/alerts/AlertDetailModal';
@@ -16,8 +16,7 @@ export function CrisisAlerts() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedAlert, setSelectedAlert] = useState(null);
   const [earlyWarningsData, setEarlyWarningsData] = useState(null);
-  const [lang, setLang] = useState('en');
-  const t = getAlertStrings(lang);
+  const t = getAlertStrings('en');
 
   useEffect(() => {
     if (!session?.access_token) return undefined;
@@ -84,20 +83,6 @@ export function CrisisAlerts() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <div className="jr-filter-group" title="Alert Language (English / Hindi / Marathi)">
-              <span style={{ padding: '4px 6px', display: 'inline-flex', alignItems: 'center', color: 'var(--text-muted)' }}>
-                <Languages size={13} />
-              </span>
-              {SUPPORTED_LANGUAGES.map((l) => (
-                <button
-                  key={l.code}
-                  className={`jr-filter-pill ${lang === l.code ? 'active' : ''}`}
-                  onClick={() => setLang(l.code)}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
             <div className="jr-filter-group">
               {['all', 'critical', 'moderate'].map((sev) => (
                 <button
@@ -259,14 +244,8 @@ export function CrisisAlerts() {
                     <strong>Factors:</strong> {(w.contributingFactors || []).join(' · ')}
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text-primary)' }}>
-                    <strong>{t.recommendedAction}:</strong>{' '}
-                    {lang === 'en' ? w.recommendedAction : t.guidanceByRisk[w.riskLevel] || w.recommendedAction}
+                    <strong>{t.recommendedAction}:</strong> {w.recommendedAction}
                   </div>
-                  {lang !== 'en' && (
-                    <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
-                      <strong>{t.originalEnglishLabel}:</strong> {w.recommendedAction}
-                    </div>
-                  )}
                   <div style={{ fontSize: 11.5, color: 'var(--text-secondary)' }}>
                     {t.officerInstruction}
                   </div>

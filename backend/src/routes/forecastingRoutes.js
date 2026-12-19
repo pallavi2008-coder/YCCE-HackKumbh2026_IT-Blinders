@@ -12,8 +12,60 @@ import {
   getDistrictForecastPerformance,
   getStationMultiModelForecast,
 } from "../services/crisisDecisionDatabaseService.js";
+import {
+  getPythonMlStatus,
+  runStationPythonMlForecast,
+} from "../services/pythonMlForecastService.js";
 
 const router = Router();
+
+/** GET /api/forecasting/ml-status — Python ML Forecasting Engine runtime status */
+router.get(
+  "/ml-status",
+  requireAuth,
+  requirePermission(PERMISSIONS.FORECASTING_READ),
+  async (_req, res) => {
+    try {
+      const status = await getPythonMlStatus();
+      return res.json({ success: true, ...status });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+);
+
+/** GET /api/forecasting/ml/:stationId?horizon=7|30|180 — Genuine Python ML (RF, XGBoost, LSTM, Hybrid) + Anomaly Detection */
+router.get(
+  "/ml/:stationId",
+  requireAuth,
+  requirePermission(PERMISSIONS.FORECASTING_READ),
+  async (req, res) => {
+    try {
+      const horizonDays = Number(req.query?.horizon) || 30;
+      const forceRefresh = req.query?.refresh === "true";
+      const result = await runStationPythonMlForecast(req.params.stationId, {
+        horizonDays,
+        forceRefresh,
+      });
+      if (!result) {
+        return res.status(404).json({ success: false, message: "Station not found." });
+      }
+      if (
+        isJurisdictionScopedRole(req.authRole) &&
+        !stationMatchesJurisdiction(result.station, req.officerJurisdictions)
+      ) {
+        return res.status(403).json({
+          success: false,
+          code: "JURISDICTION_DENIED",
+          message: "Access denied: This station is outside your assigned jurisdiction.",
+        });
+      }
+      return res.json({ success: true, ...result });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+);
 
 /** GET /api/forecasting/model-performance — Chronological multi-model backtest leaderboard */
 router.get(

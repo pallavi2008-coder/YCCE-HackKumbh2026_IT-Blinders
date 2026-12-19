@@ -12,7 +12,7 @@ import { LoadingState, EmptyState } from '../components/ui/States';
 import { formatDateTime } from '../utils/groundwaterUtils';
 
 export function FieldReports() {
-  const { session, stations, can } = useJalrakshakData();
+  const { session, stations, alerts, decisions, can } = useJalrakshakData();
   const canSubmit = can(PERMISSIONS.FIELD_REPORTS_SUBMIT);
   const canReview = can(PERMISSIONS.FIELD_REPORTS_REVIEW);
 
@@ -24,12 +24,18 @@ export function FieldReports() {
 
   const [form, setForm] = useState({
     stationId: '',
+    alertId: '',
+    decisionId: '',
     reportType: 'Inspection',
     observedCondition: '',
     observedLevelM: '',
     measurementConvention: 'depth_bgl_m',
     latitude: '',
     longitude: '',
+    locationSource: 'manual',
+    photoBase64: null,
+    photoFileName: null,
+    photoContentType: null,
   });
 
   const loadReports = useCallback(async () => {
@@ -88,12 +94,32 @@ export function FieldReports() {
           ...f,
           latitude: pos.coords.latitude.toFixed(6),
           longitude: pos.coords.longitude.toFixed(6),
+          locationSource: 'gps',
         }));
+        setFeedback({ type: 'success', text: 'GPS coordinates captured from device.' });
       },
       () => {
         setFeedback({ type: 'error', text: 'Unable to acquire GPS coordinates. Enter manually or select a station.' });
       }
     );
+  }
+
+  function handlePhotoFile(e) {
+    const file = e.target.files?.[0];
+    if (!file) {
+      setForm((f) => ({ ...f, photoBase64: null, photoFileName: null, photoContentType: null }));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      setForm((f) => ({
+        ...f,
+        photoBase64: String(reader.result || ''),
+        photoFileName: file.name,
+        photoContentType: file.type || 'image/jpeg',
+      }));
+    };
+    reader.readAsDataURL(file);
   }
 
   async function handleSubmit(e) {
@@ -102,16 +128,29 @@ export function FieldReports() {
     setBusy(true);
     setFeedback(null);
     try {
-      await submitFieldReport(form, session.access_token);
+      await submitFieldReport(
+        {
+          ...form,
+          alertId: form.alertId || null,
+          decisionId: form.decisionId || null,
+        },
+        session.access_token
+      );
       setFeedback({ type: 'success', text: 'Geo-tagged field report submitted successfully.' });
       setForm({
         stationId: '',
+        alertId: '',
+        decisionId: '',
         reportType: 'Inspection',
         observedCondition: '',
         observedLevelM: '',
         measurementConvention: 'depth_bgl_m',
         latitude: '',
         longitude: '',
+        locationSource: 'manual',
+        photoBase64: null,
+        photoFileName: null,
+        photoContentType: null,
       });
       await loadReports();
     } catch (err) {
@@ -237,6 +276,53 @@ export function FieldReports() {
                 <option value="Recharge Verification">Recharge Verification</option>
                 <option value="Emergency Incident">Emergency Incident</option>
               </select>
+            </label>
+
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+              <span style={{ fontWeight: 600 }}>Linked Crisis Alert (optional)</span>
+              <select
+                className="jr-select"
+                value={form.alertId}
+                onChange={(e) => setForm((f) => ({ ...f, alertId: e.target.value }))}
+              >
+                <option value="">None</option>
+                {(alerts || []).map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.id} — {a.stationName || a.station_name} ({a.severity})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+              <span style={{ fontWeight: 600 }}>Linked Decision (optional)</span>
+              <select
+                className="jr-select"
+                value={form.decisionId}
+                onChange={(e) => setForm((f) => ({ ...f, decisionId: e.target.value }))}
+              >
+                <option value="">None</option>
+                {(decisions || []).map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.id} — {d.affectedLocation || d.affected_location} ({d.status})
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>
+              <span style={{ fontWeight: 600 }}>Field Photo Evidence (optional)</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="jr-input"
+                onChange={handlePhotoFile}
+              />
+              {form.photoFileName && (
+                <span style={{ fontSize: 11, color: 'var(--status-safe)' }}>
+                  Attached: {form.photoFileName}
+                </span>
+              )}
             </label>
 
             <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12 }}>

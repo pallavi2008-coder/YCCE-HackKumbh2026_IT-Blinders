@@ -38,6 +38,7 @@ export function parseBatchCsv(csvText) {
   const idxStation = headers.findIndex((h) => ["stationid", "station_id", "station"].includes(h));
   const idxTime = headers.findIndex((h) => ["timestamp", "measured_at", "measuredat", "date", "time"].includes(h));
   const idxVal = headers.findIndex((h) => ["value", "level_m", "levelm", "level", "meter"].includes(h));
+  const idxDischarge = headers.findIndex((h) => ["discharge", "discharge_lps", "dischargelps", "flow_lps"].includes(h));
 
   if (idxStation < 0 || idxTime < 0 || idxVal < 0) {
     throw new Error("CSV must include stationId, timestamp, and value columns.");
@@ -49,6 +50,7 @@ export function parseBatchCsv(csvText) {
       stationId: cols[idxStation] || "",
       timestamp: cols[idxTime] || "",
       value: cols[idxVal] ?? "",
+      dischargeLps: idxDischarge >= 0 && cols[idxDischarge] !== "" ? cols[idxDischarge] : null,
     };
   });
 }
@@ -134,6 +136,7 @@ export async function ingestBatchObservations({
 
   const stationReports = [];
   const rowsToUpsert = [];
+  const qcFlagRowsToInsert = [];
   const unknownStations = [];
   let totalAccepted = 0;
   let totalDuplicates = 0;
@@ -173,6 +176,20 @@ export async function ingestBatchObservations({
             level_m: Number(o.numericValue.toFixed(2)),
           });
         }
+        // Collect QC flags for flagged/rejected records for durable persistence in data_quality_flags
+        for (const o of qc.observations) {
+          if (o.status === QC_STATUS.SUSPECT || o.status === QC_STATUS.INVALID || o.status === QC_STATUS.MISSING) {
+            qcFlagRowsToInsert.push({
+              station_id: stationId,
+              reading_at: o.timestampUtc || new Date().toISOString(),
+              flag_type: (o.flags && o.flags[0]) || o.status,
+              severity: o.status === QC_STATUS.INVALID ? "critical" : "warning",
+              details: `Status=${o.status}; Flags=[${(o.flags || []).join(",")}]; RawValue=${o.rawValue ?? "null"}`,
+              data_source_type: safeSourceType,
+              resolved: false,
+            });
+          }
+        }
       }
     }
 
@@ -180,13 +197,18 @@ export async function ingestBatchObservations({
       stationId,
       rawCount: rawList.length,
       counts: qc.counts,
+      bucketCounts: qc.bucketCounts,
+      cadenceSummary: qc.cadenceSummary,
+      staleness: qc.staleness,
       flagCounts: qc.flagCounts,
       qualityScorePct: qc.qualityScorePct,
+      processingMetadata: qc.processingMetadata,
       condition,
     });
   }
 
   let persistedRows = 0;
+  let qcFlagsPersisted = 0;
   let persistenceStatus = "IN_MEMORY_VALIDATED_ONLY";
   let persistenceError = null;
 
@@ -213,6 +235,15 @@ export async function ingestBatchObservations({
     persistenceStatus = "SIMULATED_DEMO_NOT_PERSISTED_TO_LIVE_DB";
   }
 
+  if (shouldPersist && qcFlagRowsToInsert.length > 0) {
+    const { error: flagErr } = await supabase
+      .from("data_quality_flags")
+      .insert(qcFlagRowsToInsert.slice(0, 200));
+    if (!flagErr) {
+      qcFlagsPersisted = Math.min(qcFlagRowsToInsert.length, 200);
+    }
+  }
+
   const run = {
     runId: `ING-BATCH-${Date.now().toString().slice(-6)}`,
     source: sourceName,
@@ -227,11 +258,14 @@ export async function ingestBatchObservations({
     totalSuspect,
     totalInvalid,
     persistedRows,
+    qcFlagsPersisted,
     persistenceStatus,
     persistenceError,
     unknownStations,
     qcFlagsPersistenceNote:
-      "QC flags and condition classifications are computed live (not durably persisted in public.data_quality_flags until foundation_migration.sql is applied).",
+      qcFlagsPersisted > 0
+        ? `Persisted ${qcFlagsPersisted} QC flags to public.data_quality_flags.`
+        : "QC flags and condition classifications computed; no new QC flags persisted in this run.",
     stationReports,
   };
 

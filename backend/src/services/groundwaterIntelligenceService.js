@@ -259,6 +259,7 @@ export async function computeStationIntelligence(stationId) {
         limitations: "Positive magnitude depth_bgl_m stored in public.stations.",
       },
       historicalTrend: {
+        slopePerDayM: roundTo(ols.slope, 5),
         annualizedRateMPerYear: annualizedSlope,
         rSquared: roundTo(ols.rSquared, 3),
         unit: "m/year",
@@ -326,12 +327,26 @@ export async function computeStationIntelligence(stationId) {
     sensorQuality: {
       qualityScorePct: sensorQc.qualityScorePct,
       counts: sensorQc.counts,
+      bucketCounts: sensorQc.bucketCounts,
       flagCounts: sensorQc.flagCounts,
+      cadenceSummary: sensorQc.cadenceSummary,
+      staleness: sensorQc.staleness,
+      iqrBounds: sensorQc.iqrBounds,
       detectedGapsCount: sensorQc.detectedGaps.length,
+      detectedGaps: sensorQc.detectedGaps.slice(-15),
       driftDetected: sensorQc.driftDetected,
+      driftMetrics: sensorQc.driftMetrics,
       baselineIntervalHours: sensorQc.baselineIntervalHours,
+      processingMetadata: sensorQc.processingMetadata,
       processingTimeMs: sensorQc.processingTimeMs,
+      buckets: {
+        raw: (sensorQc.buckets?.raw || []).slice(-60),
+        validated: (sensorQc.buckets?.validated || []).slice(-60),
+        flagged: (sensorQc.buckets?.flagged || []).slice(-60),
+        rejected: (sensorQc.buckets?.rejected || []).slice(-60),
+      },
     },
+    recentSeries: combined.slice(-90),
     conditionAssessment,
     meteorological: weather,
   };
@@ -361,6 +376,9 @@ export async function computeDistrictAnomalySummary(limit = 30) {
       stationId: st.id,
       measurementConvention: bundle.seriesConvention,
     });
+    const totalCount = cond.qcSummary?.counts?.total || 0;
+    const usableCount =
+      (cond.qcSummary?.counts?.VALID || 0) + (cond.qcSummary?.counts?.UNCONFIRMED || 0);
     results.push({
       stationId: st.id,
       stationName: st.name,
@@ -371,21 +389,35 @@ export async function computeDistrictAnomalySummary(limit = 30) {
       alertCategory: cond.alertCategory,
       faultType: cond.faultType,
       confidenceScore: cond.confidenceScore,
+      qualityScorePct: totalCount > 0 ? roundTo((usableCount / totalCount) * 100, 1) : 0,
       qcCounts: cond.qcSummary.counts,
+      flagCounts: cond.qcSummary.flagCounts || {},
       explanation: cond.explanation,
     });
   }
 
+  const genuineDepletion = results.filter((r) => r.classification === "GENUINE_DEPLETION").length;
+  const sensorFailure = results.filter((r) => r.classification === "SENSOR_FAILURE").length;
+  const unconfirmed = results.filter((r) => r.classification === "UNCONFIRMED").length;
+  const normalOrRecovery = results.filter((r) =>
+    ["NORMAL_STABLE", "RECHARGE_RECOVERY"].includes(r.classification)
+  ).length;
+
   return {
     generatedAt: new Date().toISOString(),
     analyzedStations: results.length,
+    evaluatedCount: results.length,
     summaryCounts: {
-      genuineDepletion: results.filter((r) => r.classification === "GENUINE_DEPLETION").length,
-      sensorFailure: results.filter((r) => r.classification === "SENSOR_FAILURE").length,
-      unconfirmed: results.filter((r) => r.classification === "UNCONFIRMED").length,
-      normalOrRecovery: results.filter((r) =>
-        ["NORMAL_STABLE", "RECHARGE_RECOVERY"].includes(r.classification)
-      ).length,
+      genuineDepletion,
+      sensorFailure,
+      unconfirmed,
+      normalOrRecovery,
+    },
+    classificationCounts: {
+      GENUINE_DEPLETION: genuineDepletion,
+      SENSOR_FAILURE: sensorFailure,
+      UNCONFIRMED: unconfirmed,
+      NORMAL_OR_RECOVERY: normalOrRecovery,
     },
     stations: results,
   };

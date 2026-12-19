@@ -79,12 +79,18 @@ router.post(
     try {
       const {
         stationId,
+        alertId = null,
+        decisionId = null,
         reportType = "Inspection",
         observedCondition,
         observedLevelM = null,
         measurementConvention = MEASUREMENT_CONVENTIONS.UNCONFIRMED,
         latitude = null,
         longitude = null,
+        locationSource = "manual",
+        photoBase64 = null,
+        photoFileName = null,
+        photoContentType = null,
         evidenceUrls = [],
       } = req.body || {};
 
@@ -130,6 +136,49 @@ router.post(
           ? Number(Number(observedLevelM).toFixed(2))
           : null;
 
+      // Optional photo upload to Supabase Storage (`action-evidence` bucket)
+      const finalEvidenceUrls = Array.isArray(evidenceUrls) ? [...evidenceUrls] : [];
+      if (photoBase64 && photoFileName) {
+        try {
+          const safeName = String(photoFileName).replace(/[^a-zA-Z0-9._-]/g, "_");
+          const storagePath = `field-reports/${reportId}/${Date.now()}_${safeName}`;
+          const cleanB64 = String(photoBase64).replace(/^data:[^;]+;base64,/, "");
+          const buf = Buffer.from(cleanB64, "base64");
+          if (buf.length <= 8 * 1024 * 1024) {
+            const { error: upErr } = await supabase.storage
+              .from("action-evidence")
+              .upload(storagePath, buf, {
+                contentType: photoContentType || "image/jpeg",
+                upsert: false,
+              });
+            if (!upErr) {
+              const { data: signed } = await supabase.storage
+                .from("action-evidence")
+                .createSignedUrl(storagePath, 60 * 60 * 24 * 7);
+              finalEvidenceUrls.push({
+                name: safeName,
+                path: storagePath,
+                contentType: photoContentType || "image/jpeg",
+                uploadedAt: new Date().toISOString(),
+                signedUrl: signed?.signedUrl || null,
+              });
+            }
+          }
+        } catch {
+          // Non-blocking storage fallback
+        }
+      }
+
+      const linkagePrefix = [
+        alertId ? `Alert:${alertId}` : null,
+        decisionId ? `Decision:${decisionId}` : null,
+        `Loc:${locationSource === "gps" ? "GPS" : "Manual"}`,
+      ]
+        .filter(Boolean)
+        .join(" | ");
+
+      const enrichedCondition = `[${linkagePrefix}] ${String(observedCondition).trim()}`;
+
       const { data: created, error } = await supabase
         .from("field_reports")
         .insert({
@@ -140,14 +189,14 @@ router.post(
           officer_id: req.authUser.id,
           officer_name: req.officerProfile?.full_name || req.authUser.email,
           report_type: reportType,
-          observed_condition: String(observedCondition).trim(),
+          observed_condition: enrichedCondition,
           observed_level_m: parsedLevel,
           measurement_convention: Object.values(MEASUREMENT_CONVENTIONS).includes(measurementConvention)
             ? measurementConvention
             : MEASUREMENT_CONVENTIONS.UNCONFIRMED,
           latitude: latitude !== null && latitude !== "" ? Number(latitude) : Number(station.lat),
           longitude: longitude !== null && longitude !== "" ? Number(longitude) : Number(station.lng),
-          evidence_urls: Array.isArray(evidenceUrls) ? evidenceUrls : [],
+          evidence_urls: finalEvidenceUrls,
           status: "Submitted",
         })
         .select()

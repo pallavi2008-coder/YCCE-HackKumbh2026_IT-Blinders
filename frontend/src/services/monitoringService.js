@@ -4,6 +4,44 @@ import { DATA_PROVENANCE, NAGPUR_STATIONS, DEMONSTRATION_ALERTS } from '../data/
 
 const DEMO_STATION_MAP = new Map(NAGPUR_STATIONS.map((s) => [s.id, s]));
 
+function buildDeterministicExplainability(row) {
+  const depth = Number(row.current_level_m ?? 0);
+  const modT = Number(row.moderate_threshold_m ?? 14);
+  const critT = Number(row.critical_threshold_m ?? 18);
+  const change30d = Number(row.change_30d_m ?? 0);
+  const rel = Number(row.reliability_pct ?? 100);
+  const risk = String(row.risk || 'safe').toLowerCase();
+
+  return [
+    {
+      factor: 'Observed Water Depth vs Threshold',
+      metric: `${depth.toFixed(2)} m bgl`,
+      severity: risk,
+      detail:
+        depth >= critT
+          ? `Exceeds critical threshold (${critT} m bgl).`
+          : depth >= modT
+            ? `Exceeds moderate threshold (${modT} m bgl; critical at ${critT} m).`
+            : `Within safe operating range (moderate threshold ${modT} m bgl).`,
+    },
+    {
+      factor: '30-Day Water-Level Trend',
+      metric: `${change30d >= 0 ? '+' : ''}${change30d.toFixed(2)} m`,
+      severity: change30d > 0.5 ? 'critical' : change30d > 0.15 ? 'moderate' : 'safe',
+      detail:
+        change30d > 0.15
+          ? '30-day depth increase indicates net groundwater drawdown.'
+          : '30-day level is stable or recovering.',
+    },
+    {
+      factor: 'Telemetry & Sensor Reliability',
+      metric: `${rel}% (${row.sensor_status || 'online'})`,
+      severity: rel < 70 ? 'critical' : rel < 90 ? 'moderate' : 'safe',
+      detail: 'Derived from Supabase DWLR station telemetry status and QC reliability score.',
+    },
+  ];
+}
+
 function mapSupabaseStation(row) {
   const fallback = DEMO_STATION_MAP.get(row.id);
   return {
@@ -32,7 +70,7 @@ function mapSupabaseStation(row) {
     dataSourceType: row.data_source_type || 'LIVE_EXTERNAL',
     measurementConvention: row.measurement_convention || 'depth_bgl_m',
     series: fallback?.series || [],
-    explainability: fallback?.explainability || null,
+    explainability: fallback?.explainability || buildDeterministicExplainability(row),
     crisisTimeline: fallback?.crisisTimeline || [],
   };
 }

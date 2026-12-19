@@ -34,6 +34,27 @@ export const QC_FLAGS = {
   FLATLINE_STUCK: "FLATLINE_STUCK",
   SENSOR_DRIFT: "SENSOR_DRIFT",
   UNCONFIRMED_CONVENTION: "UNCONFIRMED_CONVENTION",
+  IQR_OUTLIER: "IQR_OUTLIER",
+  CADENCE_VIOLATION_6H: "CADENCE_VIOLATION_6H",
+  STALE_STATION: "STALE_STATION",
+};
+
+export const QC_FLAG_DESCRIPTIONS = {
+  INVALID_VALUE: "Non-numeric or unparseable sensor measurement.",
+  IMPOSSIBLE_VALUE: "Value outside physically plausible piezometer depth/head range.",
+  MISSING_TIMESTAMP: "Observation timestamp is missing or unparseable.",
+  MISSING_VALUE: "Water-level value is null or blank.",
+  DUPLICATE_TIMESTAMP: "Duplicate reading recorded for the exact same station timestamp.",
+  IRREGULAR_INTERVAL: "Sampling interval deviates significantly from baseline station cadence.",
+  MISSING_OBSERVATION_GAP: "Extended telemetry gap (> 2.5x expected sampling interval).",
+  SUDDEN_SPIKE: "Isolated spike exceeding rolling median/MAD threshold that reverts on next reading.",
+  SUDDEN_IMPLAUSIBLE_CHANGE: "Single-step water-level jump exceeding 2.5 m physical rate-of-change limit.",
+  FLATLINE_STUCK: "Zero-variance stuck sensor across 5+ consecutive observations.",
+  SENSOR_DRIFT: "Synthetic monotonic linear drift (R² >= 0.999, near-zero hydrogeologic noise).",
+  UNCONFIRMED_CONVENTION: "Vertical datum (m bgl vs m MSL) unconfirmed; directional depletion gated.",
+  IQR_OUTLIER: "Value lies outside 2.5x Interquartile Range (IQR) statistical fence.",
+  CADENCE_VIOLATION_6H: "Interval violates expected 6-hour DWLR cadence (4 readings/day).",
+  STALE_STATION: "Latest valid reading is older than the 48-hour freshness threshold.",
 };
 
 export const MEASUREMENT_CONVENTIONS = {
@@ -67,7 +88,22 @@ export const DEFAULT_QC_CONFIG = {
   depletionMinPersistencePoints: 4,
   depletionMinTotalShiftM: 0.4,
   depletionMinRatePerDayM: 0.05,
+  expectedCadenceHours: 6,
+  cadenceToleranceHours: 1.5,
+  iqrMultiplier: 2.5,
+  staleThresholdHours: 48,
 };
+
+function quantile(sorted, q) {
+  if (!sorted || sorted.length === 0) return null;
+  const pos = (sorted.length - 1) * q;
+  const base = Math.floor(pos);
+  const rest = pos - base;
+  if (sorted[base + 1] !== undefined) {
+    return sorted[base] + rest * (sorted[base + 1] - sorted[base]);
+  }
+  return sorted[base];
+}
 
 function median(values) {
   if (!values || values.length === 0) return null;
@@ -198,6 +234,16 @@ export function runSensorQualityControl(
       timestampMs: parsedTs?.ms ?? null,
       rawValue: rawVal,
       numericValue,
+      dischargeLps:
+        obs.dischargeLps !== undefined && obs.dischargeLps !== null && obs.dischargeLps !== ""
+          ? Number.isFinite(Number(obs.dischargeLps))
+            ? Number(obs.dischargeLps)
+            : null
+          : obs.discharge_lps !== undefined && obs.discharge_lps !== null && obs.discharge_lps !== ""
+            ? Number.isFinite(Number(obs.discharge_lps))
+              ? Number(obs.discharge_lps)
+              : null
+            : null,
       status,
       flags,
     };
@@ -277,7 +323,67 @@ export function runSensorQualityControl(
     }
   }
 
-  // 3b. Flatline / stuck sensor detection
+  // Step 3a-ii: Global IQR outlier check (non-destructive, flags extreme statistical outliers)
+  const numericValsSorted = numericChrono.map((r) => r.numericValue).sort((a, b) => a - b);
+  let iqrBounds = null;
+  if (numericValsSorted.length >= 8) {
+    const q1 = quantile(numericValsSorted, 0.25);
+    const q3 = quantile(numericValsSorted, 0.75);
+    const iqr = q3 - q1;
+    if (iqr > 0.05) {
+      const lowerFence = q1 - cfg.iqrMultiplier * iqr;
+      const upperFence = q3 + cfg.iqrMultiplier * iqr;
+      iqrBounds = {
+        q1: roundTo(q1, 3),
+        q3: roundTo(q3, 3),
+        iqr: roundTo(iqr, 3),
+        lowerFence: roundTo(lowerFence, 3),
+        upperFence: roundTo(upperFence, 3),
+      };
+      for (const curr of numericChrono) {
+        if (curr.numericValue < lowerFence || curr.numericValue > upperFence) {
+          if (!curr.flags.includes(QC_FLAGS.IQR_OUTLIER)) {
+            curr.flags.push(QC_FLAGS.IQR_OUTLIER);
+          }
+          if (curr.status === QC_STATUS.VALID && curr.flags.includes(QC_FLAGS.SUDDEN_SPIKE)) {
+            curr.status = QC_STATUS.SUSPECT;
+          }
+        }
+      }
+    }
+  }
+
+  // Step 2b: Six-hour DWLR cadence compliance check (4 readings/day target)
+  const targetCadenceMs = (cfg.expectedCadenceHours || 6) * 3600 * 1000;
+  const tolMs = (cfg.cadenceToleranceHours || 1.5) * 3600 * 1000;
+  let sixHourCompliantSteps = 0;
+  let sixHourViolations = 0;
+  for (let i = 1; i < chronological.length; i += 1) {
+    const dt = chronological[i].timestampMs - chronological[i - 1].timestampMs;
+    if (Math.abs(dt - targetCadenceMs) <= tolMs) {
+      sixHourCompliantSteps += 1;
+    } else if (dt > 0) {
+      sixHourViolations += 1;
+      if (expectedIntervalMs && Math.abs(expectedIntervalMs - targetCadenceMs) <= 1000) {
+        if (!chronological[i].flags.includes(QC_FLAGS.CADENCE_VIOLATION_6H)) {
+          chronological[i].flags.push(QC_FLAGS.CADENCE_VIOLATION_6H);
+        }
+      }
+    }
+  }
+  const totalIntervals = Math.max(0, chronological.length - 1);
+  const cadenceSummary = {
+    expectedCadenceHours: cfg.expectedCadenceHours,
+    expectedReadingsPerDay: roundTo(24 / (cfg.expectedCadenceHours || 6), 1),
+    actualMedianIntervalHours: roundTo(baselineIntervalMs / (3600 * 1000), 2),
+    totalIntervals,
+    sixHourCompliantSteps,
+    sixHourViolations,
+    sixHourCompliancePct:
+      totalIntervals > 0 ? roundTo((sixHourCompliantSteps / totalIntervals) * 100, 1) : null,
+  };
+
+  // Step 3b. Flatline / stuck sensor detection
   let runStart = 0;
   for (let i = 1; i <= numericChrono.length; i += 1) {
     const sameAsPrev =
@@ -378,6 +484,7 @@ export function runSensorQualityControl(
 
   for (const r of records) {
     counts[r.status] = (counts[r.status] || 0) + 1;
+    r.reasons = r.flags.map((f) => QC_FLAG_DESCRIPTIONS[f] || f);
     for (const f of r.flags) {
       flagCounts[f] = (flagCounts[f] || 0) + 1;
     }
@@ -387,19 +494,74 @@ export function runSensorQualityControl(
   const qualityScorePct =
     counts.total > 0 ? roundTo((usableCount / counts.total) * 100, 1) : 0;
 
+  // Stale station detection against latest valid timestamp
+  const latestTimestampMs = chronological.length > 0 ? chronological.at(-1).timestampMs : null;
+  const stalenessHours =
+    latestTimestampMs !== null
+      ? roundTo(Math.max(0, (Date.now() - latestTimestampMs) / (3600 * 1000)), 1)
+      : null;
+  const isStale =
+    stalenessHours !== null && stalenessHours > (cfg.staleThresholdHours || 48);
+  if (isStale) {
+    flagCounts[QC_FLAGS.STALE_STATION] = 1;
+  }
+
+  // Separate raw, validated, flagged, and rejected records (never deleting raw data)
+  const validatedRecords = records.filter(
+    (r) => r.status === QC_STATUS.VALID || r.status === QC_STATUS.UNCONFIRMED
+  );
+  const flaggedRecords = records.filter((r) => r.status === QC_STATUS.SUSPECT);
+  const rejectedRecords = records.filter(
+    (r) => r.status === QC_STATUS.INVALID || r.status === QC_STATUS.MISSING
+  );
+
   return {
     stationId,
     measurementConvention,
     conventionConfirmed,
     baselineIntervalHours: roundTo(baselineIntervalMs / (3600 * 1000), 2),
+    cadenceSummary,
+    iqrBounds,
+    staleness: {
+      latestTimestampUtc: latestTimestampMs !== null ? new Date(latestTimestampMs).toISOString() : null,
+      stalenessHours,
+      staleThresholdHours: cfg.staleThresholdHours || 48,
+      isStale,
+    },
     counts,
+    bucketCounts: {
+      raw: records.length,
+      validated: validatedRecords.length,
+      flagged: flaggedRecords.length,
+      rejected: rejectedRecords.length,
+    },
     flagCounts,
     detectedGaps,
     driftDetected,
     driftMetrics,
     qualityScorePct,
+    processingMetadata: {
+      processedAtUtc: new Date().toISOString(),
+      qcEngineVersion: "2.1.0-smart-qc",
+      methodsUsed: [
+        "rolling_median_mad",
+        "iqr_fence",
+        "rate_of_change_step_jump",
+        "flatline_variance",
+        "monotonic_drift_ols",
+        "six_hour_cadence_check",
+        "duplicate_and_gap_detection",
+        "staleness_check",
+      ],
+    },
     processingTimeMs: Date.now() - startedAt,
     observations: records,
+    buckets: {
+      raw: records,
+      validated: validatedRecords,
+      flagged: flaggedRecords,
+      rejected: rejectedRecords,
+    },
   };
 }
 

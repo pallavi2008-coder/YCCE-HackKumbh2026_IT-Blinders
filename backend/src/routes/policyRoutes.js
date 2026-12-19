@@ -3,6 +3,7 @@ import { supabase } from "../config/supabase.js";
 import { PERMISSIONS } from "../config/rbac.js";
 import { requireAuth, requirePermission } from "../middleware/authMiddleware.js";
 import { recordAuditLog } from "../services/auditService.js";
+import { retrieveGroundedPolicies } from "../services/knowledgeBaseService.js";
 
 const router = Router();
 const VALID_CATEGORIES = new Set([
@@ -89,6 +90,27 @@ router.get(
         },
         tehsilSummary,
       });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+);
+
+/** GET /api/policy/retrieve — Grounded retrieval from stored regional policy knowledge base */
+router.get(
+  "/retrieve",
+  requireAuth,
+  requirePermission(PERMISSIONS.POLICY_READ),
+  async (req, res) => {
+    try {
+      const { tehsil = "", severity = "", category = "", q = "" } = req.query || {};
+      const kb = await retrieveGroundedPolicies({
+        tehsil: String(tehsil),
+        severity: String(severity),
+        category: String(category),
+        queryText: String(q),
+      });
+      return res.json({ success: true, ...kb });
     } catch (err) {
       return res.status(500).json({ success: false, message: err.message });
     }

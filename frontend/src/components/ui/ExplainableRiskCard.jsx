@@ -19,7 +19,7 @@ export function ExplainableRiskCard({ station }) {
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {station.explainability.map((item, idx) => {
+        {(station.explainability || []).map((item, idx) => {
           const Icon =
             item.severity === 'critical'
               ? ShieldAlert

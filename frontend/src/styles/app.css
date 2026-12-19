@@ -263,15 +263,17 @@
 }
 
 .jr-topbar {
-  height: var(--header-height);
+  min-height: var(--header-height);
+  height: auto;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 0 22px;
+  padding: 10px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+  flex-wrap: wrap;
   position: sticky;
   top: 0;
   z-index: 35;
@@ -282,6 +284,8 @@
   align-items: center;
   gap: 14px;
   min-width: 0;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
 }
 
 .jr-mobile-menu-btn {
@@ -819,12 +823,12 @@
   text-align: left;
   padding: 10px 14px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-muted);
-  background: rgba(7, 17, 31, 0.55);
-  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  background: #F1F5F9;
+  border-bottom: 2px solid var(--border-default);
   white-space: nowrap;
 }
 
@@ -841,7 +845,7 @@
 }
 
 .jr-table tbody tr:hover {
-  background: rgba(18, 36, 56, 0.55);
+  background: var(--bg-hover);
 }
 
 .jr-table tbody tr.selected {
@@ -1033,7 +1037,7 @@
     width: 160px;
   }
   .jr-topbar {
-    padding: 0 14px;
+    padding: 8px 14px;
   }
   .jr-content {
     padding: 14px;

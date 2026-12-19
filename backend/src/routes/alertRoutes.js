@@ -5,10 +5,43 @@ import { requireAuth, requirePermission } from "../middleware/authMiddleware.js"
 import { stationMatchesJurisdiction } from "../services/forecastingDatabaseService.js";
 import { recordAuditLog } from "../services/auditService.js";
 import { getDistrictEarlyWarnings } from "../services/crisisDecisionDatabaseService.js";
+import {
+  getBhashiniStatus,
+  translateAlertText,
+} from "../services/translationService.js";
 
 const router = Router();
 const ALLOWED_SEVERITIES = new Set(["safe", "moderate", "critical"]);
 const ALLOWED_STATUSES = new Set(["Active", "Acknowledged", "Resolved"]);
+
+/** GET /api/alerts/languages — Supported multilingual alert languages & Bhashini adapter status */
+router.get(
+  "/languages",
+  requireAuth,
+  requirePermission(PERMISSIONS.ALERTS_READ),
+  (_req, res) => {
+    return res.json({ success: true, ...getBhashiniStatus() });
+  }
+);
+
+/** POST /api/alerts/translate — Translate alert text via Bhashini adapter or offline verified fallback */
+router.post(
+  "/translate",
+  requireAuth,
+  requirePermission(PERMISSIONS.ALERTS_READ),
+  async (req, res) => {
+    try {
+      const { text, targetLanguage = "en", severity = "moderate" } = req.body || {};
+      if (!text || !String(text).trim()) {
+        return res.status(400).json({ success: false, message: "text is required." });
+      }
+      const result = await translateAlertText({ text, targetLanguage, severity });
+      return res.json({ success: true, ...result });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+);
 
 /** GET /api/alerts/early-warnings?horizon=30 — Predictive early warnings separating Sensor QC vs Aquifer Depletion */
 router.get(

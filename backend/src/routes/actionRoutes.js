@@ -9,10 +9,11 @@ import {
 import { requireAuth, requirePermission } from "../middleware/authMiddleware.js";
 import { recordAuditLog } from "../services/auditService.js";
 import { evaluateStationRiskProfile } from "../services/crisisDecisionDatabaseService.js";
+import { retrieveGroundedPolicies } from "../services/knowledgeBaseService.js";
 
 const router = Router();
 
-/** GET /api/actions/risk-assessment/:stationId?horizon=30 — Explainable Crisis Decision & Intervention Recommendation */
+/** GET /api/actions/risk-assessment/:stationId?horizon=30 — Explainable Crisis Decision & Grounded Policy Recommendation */
 router.get(
   "/risk-assessment/:stationId",
   requireAuth,
@@ -24,7 +25,226 @@ router.get(
       if (!result) {
         return res.status(404).json({ success: false, message: "Station not found." });
       }
-      return res.json({ success: true, ...result });
+      const kb = await retrieveGroundedPolicies({
+        tehsil: result.station?.tehsil || "",
+        severity: result.riskAssessment?.riskLevel || "",
+        category: result.riskAssessment?.alertCategory || "",
+        queryText: result.riskAssessment?.recommendedNextAction || "",
+      });
+      return res.json({
+        success: true,
+        ...result,
+        groundedPolicyKnowledge: kb,
+      });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+);
+
+/** POST /api/actions/from-alert/:alertId — Escalate a Crisis Alert into a Grounded Decision (Pending Review) */
+router.post(
+  "/from-alert/:alertId",
+  requireAuth,
+  requirePermission(PERMISSIONS.INTERVENTIONS_CREATE),
+  async (req, res) => {
+    try {
+      const alertId = req.params.alertId;
+      const { data: alert, error: alertErr } = await supabase
+        .from("alerts")
+        .select("*")
+        .eq("id", alertId)
+        .maybeSingle();
+
+      if (alertErr) return res.status(500).json({ success: false, message: alertErr.message });
+      if (!alert) return res.status(404).json({ success: false, message: `Alert '${alertId}' not found.` });
+
+      const { data: station } = await supabase
+        .from("stations")
+        .select("id, name, tehsil, location, current_level_m, risk")
+        .eq("id", alert.station_id)
+        .maybeSingle();
+
+      const kb = await retrieveGroundedPolicies({
+        tehsil: station?.tehsil || alert.location || "",
+        severity: alert.severity,
+        queryText: `${alert.title} ${alert.description} ${alert.recommended_response || ""}`,
+      });
+
+      const citationSummary =
+        kb.citations.length > 0
+          ? kb.citations
+              .map((c) => `[${c.documentId}] ${c.title} (${c.sectionRef}, ${c.pageRef})`)
+              .join(" | ")
+          : "No matching regional policy document in Knowledge Base (flagged for authority review)";
+
+      const priority =
+        alert.severity === "critical"
+          ? "P1 — Immediate Crisis Case"
+          : alert.severity === "moderate"
+            ? "P2 — High"
+            : "P3 — Advisory";
+      const urgency = alert.severity === "critical" ? "Within 24 Hours" : "Within 72 Hours";
+      const now = new Date().toISOString();
+      const newId = `DEC-${Date.now().toString().slice(-4)}`;
+
+      const recommendedAction =
+        req.body?.recommendedAction ||
+        alert.recommended_response ||
+        `Conduct urgent field verification at ${alert.station_name} (${alert.location}) and initiate groundwater mitigation review.`;
+
+      const { data: created, error } = await supabase
+        .from("decisions")
+        .insert({
+          id: newId,
+          priority,
+          urgency_score: alert.severity === "critical" ? 94 : alert.severity === "moderate" ? 78 : 55,
+          station_id: alert.station_id,
+          affected_location: station?.location || alert.location || "Nagpur",
+          detected_condition: `[Alert ${alert.id}] ${alert.title}: ${alert.description}`,
+          evidence: `${alert.evidence || "Alert threshold evidence"} | Policy Basis: ${citationSummary}`,
+          recommended_action: recommendedAction,
+          urgency,
+          expected_outcome:
+            "Field verification and authority-approved groundwater stabilization (outcome tracked after execution).",
+          data_reliability_pct: 92,
+          status: "Pending Review",
+          rule_basis:
+            kb.citations.length > 0
+              ? `Grounded KB Retrieval (${kb.citations[0].documentId})`
+              : "Crisis Alert Escalation (Pending Policy Grounding)",
+          due_at: new Date(Date.now() + (alert.severity === "critical" ? 24 : 72) * 3600 * 1000).toISOString(),
+          updated_at: now,
+        })
+        .select()
+        .single();
+
+      if (error) return res.status(500).json({ success: false, message: error.message });
+
+      await logActionEvent({
+        decisionId: newId,
+        actorUser: req.authUser,
+        actorProfile: req.officerProfile,
+        actorRole: req.authRole,
+        actionType: "ESCALATED_FROM_ALERT",
+        fromStatus: null,
+        toStatus: "Pending Review",
+        remarks: `Linked Alert ${alert.id} | Grounded citations: ${kb.citations.length} | Baseline depth: ${station?.current_level_m ?? "N/A"} m`,
+      });
+
+      await recordAuditLog({
+        req,
+        action: "DECISION_GENERATED_FROM_ALERT",
+        resourceType: "decision",
+        resourceId: newId,
+        statusCode: 201,
+        metadata: { alertId: alert.id, stationId: alert.station_id, citationsCount: kb.citations.length },
+      });
+
+      return res.status(201).json({
+        success: true,
+        action: created,
+        alertId: alert.id,
+        baselineLevelM: station?.current_level_m ?? null,
+        groundedPolicyKnowledge: kb,
+      });
+    } catch (err) {
+      return res.status(500).json({ success: false, message: err.message });
+    }
+  }
+);
+
+/** PATCH /api/actions/:id/outcome — Record implementation outcome & before/after groundwater indicators */
+router.patch(
+  "/:id/outcome",
+  requireAuth,
+  requirePermission(PERMISSIONS.INTERVENTIONS_READ),
+  async (req, res) => {
+    try {
+      const actionId = req.params.id;
+      const canRecord =
+        hasPermission(req.authRole, PERMISSIONS.INTERVENTIONS_APPROVE) ||
+        hasPermission(req.authRole, PERMISSIONS.INTERVENTIONS_ASSIGN) ||
+        hasPermission(req.authRole, PERMISSIONS.INTERVENTIONS_EXECUTE);
+      if (!canRecord) {
+        return res.status(403).json({ success: false, message: "Permission denied for outcome recording." });
+      }
+
+      const { outcomeStatus, beforeLevelM = null, afterLevelM = null, outcomeNotes = "" } = req.body || {};
+      const VALID_OUTCOMES = new Set(["Pending", "Completed", "Unsuccessful"]);
+      if (!outcomeStatus || !VALID_OUTCOMES.has(outcomeStatus)) {
+        return res.status(400).json({
+          success: false,
+          message: "outcomeStatus must be one of: Pending, Completed, Unsuccessful.",
+        });
+      }
+
+      const { data: existing, error: fetchErr } = await supabase
+        .from("decisions")
+        .select("*")
+        .eq("id", actionId)
+        .maybeSingle();
+
+      if (fetchErr) return res.status(500).json({ success: false, message: fetchErr.message });
+      if (!existing) return res.status(404).json({ success: false, message: `Action '${actionId}' not found.` });
+
+      const bVal = beforeLevelM !== null && beforeLevelM !== "" ? Number(beforeLevelM) : null;
+      const aVal = afterLevelM !== null && afterLevelM !== "" ? Number(afterLevelM) : null;
+      const deltaM =
+        bVal !== null && aVal !== null && Number.isFinite(bVal) && Number.isFinite(aVal)
+          ? Number((aVal - bVal).toFixed(3))
+          : null;
+
+      const summaryNote = `[Outcome: ${outcomeStatus}]${
+        bVal !== null && aVal !== null
+          ? ` Before=${bVal}m -> After=${aVal}m (Δ=${deltaM >= 0 ? "+" : ""}${deltaM}m)`
+          : ""
+      }${outcomeNotes ? ` | ${String(outcomeNotes).trim()}` : ""}`;
+
+      const now = new Date().toISOString();
+      const { data: updated, error: updErr } = await supabase
+        .from("decisions")
+        .update({
+          verification_remarks: summaryNote,
+          updated_at: now,
+        })
+        .eq("id", actionId)
+        .select()
+        .single();
+
+      if (updErr) return res.status(500).json({ success: false, message: updErr.message });
+
+      await logActionEvent({
+        decisionId: actionId,
+        actorUser: req.authUser,
+        actorProfile: req.officerProfile,
+        actorRole: req.authRole,
+        actionType: "OUTCOME_RECORDED",
+        fromStatus: existing.status,
+        toStatus: existing.status,
+        remarks: summaryNote,
+      });
+
+      await recordAuditLog({
+        req,
+        action: "INTERVENTION_OUTCOME_RECORDED",
+        resourceType: "decision",
+        resourceId: actionId,
+        metadata: { outcomeStatus, beforeLevelM: bVal, afterLevelM: aVal, deltaM },
+      });
+
+      return res.json({
+        success: true,
+        action: updated,
+        outcome: {
+          outcomeStatus,
+          beforeLevelM: bVal,
+          afterLevelM: aVal,
+          deltaM,
+          outcomeNotes: String(outcomeNotes || "").trim(),
+          recordedAt: now,
+        },
+      });
     } catch (err) {
       return res.status(500).json({ success: false, message: err.message });
     }

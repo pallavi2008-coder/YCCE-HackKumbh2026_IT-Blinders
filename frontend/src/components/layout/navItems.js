@@ -1,87 +1,40 @@
 import {
   LayoutDashboard,
-  Activity,
   Map,
-  BellRing,
-  ClipboardCheck,
-  Users,
-  UserCheck,
-  TrendingUp,
-  MapPin,
-  Landmark,
-  FileBarChart2,
   ShieldCheck,
-  FlaskConical,
+  Droplets,
+  TrendingUp,
+  BellRing,
+  Landmark,
 } from 'lucide-react';
 import { ROLES } from '../../config/rbac';
 
-export const SUPER_ADMIN_NAV_ITEMS = [
-  { index: '01', label: 'District Overview', path: '/', icon: LayoutDashboard },
-  { index: '02', label: 'Groundwater Monitoring', path: '/monitor', icon: Activity },
-  { index: '03', label: 'GIS Intelligence Map', path: '/map', icon: Map },
-  { index: '04', label: 'Groundwater Forecasting', path: '/forecasting', icon: TrendingUp },
-  { index: '05', label: 'Alerts & Risk Assessment', path: '/alerts', icon: BellRing, hasAlertBadge: true },
-  { index: '06', label: 'Action Management', path: '/actions', icon: ClipboardCheck },
-  { index: '07', label: 'Field Reports', path: '/field-reports', icon: MapPin },
-  { index: '08', label: 'Policy Briefs', path: '/policy', icon: Landmark },
-  { index: '09', label: 'Research & Exports', path: '/reports', icon: FileBarChart2 },
-  { index: '10', label: 'User & Role Management', path: '/officers', icon: Users },
-  { index: '11', label: 'Audit & Governance', path: '/audit-logs', icon: ShieldCheck },
-  { index: '12', label: 'Live Evaluation Mode', path: '/evaluation', icon: FlaskConical },
+/**
+ * Scope-Locked 7-Section Primary Navigation for JALRAKSHAK
+ * Strictly aligned to the 5 core groundwater intelligence modules and RBAC permissions.
+ */
+const ALL_SEVEN_NAV_ITEMS = [
+  { index: '01', label: 'Overview', path: '/', icon: LayoutDashboard },
+  { index: '02', label: 'Groundwater Monitoring & GIS', path: '/monitoring', icon: Map },
+  { index: '03', label: 'Data Quality Control', path: '/data-quality', icon: ShieldCheck },
+  { index: '04', label: 'Recharge & Extraction Analytics', path: '/analytics', icon: Droplets },
+  { index: '05', label: 'Forecasting & Anomalies', path: '/forecasting', icon: TrendingUp },
+  { index: '06', label: 'Crisis Decision Support', path: '/crisis-support', icon: BellRing, hasAlertBadge: true },
+  { index: '07', label: 'Governance & Reports', path: '/governance', icon: Landmark },
 ];
 
-export const ADMIN_OFFICER_NAV_ITEMS = [
-  { index: '01', label: 'Officer Dashboard', path: '/officer-dashboard', icon: UserCheck },
-  { index: '02', label: 'District Overview', path: '/', icon: LayoutDashboard },
-  { index: '03', label: 'Groundwater Monitoring', path: '/monitor', icon: Activity },
-  { index: '04', label: 'GIS Intelligence Map', path: '/map', icon: Map },
-  { index: '05', label: 'Groundwater Forecasting', path: '/forecasting', icon: TrendingUp },
-  { index: '06', label: 'Alerts & Risk Assessment', path: '/alerts', icon: BellRing, hasAlertBadge: true },
-  { index: '07', label: 'My Assigned Actions', path: '/actions', icon: ClipboardCheck },
-  { index: '08', label: 'Field Reports', path: '/field-reports', icon: MapPin },
-  { index: '09', label: 'Audit Logs', path: '/audit-logs', icon: ShieldCheck },
-];
+export const SUPER_ADMIN_NAV_ITEMS = ALL_SEVEN_NAV_ITEMS;
+export const WATER_MANAGER_NAV_ITEMS = ALL_SEVEN_NAV_ITEMS;
+export const POLICYMAKER_NAV_ITEMS = ALL_SEVEN_NAV_ITEMS;
+export const ADMIN_OFFICER_NAV_ITEMS = ALL_SEVEN_NAV_ITEMS;
 
-export const POLICYMAKER_NAV_ITEMS = [
-  { index: '01', label: 'Policy & Regional Briefs', path: '/policy', icon: Landmark },
-  { index: '02', label: 'District Overview', path: '/', icon: LayoutDashboard },
-  { index: '03', label: 'GIS Intelligence Map', path: '/map', icon: Map },
-  { index: '04', label: 'Crisis Alerts', path: '/alerts', icon: BellRing, hasAlertBadge: true },
-  { index: '05', label: 'Intervention Tracking', path: '/actions', icon: ClipboardCheck },
-  { index: '06', label: 'Groundwater Forecasting', path: '/forecasting', icon: TrendingUp },
-  { index: '07', label: 'Reports & Exports', path: '/reports', icon: FileBarChart2 },
-  { index: '08', label: 'Governance Audit', path: '/audit-logs', icon: ShieldCheck },
-];
+export const RESEARCHER_NAV_ITEMS = ALL_SEVEN_NAV_ITEMS.filter((item) =>
+  ['/', '/monitoring', '/data-quality', '/analytics', '/forecasting', '/governance'].includes(item.path)
+);
 
-export const RESEARCHER_NAV_ITEMS = [
-  { index: '01', label: 'Groundwater Forecasting', path: '/forecasting', icon: TrendingUp },
-  { index: '02', label: 'Research & Exports', path: '/reports', icon: FileBarChart2 },
-  { index: '03', label: 'Groundwater Monitoring', path: '/monitor', icon: Activity },
-  { index: '04', label: 'GIS Intelligence Map', path: '/map', icon: Map },
-  { index: '05', label: 'District Overview', path: '/', icon: LayoutDashboard },
-  { index: '06', label: 'Live Evaluation Mode', path: '/evaluation', icon: FlaskConical },
-];
-
-export const WATER_MANAGER_NAV_ITEMS = [
-  { index: '01', label: 'District Overview', path: '/', icon: LayoutDashboard },
-  { index: '02', label: 'Groundwater Monitoring', path: '/monitor', icon: Activity },
-  { index: '03', label: 'GIS Intelligence Map', path: '/map', icon: Map },
-  { index: '04', label: 'Groundwater Forecasting', path: '/forecasting', icon: TrendingUp },
-  { index: '05', label: 'Operational Alerts', path: '/alerts', icon: BellRing, hasAlertBadge: true },
-  { index: '06', label: 'Intervention Management', path: '/actions', icon: ClipboardCheck },
-  { index: '07', label: 'Field Reports Review', path: '/field-reports', icon: MapPin },
-  { index: '08', label: 'Reports & Exports', path: '/reports', icon: FileBarChart2 },
-  { index: '09', label: 'Live Evaluation Mode', path: '/evaluation', icon: FlaskConical },
-];
-
-export const FIELD_OFFICER_NAV_ITEMS = [
-  { index: '01', label: 'Field Reports', path: '/field-reports', icon: MapPin },
-  { index: '02', label: 'Officer Dashboard', path: '/officer-dashboard', icon: UserCheck },
-  { index: '03', label: 'My Assigned Actions', path: '/actions', icon: ClipboardCheck },
-  { index: '04', label: 'Assigned Stations', path: '/monitor', icon: Activity },
-  { index: '05', label: 'GIS Map (Scoped)', path: '/map', icon: Map },
-  { index: '06', label: 'Station Alerts', path: '/alerts', icon: BellRing, hasAlertBadge: true },
-];
+export const FIELD_OFFICER_NAV_ITEMS = ALL_SEVEN_NAV_ITEMS.filter((item) =>
+  ['/', '/monitoring', '/forecasting', '/crisis-support'].includes(item.path)
+);
 
 export function getNavItemsForRole(role) {
   switch (role) {
@@ -101,4 +54,4 @@ export function getNavItemsForRole(role) {
   }
 }
 
-export const NAV_ITEMS = SUPER_ADMIN_NAV_ITEMS;
+export const NAV_ITEMS = ALL_SEVEN_NAV_ITEMS;

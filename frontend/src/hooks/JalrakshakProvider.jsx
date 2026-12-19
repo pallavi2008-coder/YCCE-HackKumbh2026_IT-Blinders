@@ -401,6 +401,7 @@ export function JalrakshakProvider({ children }) {
     addDecisionDirective,
     reloadOfficers,
     session,
+    accessToken: session?.access_token || null,
     user,
     userRole,
     permissions,

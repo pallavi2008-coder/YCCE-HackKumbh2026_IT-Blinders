@@ -12,6 +12,10 @@ import {
   ingestBatchObservations,
   parseBatchCsv,
 } from "../services/dwlrIngestionService.js";
+import {
+  runSensorQualityControl,
+  QC_STATUS,
+} from "../../../analytics/data-analytics/src/index.js";
 
 const router = Router();
 
@@ -139,10 +143,10 @@ router.get("/", requireAuth, requirePermission(PERMISSIONS.TELEMETRY_READ), asyn
   }
 });
 
-/** POST /api/telemetry — Validated DWLR telemetry ingestion with UTC normalization & deduplication */
+/** POST /api/telemetry — Validated DWLR telemetry ingestion with UTC normalization, real-time QC & deduplication */
 router.post("/", requireAuth, requirePermission(PERMISSIONS.TELEMETRY_WRITE), async (req, res) => {
   try {
-    const { stationId, measuredAt, levelM } = req.body || {};
+    const { stationId, measuredAt, levelM, dischargeLps = null } = req.body || {};
     if (!stationId || measuredAt === undefined || levelM === undefined) {
       return res.status(400).json({
         success: false,
@@ -160,6 +164,11 @@ router.post("/", requireAuth, requirePermission(PERMISSIONS.TELEMETRY_WRITE), as
       });
     }
 
+    const parsedDischarge =
+      dischargeLps !== null && dischargeLps !== "" && Number.isFinite(Number(dischargeLps))
+        ? Number(Number(dischargeLps).toFixed(3))
+        : null;
+
     const parsedDate = new Date(measuredAt);
     if (Number.isNaN(parsedDate.getTime())) {
       return res.status(400).json({
@@ -172,7 +181,7 @@ router.post("/", requireAuth, requirePermission(PERMISSIONS.TELEMETRY_WRITE), as
 
     const { data: station } = await supabase
       .from("stations")
-      .select("id")
+      .select("id, current_level_m, measurement_convention")
       .eq("id", String(stationId).trim())
       .maybeSingle();
 
@@ -181,6 +190,52 @@ router.post("/", requireAuth, requirePermission(PERMISSIONS.TELEMETRY_WRITE), as
         success: false,
         message: `Station '${stationId}' does not exist.`,
       });
+    }
+
+    // Fetch recent readings to run real-time Smart QC & anomaly screening on the incoming observation
+    const { data: recentRows } = await supabase
+      .from("station_readings")
+      .select("measured_at, level_m")
+      .eq("station_id", station.id)
+      .order("measured_at", { ascending: false })
+      .limit(20);
+
+    const seriesForQc = [
+      ...(recentRows || []).reverse().map((r) => ({
+        stationId: station.id,
+        timestamp: r.measured_at,
+        value: Number(r.level_m),
+      })),
+      {
+        stationId: station.id,
+        timestamp: utcIso,
+        value: parsedLevel,
+        dischargeLps: parsedDischarge,
+      },
+    ];
+    const qcResult = runSensorQualityControl(seriesForQc, {
+      stationId: station.id,
+      measurementConvention:
+        station.measurement_convention || MEASUREMENT_CONVENTIONS.SIGNED_RAW_TELEMETRY_M,
+    });
+    const incomingQc = qcResult.observations.at(-1) || { status: QC_STATUS.VALID, flags: [] };
+
+    // Fallback single-step jump check when station has < 4 historical rows in station_readings
+    const referenceLevel =
+      (recentRows || []).length > 0
+        ? Number(recentRows[0].level_m)
+        : station.current_level_m !== null && station.current_level_m !== undefined
+          ? Number(station.current_level_m)
+          : null;
+    if (
+      referenceLevel !== null &&
+      Number.isFinite(referenceLevel) &&
+      Math.abs(parsedLevel - referenceLevel) >= 2.5 &&
+      !incomingQc.flags.includes("SUDDEN_SPIKE") &&
+      !incomingQc.flags.includes("SUDDEN_IMPLAUSIBLE_CHANGE")
+    ) {
+      incomingQc.flags = [...(incomingQc.flags || []), "SUDDEN_IMPLAUSIBLE_CHANGE"];
+      incomingQc.status = QC_STATUS.SUSPECT;
     }
 
     const { data, error } = await supabase
@@ -200,21 +255,55 @@ router.post("/", requireAuth, requirePermission(PERMISSIONS.TELEMETRY_WRITE), as
       return res.status(500).json({ success: false, message: error.message });
     }
 
+    // Persist real-time QC anomaly flag without deleting the raw reading
+    if (
+      incomingQc.status === QC_STATUS.SUSPECT ||
+      incomingQc.status === QC_STATUS.INVALID
+    ) {
+      await supabase.from("data_quality_flags").insert({
+        station_id: station.id,
+        reading_at: utcIso,
+        flag_type: (incomingQc.flags && incomingQc.flags[0]) || incomingQc.status,
+        severity: incomingQc.status === QC_STATUS.INVALID ? "critical" : "warning",
+        details: `Real-time QC flagged incoming reading (${parsedLevel} m): [${(incomingQc.flags || []).join(", ")}]`,
+        data_source_type: DATA_PROVENANCE_TYPES.UPLOADED_DATASET,
+        resolved: false,
+      });
+    }
+
     await recordAuditLog({
       req,
       action: "TELEMETRY_RECORDED",
       resourceType: "station_readings",
       resourceId: station.id,
       statusCode: 201,
-      metadata: { measuredAt: utcIso, levelM: parsedLevel },
+      metadata: {
+        measuredAt: utcIso,
+        levelM: parsedLevel,
+        dischargeLps: parsedDischarge,
+        qcStatus: incomingQc.status,
+        qcFlags: incomingQc.flags,
+      },
     });
 
     return res.status(201).json({
       success: true,
-      reading: data,
+      reading: {
+        ...data,
+        discharge_lps: parsedDischarge,
+      },
+      qcAssessment: {
+        status: incomingQc.status,
+        flags: incomingQc.flags,
+        stationQualityScorePct: qcResult.qualityScorePct,
+        cadenceSummary: qcResult.cadenceSummary,
+        anomalyDetected:
+          incomingQc.status === QC_STATUS.SUSPECT || incomingQc.status === QC_STATUS.INVALID,
+      },
       provenance: {
         dataSourceType: DATA_PROVENANCE_TYPES.UPLOADED_DATASET,
-        measurementConvention: MEASUREMENT_CONVENTIONS.SIGNED_RAW_TELEMETRY_M,
+        measurementConvention:
+          station.measurement_convention || MEASUREMENT_CONVENTIONS.SIGNED_RAW_TELEMETRY_M,
         timestampsUtc: true,
       },
     });

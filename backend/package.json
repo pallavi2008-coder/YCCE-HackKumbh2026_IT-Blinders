@@ -10,7 +10,9 @@
     "test:mp2": "node test/masterPrompt02.test.js",
     "test:mp3": "node test/masterPrompt03.test.js",
     "test:mp4": "node test/masterPrompt04.test.js",
-    "test:all": "node test/foundation.test.js && node test/masterPrompt02.test.js && node test/masterPrompt03.test.js && node test/masterPrompt04.test.js",
+    "test:scope": "node test/scopeLocked.test.js",
+    "test:acceptance": "node test/acceptance14Step.test.js",
+    "test:all": "node test/foundation.test.js && node test/masterPrompt02.test.js && node test/masterPrompt03.test.js && node test/masterPrompt04.test.js && node test/scopeLocked.test.js",
     "seed:auth": "node src/scripts/seedAuthUsers.js",
     "db:migrate": "node src/scripts/runMigrations.js",
     "db:verify": "node src/scripts/verifyDatabase.js"

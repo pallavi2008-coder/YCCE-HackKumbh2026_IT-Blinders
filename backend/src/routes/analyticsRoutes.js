@@ -17,9 +17,99 @@ import {
   computeStationIntelligence,
   getDataSourcesHealth,
 } from "../services/groundwaterIntelligenceService.js";
+import { getHydrometAdaptersSummary } from "../services/hydrometAdaptersService.js";
+import {
+  computeDistrictRechargeExtraction,
+  computeStationRechargeExtraction,
+  recordVerifiedExtractionAssessment,
+} from "../services/rechargeExtractionService.js";
 import { recordAuditLog } from "../services/auditService.js";
 
 const router = Router();
+
+/** GET /api/analytics/hydromet-adapters — Hydrometeorological & geospatial integration adapter registry */
+router.get(
+  "/hydromet-adapters",
+  requireAuth,
+  requirePermission(PERMISSIONS.ANALYTICS_READ),
+  async (req, res) => {
+    try {
+      const summary = await getHydrometAdaptersSummary({
+        latitude: req.query?.lat,
+        longitude: req.query?.lng,
+      });
+      return res.json({ success: true, ...summary });
+    } catch (error) {
+      return res.status(500).json({ success: false, message: error.message });
+    }
+  }
+);
+
+/** GET /api/analytics/recharge-extraction — District & Tehsil Recharge/Extraction Analytics */
+router.get(
+  "/recharge-extraction",
+  requireAuth,
+  requirePermission(PERMISSIONS.ANALYTICS_READ),
+  async (_req, res) => {
+    try {
+      const result = await computeDistrictRechargeExtraction();
+      return res.json({ success: true, ...result });
+    } catch (error) {
+      return res.status(500).json({ success: false, message: error.message });
+    }
+  }
+);
+
+/** GET /api/analytics/recharge-extraction/:stationId — Station Recharge, Lag & Extraction Analytics */
+router.get(
+  "/recharge-extraction/:stationId",
+  requireAuth,
+  requirePermission(PERMISSIONS.ANALYTICS_READ),
+  async (req, res) => {
+    try {
+      const result = await computeStationRechargeExtraction(req.params.stationId);
+      if (!result) {
+        return res.status(404).json({
+          success: false,
+          message: `Station '${req.params.stationId}' not found.`,
+        });
+      }
+      return res.json({ success: true, ...result });
+    } catch (error) {
+      return res.status(500).json({ success: false, message: error.message });
+    }
+  }
+);
+
+/** POST /api/analytics/extraction-assessments — Record verified GEC-2015 extraction assessment inputs */
+router.post(
+  "/extraction-assessments",
+  requireAuth,
+  requirePermission(PERMISSIONS.TELEMETRY_WRITE),
+  async (req, res) => {
+    try {
+      const result = await recordVerifiedExtractionAssessment({
+        ...(req.body || {}),
+        actorUserId: req.authUser.id,
+      });
+      await recordAuditLog({
+        req,
+        action: "EXTRACTION_ASSESSMENT_RECORDED",
+        resourceType: "extraction_assessments",
+        resourceId: String(result.record.id || result.record.tehsil),
+        statusCode: 201,
+        metadata: {
+          tehsil: result.record.tehsil,
+          extractionStagePct: result.record.extractionStagePct,
+          cgwbCategory: result.record.cgwbCategory,
+        },
+      });
+      return res.status(201).json({ success: true, ...result });
+    } catch (error) {
+      return res.status(400).json({ success: false, message: error.message });
+    }
+  }
+);
 
 /** GET /api/analytics/sources-health — Live connectivity & freshness of all data sources */
 router.get(
